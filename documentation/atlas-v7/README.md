@@ -1,6 +1,29 @@
 # HiveMind traffic research • 15 December 2026
 
-## What the actor did with messages
+## What the radio changed on 100 new seeds
+
+**Across 100 new paired simulations, the trained driver triggered 89.1% fewer corrections when it received messages.** Its intervention rate fell from 28.82% to 3.14%. The difference held in every pair. The tests did not establish better fleet fuel economy or more distance travelled.
+
+| 60-second outcome | Radio off | Radio on | Paired change, 99% interval |
+| --- | ---: | ---: | ---: |
+| Decisions flagged | 28.82% | 3.14% | −25.67 pp [−27.28, −24.07] |
+| Fleet fuel, g/km | 68.560 | 68.518 | −0.041 [−0.130, +0.047] |
+| Progress per controlled car, m | 1,447.19 | 1,454.16 | +6.97 [−9.04, +22.98] |
+| Fleet distance, km | 76.690 | 76.729 | +0.040 [−0.099, +0.179] |
+
+SUMO simulated 60 seconds of driving on a straight three-lane road. Four cars used the same frozen MAPPO v04r2 model in each run. The simulator or the driving rules flagged 7,544 of 240,000 decisions with the radio on and 69,162 with it off. Flags include speed limits, gaps, lane requests and small acceleration differences. They count individual decisions, so multiple flags can occur during one manoeuvre. No crash probability follows from this measure.
+
+**What changed.** Hiding the 48 direct message inputs while leaving the cooperative driving rules active brought flags back to 27.76%. Removing speed-ceiling-only flags still left 3,757 flagged decisions with messages versus 38,626 without them. The number of decisions where actual acceleration differed from the request by over 0.5 m/s² fell from 11,747 to 195. These checks suggest the actor uses messages to issue commands closer to what the simulator allows.
+
+**What got worse.** The four controlled cars had higher mean absolute jerk in every pair, 0.251 versus 0.104 m/s³. They made 153 passes with messages versus 163 without. The scripted comparison averaged 1,482.4 m per car and 0.28% flagged decisions. It outperformed the trained driver on both. No collisions, teleports or speed violations were recorded across these 400 runs.
+
+**Fuel depends on whose driving is counted.** The four controlled cars used 1.40% fewer modeled grams per kilometre with messages (53.29 versus 54.04). This secondary result excludes surrounding traffic. Across the whole fleet, average modeled fuel mass changed from 5,258.06 to 5,257.54 g per episode. Fleet fuel intensity fell 0.06% and the interval includes zero. The 0.25% reduction seen on the original test set did not replicate clearly.
+
+[Frozen analysis plan](https://github.com/samfrausto/hivemind-traffic/blob/0417667b84e0e131e327edc15ff27eae52ac6aff/documentation/atlas-v7/README.md#fresh-seed-test-plan-fixed-before-observation) · [All 400 runs and comparisons](actor-fresh.json) · [Execution log](https://github.com/samfrausto/hivemind-traffic/actions/runs/49626633004). Results are radio on minus radio off, rounded after subtraction. The four intervals use 100 paired seed differences and the 99% t critical value for 99 degrees of freedom. The test reuses the training scenario with new seeds and one actor. Silence also disables cooperative headway eligibility. A driver trained under radio silence remains an open comparison.
+
+Run `python documentation/atlas-v7/check_actor_results.py` to [recompute the four comparisons](check_actor_results.py) from the preserved rows. Pass the folder containing complete.json from a fresh-seed rerun as an argument to compare each case. The independent rerun and the original 250 runs use the same 60-second fixture. The total is 650 episodes with 150 distinct seeds.
+
+## How the 50 original seeds compare
 
 [250 runs and paired analysis](actor-benchmark.json) · [First-seed animation data](actor-positions.json) · [Five-arm job](https://github.com/samfrausto/hivemind-traffic/actions/runs/49624773702)
 

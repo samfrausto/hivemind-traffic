@@ -1,7 +1,9 @@
 """Playwright checks for the public, offline simulation demo."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-import json
+import json, runpy
+
+runpy.run_path(str(Path(__file__).with_name("check_actor_results.py")))
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT/'outputs'/'atlas-browser'
