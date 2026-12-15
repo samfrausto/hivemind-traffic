@@ -1,0 +1,1250 @@
+{
+  "job": "https://github.com/samfrausto/hivemind-traffic/actions/runs/49625594794",
+  "study_commit": "aa29c7aeac6ede729956d03b78c7167fe7755db6",
+  "status": "All six cells completed. Strict notice flags. Descriptive only.",
+  "cells": [
+    {
+      "total": 1400,
+      "seed": 2,
+      "share": 80,
+      "arm": "av-v7",
+      "inputs_sha": "4478afd2694f2657",
+      "placed": 1400,
+      "treated": 1120,
+      "metrics": {
+        "vkm_per_h": 79908.91475999983,
+        "km": 26636.30491999994,
+        "fuel_kg": 1700.0412726199997,
+        "litres_per_100_km": 8.601646330646128,
+        "standing_pct": 16.40135345864035,
+        "hard_1k": 1.19787636744557,
+        "harsh_1k": 0.05809039722880236,
+        "jerk_1k": 4.842810718154439,
+        "missed_100_window": 5.520361990950226,
+        "missed_100_starts": 5.5690072639225185,
+        "missed_100_all": 5.074626865671642,
+        "window_events": 61,
+        "exposed_human_legs": 1105,
+        "start_human_legs": 826,
+        "detected_w969805084": 1,
+        "detected_w519326495": 31,
+        "collisions": 0,
+        "teleports": 0,
+        "legs_arriving": 4674,
+        "human_arriving": 825,
+        "human_km": 4713.565740000001,
+        "human_fuel_kg": 308.9491567999999,
+        "human_standing_pct": 17.542823812301357,
+        "measured_kg_per_arrival": 0.3637229937141634
+      },
+      "condition": "masked-acceleration",
+      "problems": [],
+      "flags": [
+        "goals given with too little notice before a split: {'goal_m': [2000.0, 8000.0], 'notice_m': [1000.0, 500.0], 'first_goal_fallbacks': 709, 'later_goal_fallbacks': 0, 'driven_legs_short_of_notice': 2}"
+      ],
+      "mask": {
+        "condition": "masked-acceleration",
+        "ticks": 24000
+      },
+      "goal_rule": {
+        "goal_m": [
+          2000,
+          8000
+        ],
+        "notice_m": [
+          1000,
+          500
+        ],
+        "first_goal_fallbacks": 709,
+        "later_goal_fallbacks": 0,
+        "driven_legs_short_of_notice": 2
+      }
+    },
+    {
+      "total": 1400,
+      "seed": 2,
+      "share": 80,
+      "arm": "av-v7",
+      "inputs_sha": "4478afd2694f2657",
+      "placed": 1400,
+      "treated": 1120,
+      "metrics": {
+        "vkm_per_h": 77528.33111999994,
+        "km": 25842.777039999983,
+        "fuel_kg": 1666.1095280800007,
+        "litres_per_100_km": 8.68881323148846,
+        "standing_pct": 17.46397324032521,
+        "hard_1k": 0.6096515766543265,
+        "harsh_1k": 0.07969573964074422,
+        "jerk_1k": 7.034592355398955,
+        "missed_100_window": 4.565408252853381,
+        "missed_100_starts": 4.540162980209546,
+        "missed_100_all": 4.662698412698413,
+        "window_events": 52,
+        "exposed_human_legs": 1139,
+        "start_human_legs": 859,
+        "detected_w969805084": 2,
+        "detected_w519326495": 35,
+        "collisions": 0,
+        "teleports": 0,
+        "legs_arriving": 4673,
+        "human_arriving": 859,
+        "human_km": 4727.447320000002,
+        "human_fuel_kg": 308.19534351000004,
+        "human_standing_pct": 18.307224397966838,
+        "measured_kg_per_arrival": 0.35653959513802713
+      },
+      "condition": "v7",
+      "problems": [],
+      "flags": [
+        "goals given with too little notice before a split: {'goal_m': [2000.0, 8000.0], 'notice_m': [1000.0, 500.0], 'first_goal_fallbacks': 709, 'later_goal_fallbacks': 0, 'driven_legs_short_of_notice': 4}"
+      ],
+      "mask": {
+        "condition": "v7",
+        "ticks": 0
+      },
+      "goal_rule": {
+        "goal_m": [
+          2000,
+          8000
+        ],
+        "notice_m": [
+          1000,
+          500
+        ],
+        "first_goal_fallbacks": 709,
+        "later_goal_fallbacks": 0,
+        "driven_legs_short_of_notice": 4
+      }
+    },
+    {
+      "total": 1400,
+      "seed": 3,
+      "share": 80,
+      "arm": "av-v7",
+      "inputs_sha": "ca16c0c872eb5914",
+      "placed": 1400,
+      "treated": 1120,
+      "metrics": {
+        "vkm_per_h": 77572.2144299999,
+        "km": 25857.404809999967,
+        "fuel_kg": 1674.8187998299982,
+        "litres_per_100_km": 8.729291320713058,
+        "standing_pct": 18.454646636589807,
+        "hard_1k": 1.626352565857607,
+        "harsh_1k": 0.070410799100075,
+        "jerk_1k": 4.986251145737855,
+        "missed_100_window": 4.847396768402154,
+        "missed_100_starts": 4.916067146282973,
+        "missed_100_all": 4.384236453201971,
+        "window_events": 54,
+        "exposed_human_legs": 1114,
+        "start_human_legs": 834,
+        "detected_w969805084": 0,
+        "detected_w519326495": 33,
+        "collisions": 0,
+        "teleports": 0,
+        "legs_arriving": 4611,
+        "human_arriving": 834,
+        "human_km": 4743.95371,
+        "human_fuel_kg": 312.6545965400002,
+        "human_standing_pct": 19.13816705750711,
+        "measured_kg_per_arrival": 0.3632224679744086
+      },
+      "condition": "masked-acceleration",
+      "problems": [],
+      "flags": [
+        "goals given with too little notice before a split: {'goal_m': [2000.0, 8000.0], 'notice_m': [1000.0, 500.0], 'first_goal_fallbacks': 699, 'later_goal_fallbacks': 0, 'driven_legs_short_of_notice': 2}"
+      ],
+      "mask": {
+        "condition": "masked-acceleration",
+        "ticks": 24000
+      },
+      "goal_rule": {
+        "goal_m": [
+          2000,
+          8000
+        ],
+        "notice_m": [
+          1000,
+          500
+        ],
+        "first_goal_fallbacks": 699,
+        "later_goal_fallbacks": 0,
+        "driven_legs_short_of_notice": 2
+      }
+    },
+    {
+      "total": 1400,
+      "seed": 3,
+      "share": 80,
+      "arm": "av-v7",
+      "inputs_sha": "ca16c0c872eb5914",
+      "placed": 1400,
+      "treated": 1120,
+      "metrics": {
+        "vkm_per_h": 76238.07677999999,
+        "km": 25412.692259999996,
+        "fuel_kg": 1657.5859882299976,
+        "litres_per_100_km": 8.790660027312976,
+        "standing_pct": 18.57502946183056,
+        "hard_1k": 0.6513742902377183,
+        "harsh_1k": 0.08784982203863964,
+        "jerk_1k": 7.396705036485055,
+        "missed_100_window": 3.736654804270463,
+        "missed_100_starts": 3.6729857819905214,
+        "missed_100_all": 4.005934718100891,
+        "window_events": 42,
+        "exposed_human_legs": 1124,
+        "start_human_legs": 844,
+        "detected_w969805084": 1,
+        "detected_w519326495": 24,
+        "collisions": 0,
+        "teleports": 0,
+        "legs_arriving": 4608,
+        "human_arriving": 844,
+        "human_km": 4703.55686,
+        "human_fuel_kg": 309.8317799200002,
+        "human_standing_pct": 19.03061649624436,
+        "measured_kg_per_arrival": 0.3597191814735238
+      },
+      "condition": "v7",
+      "problems": [],
+      "flags": [
+        "goals given with too little notice before a split: {'goal_m': [2000.0, 8000.0], 'notice_m': [1000.0, 500.0], 'first_goal_fallbacks': 699, 'later_goal_fallbacks': 0, 'driven_legs_short_of_notice': 2}"
+      ],
+      "mask": {
+        "condition": "v7",
+        "ticks": 0
+      },
+      "goal_rule": {
+        "goal_m": [
+          2000,
+          8000
+        ],
+        "notice_m": [
+          1000,
+          500
+        ],
+        "first_goal_fallbacks": 699,
+        "later_goal_fallbacks": 0,
+        "driven_legs_short_of_notice": 2
+      }
+    },
+    {
+      "total": 1400,
+      "seed": 1,
+      "share": 80,
+      "arm": "av-v7",
+      "inputs_sha": "e60214df7532aaa1",
+      "placed": 1400,
+      "treated": 1120,
+      "metrics": {
+        "vkm_per_h": 79201.83512999993,
+        "km": 26400.61170999998,
+        "fuel_kg": 1689.1006910999997,
+        "litres_per_100_km": 8.622588183738873,
+        "standing_pct": 16.855285869034724,
+        "hard_1k": 1.1890080588522385,
+        "harsh_1k": 0.05809039722880236,
+        "jerk_1k": 4.815610603878248,
+        "missed_100_window": 2.65017667844523,
+        "missed_100_starts": 2.9342723004694835,
+        "missed_100_all": 2.991026919242273,
+        "window_events": 30,
+        "exposed_human_legs": 1132,
+        "start_human_legs": 852,
+        "detected_w969805084": 0,
+        "detected_w519326495": 13,
+        "collisions": 0,
+        "teleports": 0,
+        "legs_arriving": 4694,
+        "human_arriving": 852,
+        "human_km": 4725.723609999996,
+        "human_fuel_kg": 309.02939706,
+        "human_standing_pct": 18.030104634137633,
+        "measured_kg_per_arrival": 0.35984249916915206
+      },
+      "condition": "masked-acceleration",
+      "problems": [],
+      "flags": [
+        "goals given with too little notice before a split: {'goal_m': [2000.0, 8000.0], 'notice_m': [1000.0, 500.0], 'first_goal_fallbacks': 707, 'later_goal_fallbacks': 0, 'driven_legs_short_of_notice': 1}"
+      ],
+      "mask": {
+        "condition": "masked-acceleration",
+        "ticks": 24000
+      },
+      "goal_rule": {
+        "goal_m": [
+          2000,
+          8000
+        ],
+        "notice_m": [
+          1000,
+          500
+        ],
+        "first_goal_fallbacks": 707,
+        "later_goal_fallbacks": 0,
+        "driven_legs_short_of_notice": 1
+      }
+    },
+    {
+      "total": 1400,
+      "seed": 1,
+      "share": 80,
+      "arm": "av-v7",
+      "inputs_sha": "e60214df7532aaa1",
+      "placed": 1400,
+      "treated": 1120,
+      "metrics": {
+        "vkm_per_h": 80552.19950999996,
+        "km": 26850.73316999999,
+        "fuel_kg": 1700.0493720400025,
+        "litres_per_100_km": 8.532994782396369,
+        "standing_pct": 15.407591034080493,
+        "hard_1k": 0.517933029390408,
+        "harsh_1k": 0.05922125537157618,
+        "jerk_1k": 6.910555072791553,
+        "missed_100_window": 2.5728987993138936,
+        "missed_100_starts": 2.708803611738149,
+        "missed_100_all": 2.333495381623724,
+        "window_events": 30,
+        "exposed_human_legs": 1166,
+        "start_human_legs": 886,
+        "detected_w969805084": 3,
+        "detected_w519326495": 10,
+        "collisions": 0,
+        "teleports": 0,
+        "legs_arriving": 4766,
+        "human_arriving": 886,
+        "human_km": 4862.139229999997,
+        "human_fuel_kg": 311.5239332999999,
+        "human_standing_pct": 16.324532479436236,
+        "measured_kg_per_arrival": 0.3567036030297949
+      },
+      "condition": "v7",
+      "problems": [],
+      "flags": [
+        "goals given with too little notice before a split: {'goal_m': [2000.0, 8000.0], 'notice_m': [1000.0, 500.0], 'first_goal_fallbacks': 707, 'later_goal_fallbacks': 0, 'driven_legs_short_of_notice': 1}"
+      ],
+      "mask": {
+        "condition": "v7",
+        "ticks": 0
+      },
+      "goal_rule": {
+        "goal_m": [
+          2000,
+          8000
+        ],
+        "notice_m": [
+          1000,
+          500
+        ],
+        "first_goal_fallbacks": 707,
+        "later_goal_fallbacks": 0,
+        "driven_legs_short_of_notice": 1
+      }
+    }
+  ],
+  "contrasts_v7_minus_masked": {
+    "vkm_per_h": {
+      "mean": 78106.20246999996,
+      "baseline": 78894.32143999988,
+      "delta": -788.1189699999231,
+      "rel_pct": -0.9989552550994402,
+      "t95": [
+        -5568.774442987032,
+        3992.5365029871855
+      ],
+      "larger": 1,
+      "equal": 0,
+      "smaller": 2
+    },
+    "km": {
+      "mean": 26035.40082333332,
+      "baseline": 26298.10714666663,
+      "delta": -262.7063233333065,
+      "rel_pct": -0.9989552550994355,
+      "t95": [
+        -1856.25814766234,
+        1330.845500995727
+      ],
+      "larger": 1,
+      "equal": 0,
+      "smaller": 2
+    },
+    "fuel_kg": {
+      "mean": 1674.5816294500003,
+      "baseline": 1687.9869211833327,
+      "delta": -13.405291733332282,
+      "rel_pct": -0.7941585071011537,
+      "t95": [
+        -69.75474460286009,
+        42.944161136195525
+      ],
+      "larger": 1,
+      "equal": 0,
+      "smaller": 2
+    },
+    "litres_per_100_km": {
+      "mean": 8.670822680399269,
+      "baseline": 8.65117527836602,
+      "delta": 0.01964740203324844,
+      "rel_pct": 0.22710673869226375,
+      "t95": [
+        -0.21753964267123335,
+        0.25683444673773026
+      ],
+      "larger": 2,
+      "equal": 0,
+      "smaller": 1
+    },
+    "standing_pct": {
+      "mean": 17.14886457874542,
+      "baseline": 17.237095321421627,
+      "delta": -0.08823074267620612,
+      "rel_pct": -0.5118654914355332,
+      "t95": [
+        -3.238348119276425,
+        3.0618866339240127
+      ],
+      "larger": 2,
+      "equal": 0,
+      "smaller": 1
+    },
+    "hard_1k": {
+      "mean": 0.5929862987608177,
+      "baseline": 1.3377456640518053,
+      "delta": -0.7447593652909875,
+      "rel_pct": -55.67271756540308,
+      "t95": [
+        -1.2506130110332263,
+        -0.23890571954874884
+      ],
+      "larger": 0,
+      "equal": 0,
+      "smaller": 3
+    },
+    "harsh_1k": {
+      "mean": 0.07558893901698668,
+      "baseline": 0.062197197852559914,
+      "delta": 0.013391741164426775,
+      "rel_pct": 21.531100478468897,
+      "t95": [
+        -0.013488246715137596,
+        0.04027172904399114
+      ],
+      "larger": 3,
+      "equal": 0,
+      "smaller": 0
+    },
+    "jerk_1k": {
+      "mean": 7.113950821558521,
+      "baseline": 4.881557489256847,
+      "delta": 2.2323933323016734,
+      "rel_pct": 45.7311695542794,
+      "t95": [
+        1.8308877311114895,
+        2.633898933491857
+      ],
+      "larger": 3,
+      "equal": 0,
+      "smaller": 0
+    },
+    "missed_100_window": {
+      "mean": 3.624987285479246,
+      "baseline": 4.339311812599203,
+      "delta": -0.7143245271199578,
+      "rel_pct": -16.46170079425762,
+      "t95": [
+        -2.0984124449819292,
+        0.6697633907420139
+      ],
+      "larger": 0,
+      "equal": 0,
+      "smaller": 3
+    },
+    "missed_100_starts": {
+      "mean": 3.640650791312739,
+      "baseline": 4.473115570224992,
+      "delta": -0.8324647789122529,
+      "rel_pct": -18.610401762330973,
+      "t95": [
+        -2.1651475267923774,
+        0.5002179689678717
+      ],
+      "larger": 0,
+      "equal": 0,
+      "smaller": 3
+    },
+    "missed_100_all": {
+      "mean": 3.667376170807676,
+      "baseline": 4.149963412705296,
+      "delta": -0.48258724189761953,
+      "rel_pct": -11.628710759717963,
+      "t95": [
+        -0.8612599498969,
+        -0.10391453389833905
+      ],
+      "larger": 0,
+      "equal": 0,
+      "smaller": 3
+    },
+    "window_events": {
+      "mean": 41.333333333333336,
+      "baseline": 48.333333333333336,
+      "delta": -7,
+      "rel_pct": -14.482758620689653,
+      "t95": [
+        -22.51343503853012,
+        8.513435038530117
+      ],
+      "larger": 0,
+      "equal": 1,
+      "smaller": 2
+    },
+    "exposed_human_legs": {
+      "mean": 1143,
+      "baseline": 1117,
+      "delta": 26,
+      "rel_pct": 2.3276633840644583,
+      "t95": [
+        -8.421221840000001,
+        60.42122184
+      ],
+      "larger": 3,
+      "equal": 0,
+      "smaller": 0
+    },
+    "start_human_legs": {
+      "mean": 863,
+      "baseline": 837.3333333333334,
+      "delta": 25.666666666666668,
+      "rel_pct": 3.0652866242038215,
+      "t95": [
+        -8.060325070552384,
+        59.39365840388572
+      ],
+      "larger": 3,
+      "equal": 0,
+      "smaller": 0
+    },
+    "detected_w969805084": {
+      "mean": 2,
+      "baseline": 0.3333333333333333,
+      "delta": 1.6666666666666667,
+      "rel_pct": 500.0000000000001,
+      "t95": [
+        -1.2017684866666671,
+        4.53510182
+      ],
+      "larger": 3,
+      "equal": 0,
+      "smaller": 0
+    },
+    "detected_w519326495": {
+      "mean": 23,
+      "baseline": 25.666666666666668,
+      "delta": -2.6666666666666665,
+      "rel_pct": -10.38961038961039,
+      "t95": [
+        -18.82947790935864,
+        13.496144576025307
+      ],
+      "larger": 1,
+      "equal": 0,
+      "smaller": 2
+    },
+    "collisions": {
+      "mean": 0,
+      "baseline": 0,
+      "delta": 0,
+      "rel_pct": null,
+      "t95": [
+        0,
+        0
+      ],
+      "larger": 0,
+      "equal": 3,
+      "smaller": 0
+    },
+    "teleports": {
+      "mean": 0,
+      "baseline": 0,
+      "delta": 0,
+      "rel_pct": null,
+      "t95": [
+        0,
+        0
+      ],
+      "larger": 0,
+      "equal": 3,
+      "smaller": 0
+    },
+    "legs_arriving": {
+      "mean": 4682.333333333333,
+      "baseline": 4659.666666666667,
+      "delta": 22.666666666666668,
+      "rel_pct": 0.48644395164174836,
+      "t95": [
+        -83.49450200392691,
+        128.82783533726024
+      ],
+      "larger": 1,
+      "equal": 0,
+      "smaller": 2
+    },
+    "human_arriving": {
+      "mean": 863,
+      "baseline": 837,
+      "delta": 26,
+      "rel_pct": 3.106332138590203,
+      "t95": [
+        -8.421221840000001,
+        60.42122184
+      ],
+      "larger": 3,
+      "equal": 0,
+      "smaller": 0
+    },
+    "human_km": {
+      "mean": 4764.381136666667,
+      "baseline": 4727.747686666666,
+      "delta": 36.63345000000057,
+      "rel_pct": 0.7748605134600417,
+      "t95": [
+        -188.36824824971228,
+        261.63514824971344
+      ],
+      "larger": 2,
+      "equal": 0,
+      "smaller": 1
+    },
+    "human_fuel_kg": {
+      "mean": 309.85035224333336,
+      "baseline": 310.2110501333334,
+      "delta": -0.360697890000002,
+      "rel_pct": -0.1162749972462195,
+      "t95": [
+        -7.0191439994146885,
+        6.297748219414685
+      ],
+      "larger": 1,
+      "equal": 0,
+      "smaller": 2
+    },
+    "human_standing_pct": {
+      "mean": 17.887457791215812,
+      "baseline": 18.2370318346487,
+      "delta": -0.34957404343288917,
+      "rel_pct": -1.9168362845577225,
+      "t95": [
+        -3.4613200621093747,
+        2.762171975243596
+      ],
+      "larger": 1,
+      "equal": 0,
+      "smaller": 2
+    },
+    "measured_kg_per_arrival": {
+      "mean": 0.3576541265471153,
+      "baseline": 0.3622626536192414,
+      "delta": -0.0046085270721260745,
+      "rel_pct": -1.2721507519706676,
+      "t95": [
+        -0.010166375113412496,
+        0.0009493209691603475
+      ],
+      "larger": 0,
+      "equal": 0,
+      "smaller": 3
+    }
+  },
+  "archives": [
+    {
+      "name": "leader-study-1",
+      "aid": 16926852663,
+      "size_in_bytes": 23219019,
+      "digest": "sha256:2e2cf47bb58c6f045e1b073ade35c32ecb4dd236ceda26668540e41a3eaa7578",
+      "expires_at": "2027-01-14T20:24:44Z",
+      "url": "https://github.com/samfrausto/hivemind-traffic/actions/runs/49625594794/artifacts/16926852663"
+    },
+    {
+      "name": "leader-study-2",
+      "aid": 16924989408,
+      "size_in_bytes": 23178711,
+      "digest": "sha256:257808edb57f9bab9c29b0f26ba467a9a03edc4d1355778db55d310de59a5877",
+      "expires_at": "2027-01-14T20:20:54Z",
+      "url": "https://github.com/samfrausto/hivemind-traffic/actions/runs/49625594794/artifacts/16924989408"
+    },
+    {
+      "name": "leader-study-3",
+      "aid": 16924083788,
+      "size_in_bytes": 23159860,
+      "digest": "sha256:7a69dad8fd193cf371816d262a917317a56b029b02cb678d08d8d4d0cb21b68e",
+      "expires_at": "2027-01-14T20:12:48Z",
+      "url": "https://github.com/samfrausto/hivemind-traffic/actions/runs/49625594794/artifacts/16924083788"
+    }
+  ],
+  "reconciliation": [
+    {
+      "arm": "masked-acceleration",
+      "seed": 1,
+      "source": {
+        "commit": "aa29c7aeac6ede729956d03b78c7167fe7755db6",
+        "dirty": false
+      },
+      "sumo": "SUMO 1.27.1",
+      "emissions": "HBEFA4/PC_petrol_Euro-4",
+      "inputs": "e60214df7532aaa1",
+      "placed": 1400,
+      "humans": 280,
+      "legs": 10737,
+      "goals": {
+        "goal_m": [
+          2000,
+          8000
+        ],
+        "notice_m": [
+          1000,
+          500
+        ],
+        "first_goal_fallbacks": 707,
+        "later_goal_fallbacks": 0,
+        "driven_legs_short_of_notice": 1
+      },
+      "events": 30,
+      "human_exposed": 1132,
+      "detected_969805084": 0,
+      "detected_519326495": 13,
+      "raw_flags": [
+        {
+          "car": "sumo_874",
+          "leg": 5,
+          "human": false,
+          "t": 1176.5,
+          "end": 1341.1,
+          "counted": 0,
+          "edge": "w9000000001",
+          "start_m": 2304.03,
+          "planned_m": 2302.49,
+          "same_edge": true,
+          "overshoot_m": 1.54,
+          "required": 2000,
+          "actual": 1998.8,
+          "deficit_m": 1.2,
+          "exposed": true,
+          "misses": 0,
+          "finished": true
+        }
+      ],
+      "other_flags": {
+        "collisions": 0,
+        "teleports": 0,
+        "routing_failures": 0,
+        "human_settings": 0
+      },
+      "metrics": {
+        "legs_arriving": 4694,
+        "human_arriving": 852,
+        "human_km": 4725.72361,
+        "human_fuel_kg": 309.02939706,
+        "human_standing_pct": 18.030104634137633,
+        "measured_kg_per_arrival": 0.3598424991691521,
+        "km": 26400.61171,
+        "fuel_kg": 1689.1006911,
+        "litres_per_100_km": 8.622588183738868,
+        "hard_1k": 1.1890080588522385,
+        "harsh_1k": 0.05809039722880236,
+        "jerk_1k": 4.815610603878248,
+        "standing_pct": 16.855285869034724,
+        "missed_100_window": 2.65017667844523
+      }
+    },
+    {
+      "arm": "v7",
+      "seed": 1,
+      "source": {
+        "commit": "aa29c7aeac6ede729956d03b78c7167fe7755db6",
+        "dirty": false
+      },
+      "sumo": "SUMO 1.27.1",
+      "emissions": "HBEFA4/PC_petrol_Euro-4",
+      "inputs": "e60214df7532aaa1",
+      "placed": 1400,
+      "humans": 280,
+      "legs": 10901,
+      "goals": {
+        "goal_m": [
+          2000,
+          8000
+        ],
+        "notice_m": [
+          1000,
+          500
+        ],
+        "first_goal_fallbacks": 707,
+        "later_goal_fallbacks": 0,
+        "driven_legs_short_of_notice": 1
+      },
+      "events": 30,
+      "human_exposed": 1166,
+      "detected_969805084": 3,
+      "detected_519326495": 10,
+      "raw_flags": [
+        {
+          "car": "sumo_272",
+          "leg": 3,
+          "human": false,
+          "t": 1068.2,
+          "end": 1300.5,
+          "counted": 0,
+          "edge": "w9000000012",
+          "start_m": 629.29,
+          "planned_m": 626.49,
+          "same_edge": true,
+          "overshoot_m": 2.8,
+          "required": 2500,
+          "actual": 2497.5,
+          "deficit_m": 2.5,
+          "exposed": true,
+          "misses": 0,
+          "finished": true
+        }
+      ],
+      "other_flags": {
+        "collisions": 0,
+        "teleports": 0,
+        "routing_failures": 0,
+        "human_settings": 0
+      },
+      "metrics": {
+        "legs_arriving": 4766,
+        "human_arriving": 886,
+        "human_km": 4862.139230000001,
+        "human_fuel_kg": 311.5239333,
+        "human_standing_pct": 16.324532479436236,
+        "measured_kg_per_arrival": 0.35670360302979437,
+        "km": 26850.733170000003,
+        "fuel_kg": 1700.04937204,
+        "litres_per_100_km": 8.53299478239635,
+        "hard_1k": 0.517933029390408,
+        "harsh_1k": 0.05922125537157618,
+        "jerk_1k": 6.910555072791553,
+        "standing_pct": 15.407591034080493,
+        "missed_100_window": 2.5728987993138936
+      }
+    },
+    {
+      "arm": "masked-acceleration",
+      "seed": 2,
+      "source": {
+        "commit": "aa29c7aeac6ede729956d03b78c7167fe7755db6",
+        "dirty": false
+      },
+      "sumo": "SUMO 1.27.1",
+      "emissions": "HBEFA4/PC_petrol_Euro-4",
+      "inputs": "4478afd2694f2657",
+      "placed": 1400,
+      "humans": 280,
+      "legs": 10943,
+      "goals": {
+        "goal_m": [
+          2000,
+          8000
+        ],
+        "notice_m": [
+          1000,
+          500
+        ],
+        "first_goal_fallbacks": 709,
+        "later_goal_fallbacks": 0,
+        "driven_legs_short_of_notice": 2
+      },
+      "events": 61,
+      "human_exposed": 1105,
+      "detected_969805084": 1,
+      "detected_519326495": 31,
+      "raw_flags": [
+        {
+          "car": "sumo_394",
+          "leg": 2,
+          "human": false,
+          "t": 725.3,
+          "end": 1138.1,
+          "counted": 0,
+          "edge": "w9000000004",
+          "start_m": 294.35,
+          "planned_m": 292.45,
+          "same_edge": true,
+          "overshoot_m": 1.9,
+          "required": 2500,
+          "actual": 2498.6,
+          "deficit_m": 1.4,
+          "exposed": false,
+          "misses": 0,
+          "finished": false
+        },
+        {
+          "car": "sumo_478",
+          "leg": 7,
+          "human": false,
+          "t": 1511.7,
+          "end": 1971.2,
+          "counted": 1,
+          "edge": "w9000000004",
+          "start_m": 295.32,
+          "planned_m": 292.93,
+          "same_edge": true,
+          "overshoot_m": 2.39,
+          "required": 2500,
+          "actual": 2497.7,
+          "deficit_m": 2.3,
+          "exposed": true,
+          "misses": 0,
+          "finished": true
+        }
+      ],
+      "other_flags": {
+        "collisions": 0,
+        "teleports": 0,
+        "routing_failures": 0,
+        "human_settings": 0
+      },
+      "metrics": {
+        "legs_arriving": 4674,
+        "human_arriving": 825,
+        "human_km": 4713.56574,
+        "human_fuel_kg": 308.9491568,
+        "human_standing_pct": 17.542823812301357,
+        "measured_kg_per_arrival": 0.36372299371416345,
+        "km": 26636.304920000002,
+        "fuel_kg": 1700.04127262,
+        "litres_per_100_km": 8.60164633064611,
+        "hard_1k": 1.19787636744557,
+        "harsh_1k": 0.05809039722880236,
+        "jerk_1k": 4.842810718154439,
+        "standing_pct": 16.40135345864035,
+        "missed_100_window": 5.520361990950226
+      }
+    },
+    {
+      "arm": "v7",
+      "seed": 2,
+      "source": {
+        "commit": "aa29c7aeac6ede729956d03b78c7167fe7755db6",
+        "dirty": false
+      },
+      "sumo": "SUMO 1.27.1",
+      "emissions": "HBEFA4/PC_petrol_Euro-4",
+      "inputs": "4478afd2694f2657",
+      "placed": 1400,
+      "humans": 280,
+      "legs": 10721,
+      "goals": {
+        "goal_m": [
+          2000,
+          8000
+        ],
+        "notice_m": [
+          1000,
+          500
+        ],
+        "first_goal_fallbacks": 709,
+        "later_goal_fallbacks": 0,
+        "driven_legs_short_of_notice": 4
+      },
+      "events": 52,
+      "human_exposed": 1139,
+      "detected_969805084": 2,
+      "detected_519326495": 35,
+      "raw_flags": [
+        {
+          "car": "sumo_294",
+          "leg": 2,
+          "human": false,
+          "t": 761.5,
+          "end": 873,
+          "counted": 0,
+          "edge": "w9000000007",
+          "start_m": 1512.86,
+          "planned_m": 1510.59,
+          "same_edge": true,
+          "overshoot_m": 2.27,
+          "required": 2000,
+          "actual": 1998,
+          "deficit_m": 2,
+          "exposed": false,
+          "misses": 0,
+          "finished": false
+        },
+        {
+          "car": "sumo_306",
+          "leg": 7,
+          "human": false,
+          "t": 1799.9,
+          "end": 2400,
+          "counted": 0,
+          "edge": "w9000000007",
+          "start_m": 1512.62,
+          "planned_m": 1510.52,
+          "same_edge": true,
+          "overshoot_m": 2.1,
+          "required": 2000,
+          "actual": 1998.3,
+          "deficit_m": 1.7,
+          "exposed": true,
+          "misses": 0,
+          "finished": false
+        },
+        {
+          "car": "sumo_313",
+          "leg": 3,
+          "human": true,
+          "t": 763,
+          "end": 1255,
+          "counted": 0,
+          "edge": "w9000000007",
+          "start_m": 1512.12,
+          "planned_m": 1510.38,
+          "same_edge": true,
+          "overshoot_m": 1.74,
+          "required": 2000,
+          "actual": 1998.8,
+          "deficit_m": 1.2,
+          "exposed": true,
+          "misses": 0,
+          "finished": true
+        },
+        {
+          "car": "sumo_1067",
+          "leg": 2,
+          "human": false,
+          "t": 846.7,
+          "end": 1765.7,
+          "counted": 0,
+          "edge": "w9000000007",
+          "start_m": 1512.43,
+          "planned_m": 1510.01,
+          "same_edge": true,
+          "overshoot_m": 2.42,
+          "required": 2000,
+          "actual": 1998.5,
+          "deficit_m": 1.5,
+          "exposed": true,
+          "misses": 0,
+          "finished": true
+        }
+      ],
+      "other_flags": {
+        "collisions": 0,
+        "teleports": 0,
+        "routing_failures": 0,
+        "human_settings": 0
+      },
+      "metrics": {
+        "legs_arriving": 4673,
+        "human_arriving": 859,
+        "human_km": 4727.44732,
+        "human_fuel_kg": 308.19534351,
+        "human_standing_pct": 18.307224397966838,
+        "measured_kg_per_arrival": 0.35653959513802697,
+        "km": 25842.77704,
+        "fuel_kg": 1666.10952808,
+        "litres_per_100_km": 8.688813231488451,
+        "hard_1k": 0.6096515766543265,
+        "harsh_1k": 0.07969573964074422,
+        "jerk_1k": 7.034592355398955,
+        "standing_pct": 17.46397324032521,
+        "missed_100_window": 4.565408252853381
+      }
+    },
+    {
+      "arm": "masked-acceleration",
+      "seed": 3,
+      "source": {
+        "commit": "aa29c7aeac6ede729956d03b78c7167fe7755db6",
+        "dirty": false
+      },
+      "sumo": "SUMO 1.27.1",
+      "emissions": "HBEFA4/PC_petrol_Euro-4",
+      "inputs": "ca16c0c872eb5914",
+      "placed": 1400,
+      "humans": 280,
+      "legs": 10907,
+      "goals": {
+        "goal_m": [
+          2000,
+          8000
+        ],
+        "notice_m": [
+          1000,
+          500
+        ],
+        "first_goal_fallbacks": 699,
+        "later_goal_fallbacks": 0,
+        "driven_legs_short_of_notice": 2
+      },
+      "events": 54,
+      "human_exposed": 1114,
+      "detected_969805084": 0,
+      "detected_519326495": 33,
+      "raw_flags": [
+        {
+          "car": "sumo_338",
+          "leg": 4,
+          "human": false,
+          "t": 1225.2,
+          "end": 1432.9,
+          "counted": 1,
+          "edge": "w9000000012",
+          "start_m": 629.04,
+          "planned_m": 626.21,
+          "same_edge": true,
+          "overshoot_m": 2.83,
+          "required": 2500,
+          "actual": 2497.8,
+          "deficit_m": 2.2,
+          "exposed": true,
+          "misses": 0,
+          "finished": true
+        },
+        {
+          "car": "sumo_410",
+          "leg": 4,
+          "human": false,
+          "t": 994.6,
+          "end": 1434.8,
+          "counted": 0,
+          "edge": "w9000000004",
+          "start_m": 294.06,
+          "planned_m": 292.23,
+          "same_edge": true,
+          "overshoot_m": 1.83,
+          "required": 2500,
+          "actual": 2498.9,
+          "deficit_m": 1.1,
+          "exposed": true,
+          "misses": 1,
+          "finished": true
+        }
+      ],
+      "other_flags": {
+        "collisions": 0,
+        "teleports": 0,
+        "routing_failures": 0,
+        "human_settings": 0
+      },
+      "metrics": {
+        "legs_arriving": 4611,
+        "human_arriving": 834,
+        "human_km": 4743.95371,
+        "human_fuel_kg": 312.65459654,
+        "human_standing_pct": 19.13816705750711,
+        "measured_kg_per_arrival": 0.36322246797440905,
+        "km": 25857.40481,
+        "fuel_kg": 1674.81879983,
+        "litres_per_100_km": 8.729291320713056,
+        "hard_1k": 1.626352565857607,
+        "harsh_1k": 0.070410799100075,
+        "jerk_1k": 4.986251145737855,
+        "standing_pct": 18.454646636589807,
+        "missed_100_window": 4.847396768402154
+      }
+    },
+    {
+      "arm": "v7",
+      "seed": 3,
+      "source": {
+        "commit": "aa29c7aeac6ede729956d03b78c7167fe7755db6",
+        "dirty": false
+      },
+      "sumo": "SUMO 1.27.1",
+      "emissions": "HBEFA4/PC_petrol_Euro-4",
+      "inputs": "ca16c0c872eb5914",
+      "placed": 1400,
+      "humans": 280,
+      "legs": 10678,
+      "goals": {
+        "goal_m": [
+          2000,
+          8000
+        ],
+        "notice_m": [
+          1000,
+          500
+        ],
+        "first_goal_fallbacks": 699,
+        "later_goal_fallbacks": 0,
+        "driven_legs_short_of_notice": 2
+      },
+      "events": 42,
+      "human_exposed": 1124,
+      "detected_969805084": 1,
+      "detected_519326495": 24,
+      "raw_flags": [
+        {
+          "car": "sumo_53",
+          "leg": 2,
+          "human": false,
+          "t": 584.7,
+          "end": 989.6,
+          "counted": 0,
+          "edge": "w9000000004",
+          "start_m": 294.84,
+          "planned_m": 292.56,
+          "same_edge": true,
+          "overshoot_m": 2.28,
+          "required": 2500,
+          "actual": 2498.2,
+          "deficit_m": 1.8,
+          "exposed": false,
+          "misses": 0,
+          "finished": false
+        },
+        {
+          "car": "sumo_410",
+          "leg": 4,
+          "human": false,
+          "t": 1447.8,
+          "end": 1879.1,
+          "counted": 1,
+          "edge": "w9000000004",
+          "start_m": 294.64,
+          "planned_m": 292.23,
+          "same_edge": true,
+          "overshoot_m": 2.41,
+          "required": 2500,
+          "actual": 2498.4,
+          "deficit_m": 1.6,
+          "exposed": true,
+          "misses": 0,
+          "finished": true
+        }
+      ],
+      "other_flags": {
+        "collisions": 0,
+        "teleports": 0,
+        "routing_failures": 0,
+        "human_settings": 0
+      },
+      "metrics": {
+        "legs_arriving": 4608,
+        "human_arriving": 844,
+        "human_km": 4703.556860000001,
+        "human_fuel_kg": 309.83177992000003,
+        "human_standing_pct": 19.03061649624436,
+        "measured_kg_per_arrival": 0.35971918147352433,
+        "km": 25412.692260000003,
+        "fuel_kg": 1657.58598823,
+        "litres_per_100_km": 8.790660027312986,
+        "hard_1k": 0.6513742902377183,
+        "harsh_1k": 0.08784982203863964,
+        "jerk_1k": 7.396705036485055,
+        "standing_pct": 18.57502946183056,
+        "missed_100_window": 3.736654804270463
+      }
+    }
+  ],
+  "audit": "https://github.com/samfrausto/hivemind-traffic/actions/runs/49639267498"
+}

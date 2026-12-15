@@ -160,3 +160,24 @@ The [three original paired runs](https://github.com/samfrausto/hivemind-traffic/
 [buffered_goals.py](buffered_goals.py) repeats the three matched seeds with **5 m extra required when drawing destinations only**. The draw rule uses 1,005 m plus 500 m per lane crossed. The original runtime threshold of 1,000 m plus 500 m per lane crossed, tolerance, horizon, scoring, checks, controllers and assignment are unchanged. This is a sensitivity analysis with a new destination stream. Do not pool it with the old runs. Run `python documentation/atlas-v7/buffered_goals.py 1` from a full clone, then repeat for seeds 2 and 3. It runs four processes at once.
 
 Compare v7 with its leader acceleration term removed for braking, then with plain AVs and tight following plus navigation for movement, arrivals, fuel per distance, total fuel and impacts on human-driven vehicles. Retain braking above both thresholds, high jerk and all safety checks. Goal arrival counts include legs starting before the window. The same three development seeds cannot support a population claim. If any flag persists, report it without retuning.
+
+## Original six-run diagnostic
+
+**The braking result changes with the threshold.** On three paired seeds, enabling the leader acceleration term reduced the frequency of braking above 3 m/s² by 55.7%, but braking above 4.5 m/s² rose 21.5% and high jerk rose 45.7%. All three changes had the same sign in every seed. The term uses consecutive simulator speeds. This tests one controller input. It cannot establish that a vehicle needs a radio to obtain it.
+
+| Outcome in minutes 20–40 | Leader term removed | Standard v7 |
+| --- | ---: | ---: |
+| Braking above 3 m/s² per 1,000 steps | 1.338 | 0.593 |
+| Braking above 4.5 m/s² per 1,000 steps | 0.062 | 0.076 |
+| High jerk per 1,000 steps | 4.882 | 7.114 |
+| Fleet km | 26,298.1 | 26,035.4 |
+| Fuel, kg | 1,687.99 | 1,674.58 |
+| Fuel, L/100 km | 8.651 | 8.671 |
+| Legs arriving | 4,659.7 | 4,682.3 |
+| Miss detections per 100 exposed human legs | 4.34 | 3.63 |
+
+The [six LA runs](https://github.com/samfrausto/hivemind-traffic/actions/runs/49625594794) placed 1,400 cars including 1,120 AVs and recorded no collisions or teleports. All six failed strict route notice checks. The [ledger audit](https://github.com/samfrausto/hivemind-traffic/actions/runs/49639267498) found 12 flags in 64,887 legs. Nine overlapped the scoring window. Each deficit was 1.1–2.5 m. Cars had passed the previous goal by 1.54–2.83 m before starting their new leg. This accounts for the deficits within the logged precision. All cases were retained. The results are descriptive.
+
+The two flagged roads refer to where a missed route was detected. With the term removed, 1 detection was on w969805084 and 77 on w519326495, among 145 detections on 3,351 exposed human legs. With v7, the counts were 6 and 69 among 124 detections on 3,429 exposed legs. The table averages seed rates with equal weights. The counts pool seeds. A missed route can be detected downstream of the actual fork.
+
+[Per-seed figures, flags, paired estimates and archive digests](leader-diagnostic.json) · [New draw with a five-metre allowance](https://github.com/samfrausto/hivemind-traffic/actions/runs/49639544130)
