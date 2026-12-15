@@ -1,0 +1,139 @@
+{
+  "study": "One paired development example in the I-10 / I-110 closed network",
+  "run": "https://github.com/samfrausto/hivemind-traffic/actions/runs/49619460903",
+  "step_s": 0.1,
+  "nominal_ledger_seconds": [
+    60,
+    360
+  ],
+  "movie_seconds_inclusive": [
+    300,
+    320
+  ],
+  "frames": 201,
+  "kg_per_litre": 0.742,
+  "limits": [
+    "Congestion buildup only.",
+    "Scripted multi-component treatment.",
+    "Both arms logged emergency braking.",
+    "Initial goal fallback used by 707 vehicles per arm."
+  ],
+  "arms": [
+    {
+      "arm": "av-off",
+      "seed": 1,
+      "requested": 1400,
+      "placed": 1400,
+      "treated": 1120,
+      "source": {
+        "commit": "8cef3f38a8a1b1bf01546e03799b36646ab33ce8",
+        "dirty": false
+      },
+      "sumo": "SUMO 1.27.1",
+      "emission": "HBEFA4/PC_petrol_Euro-4",
+      "inputs": "708ac66148a00100",
+      "km": 6433.920510000011,
+      "kg": 361.82017394999946,
+      "litres_per_100km": 7.579022246561361,
+      "standing_pct": 2.4112200695006427,
+      "hard_per_1000": 0.0716427857380873,
+      "high_jerk_per_1000": 4.684628933212738,
+      "collisions": 0,
+      "teleports": 0,
+      "reroute_failures": 0,
+      "goal_rule": {
+        "goal_m": [
+          2000,
+          8000
+        ],
+        "notice_m": [
+          1000,
+          500
+        ],
+        "first_goal_fallbacks": 707,
+        "later_goal_fallbacks": 0,
+        "driven_legs_short_of_notice": 0
+      }
+    },
+    {
+      "arm": "av-v7",
+      "seed": 1,
+      "requested": 1400,
+      "placed": 1400,
+      "treated": 1120,
+      "source": {
+        "commit": "8cef3f38a8a1b1bf01546e03799b36646ab33ce8",
+        "dirty": false
+      },
+      "sumo": "SUMO 1.27.1",
+      "emission": "HBEFA4/PC_petrol_Euro-4",
+      "inputs": "708ac66148a00100",
+      "km": 7933.5054400000045,
+      "kg": 449.14610541999986,
+      "litres_per_100km": 7.62989583800755,
+      "standing_pct": 3.8275098776598275,
+      "hard_per_1000": 0.5457704574665587,
+      "high_jerk_per_1000": 7.908316275527206,
+      "collisions": 0,
+      "teleports": 0,
+      "reroute_failures": 0,
+      "goal_rule": {
+        "goal_m": [
+          2000,
+          8000
+        ],
+        "notice_m": [
+          1000,
+          500
+        ],
+        "first_goal_fallbacks": 707,
+        "later_goal_fallbacks": 0,
+        "driven_legs_short_of_notice": 0
+      }
+    }
+  ],
+  "changes_v7_minus_off": {
+    "km": {
+      "delta": 1499.5849299999936,
+      "percent": 23.307483013960816
+    },
+    "kg": {
+      "delta": 87.3259314700004,
+      "percent": 24.135174807048788
+    },
+    "litres_per_100km": {
+      "delta": 0.05087359144618908,
+      "percent": 0.671242144318418
+    },
+    "standing_pct": {
+      "delta": 1.4162898081591848,
+      "percent": 58.7374759389961
+    },
+    "hard_per_1000": {
+      "delta": 0.4741276717284714,
+      "percent": 661.7940199335548
+    },
+    "high_jerk_per_1000": {
+      "delta": 3.2236873423144674,
+      "percent": 68.8141449039732
+    }
+  },
+  "archives": [
+    {
+      "name": "LA-traffic-replay",
+      "id": 16919595748,
+      "size_in_bytes": 27763485,
+      "digest": "sha256:2f1bf707c5a42454b155f94669875db40d9b59eacd7ae6fd150c1a33a7ef06b9",
+      "expires_at": "2027-01-14T19:05:36Z",
+      "url": "https://github.com/samfrausto/hivemind-traffic/actions/runs/49619460903/artifacts/16919595748"
+    },
+    {
+      "name": "LA-traffic-video",
+      "id": 16918113477,
+      "size_in_bytes": 1677663,
+      "digest": "sha256:867ae78466193315e0827a6ac4286b2af1383923bc6c7747fec86e90867ed729",
+      "expires_at": "2027-01-14T19:05:34Z",
+      "url": "https://github.com/samfrausto/hivemind-traffic/actions/runs/49619460903/artifacts/16918113477"
+    }
+  ]
+}

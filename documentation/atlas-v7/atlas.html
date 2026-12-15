@@ -330,8 +330,19 @@ draw();if(typeof ResizeObserver!=="undefined")new ResizeObserver(draw).observe(r
 <p class="small">The mean paired differences were +336.5 m and −40.7 m per car. Approximate 95% t intervals across seeds were +319.5 to +353.5 m and −57.0 to −24.4 m respectively. <a href="https://github.com/hudsonkaneko/hivemind-traffic/blob/17ea4e41b6aad759786de3617f153ae2446515cb/documentation/evidence/sumo-mappo-v4-stability/held-out-metrics.csv">Original per-seed records</a></p>
 </article></div></section>
 <section id="network"><div class="eyebrow">03 &nbsp; / &nbsp; Scripted SUMO controls</div><h2>The freeway test</h2>
-<p>For the demonstration, plain automated cars and v7 run on the same network at 80% assignment, with one common traffic seed. A six-minute capture illustrates the buildup period.</p>
-<p>The longer pilot compares five arms over three matched seeds. Estimates await a checked set of all 15 cells.</p>
+<div class="story"><article><h3>More movement during buildup, at a cost</h3>
+<p>With the same 1,400 cars and 1,120 assigned AVs, the scripted v7 fleet travelled farther than plain AVs in one seed. It also spent more time standing, braked hard more often and consumed slightly more modeled fuel per kilometre.</p>
+<div class="take"><a href="https://github.com/samfrausto/hivemind-traffic/actions/runs/49619460903/artifacts/16918113477">Side-by-side movie</a> &nbsp; · &nbsp; <a href="https://github.com/samfrausto/hivemind-traffic/actions/runs/49619460903/artifacts/16919595748">OpenUSD scene and raw trajectories</a><p class="small">Sign in to GitHub and save before January 14, 2027. The movie uses the west approach from 300 to 320 s. For the 3D replay open world.usda, choose /World/Cameras/Comparison and play frames 0–200.</p></div>
+<p class="small">The OpenUSD files passed automated composition and pose checks. The movie is an overhead rendering of SUMO vehicle positions. It does not show an Isaac Sim physics run.</p></article>
+<article><h3>All cars, seconds 60–360</h3>
+<table class="metrics"><thead><tr><th>Fleet metric</th><th>Plain</th><th>v7</th></tr></thead><tbody>
+<tr><td>Distance, km</td><td>6,433.92</td><td>7,933.51</td></tr>
+<tr><td>Fuel, kg</td><td>361.82</td><td>449.15</td></tr><tr><td>Fuel, L/100 km</td><td>7.579</td><td>7.630</td></tr>
+<tr><td>Standing</td><td>2.41%</td><td>3.83%</td></tr>
+<tr><td>Hard braking / 1k steps</td><td>0.072</td><td>0.546</td></tr>
+<tr><td>High jerk / 1k steps</td><td>4.685</td><td>7.908</td></tr></tbody></table>
+<p class="small">Seed 1 · SUMO 1.27.1 · HBEFA4 Euro 4 petrol · 0.742 kg/L. Both runs logged emergency braking and 707 initial destination fallbacks, with zero recorded collisions or teleports. <a href="https://github.com/samfrausto/hivemind-traffic/blob/research-v7-atlas-20261215/documentation/atlas-v7/LA-buildup.json">Measurements and hashes</a></p></article></div>
+<h3>Does the advantage last?</h3><p>The separate <a href="https://github.com/samfrausto/hivemind-traffic/actions/runs/49618317097">15-run pilot</a> measures minutes 20–40. Its five controllers and three seeds test whether the same trade-offs persist. Treat it as a development study.</p>
 <h3>Earlier development evidence</h3><p>At 2,000 requested cars and 80% automation, Hudson’s three release seeds showed 13.6% fewer hard-braking steps and 32.8% fewer high-jerk steps for v7 than v6. Distance fell 1.4%. Modeled fuel per kilometre rose 0.4%. Both versions already share information. This comparison tests easing off the brakes.</p>
 <p class="small"><a href="https://github.com/hudsonkaneko/hivemind-traffic/blob/49bac2b259b7ab024aa1ce4d98c9f8b0363e921c/documentation/release-v7.md">v7 release</a> · Aggregate development figures. The jerk comparison used a separate diagnostic.</p></section>
 <section id="methods"><div class="eyebrow">Study record &nbsp; / &nbsp; Limits</div><h2>What would count as evidence?</h2>

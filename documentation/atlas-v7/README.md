@@ -1,5 +1,24 @@
 # HiveMind traffic research • 15 December 2026
 
+## First LA result
+
+[LA-traffic-video.zip](https://github.com/samfrausto/hivemind-traffic/actions/runs/49619460903/artifacts/16918113477) · [LA-traffic-replay.zip](https://github.com/samfrausto/hivemind-traffic/actions/runs/49619460903/artifacts/16919595748) · [Capture job](https://github.com/samfrausto/hivemind-traffic/actions/runs/49619460903) · [Measurements and archive hashes](LA-buildup.json)
+
+The 20-second movie shows one section of the road. The fleet table uses the full network in nominal seconds 60–360 of the same six-minute run. The two GitHub archives expire on January 14, 2027 at about 19:05 UTC and require sign-in. The code below can regenerate both.
+
+| Network metric | Plain AVs | v7 | Difference |
+| --- | ---: | ---: | ---: |
+| Fleet distance, km | 6,433.92 | 7,933.51 | +23.31% |
+| Modeled fuel, kg | 361.82 | 449.15 | +24.14% |
+| Modeled L/100 km | 7.579 | 7.630 | +0.67% |
+| Standing steps | 2.41% | 3.83% | +1.42 pp |
+| Hard-braking steps per 1,000 | 0.072 | 0.546 | +0.474 |
+| High-jerk steps per 1,000 | 4.685 | 7.908 | +3.224 |
+
+One matched seed establishes a trade-off during buildup. More vehicle-kilometres in a closed circulating network can include detours. They do not measure trip completion. Both arms logged emergency braking and 707 fallbacks when selecting first destinations. There were no recorded collisions, teleports or reroute failures. The calculation uses SUMO 1.27.1 HBEFA4/PC_petrol_Euro-4 and 0.742 kg/L. Neither controller uses the MAPPO actor. The [longer pilot](https://github.com/samfrausto/hivemind-traffic/actions/runs/49618317097) measures minutes 20–40.
+
+The movie draws 201 position samples per arm. The scene passed OpenUSD composition and sampled coordinate checks in an independent directory. The [browser test](https://github.com/samfrausto/hivemind-traffic/actions/runs/49621282273) and [clean clone](https://github.com/samfrausto/hivemind-traffic/actions/runs/49621282262) verified the initial offline edition, and the [Python check](https://github.com/samfrausto/hivemind-traffic/actions/runs/49618317097) passed on the archived ML data and braking results.
+
 ## Three distinct questions
 
 **Passing and following.** On 50 matched 60-second three-lane tests the selected MAPPO actor moved the four controlled cars 336.5 m farther per car than the fixed-lane reference, on average. A scripted controller went 40.7 m farther than the learned one. The fixed-lane reference cannot independently change lanes. These figures describe controlled vehicles in one fixture. They do not measure whole-network throughput or isolate messaging.
