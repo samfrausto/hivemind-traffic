@@ -4,6 +4,34 @@ Start with Sam's PC as **1** and Hudson's as **2**. Choose one coordinator with 
 
 The [research question and methods](CURRENT-PLAN.md) stay fixed. Each row of the [manifest](pilot-manifest.csv) runs once. The pilot covers 18 circulating traffic settings, three traffic seeds and both no-link controls. The [54 open-merge settings](merge-grid.csv) remain a separate experiment. No amount of parallelism gives the released simulator independent mainline inflow and ramp entry controls.
 
+## Quick start for two Windows PCs
+
+Use Git, Python 3.11 with the Python launcher, and Google Drive for desktop. On PC 2, add a shortcut to the shared folder in My Drive. Make the folder available offline on both PCs. Its name is `Hivemind-v7-pilot-20261215`. Confirm both PCs are looking at the same Drive folder. Never create a second folder with that name. Keep the local clone outside Drive. Use a short writable directory.
+
+**Choose this startup route or the manual instructions below.** Use one worker per machine. From PowerShell, clone once into a fresh folder, then use the [two-PC starter](../../tools/start_v7_pc.py). Stop if cloning fails.
+
+```powershell
+git clone --branch research-v7-atlas-20261215 https://github.com/samfrausto/hivemind-traffic.git v7start
+```
+
+PC 1 initializes the existing empty folder. Keep the window open and give PC 2 the study ID it prints. Do not start a second worker.
+
+```powershell
+py -3.11 .\v7start\tools\start_v7_pc.py 1
+```
+
+PC 2 joins after the ID and initial files have arrived. Enter the ID from PC 1 when prompted.
+
+```powershell
+py -3.11 .\v7start\tools\start_v7_pc.py 2
+```
+
+The starter looks for a single matching folder under a mounted My Drive and otherwise asks for a local path. An explicit `--study "full path"` also works. It prepares the pinned research revision `5d9992bc6bddd39d8811de59e173cc1aa47a67d1` under `outputs/pilot`, sets up the traffic environment there and uses that revision's unmodified worker. A Windows lock prevents a second starter in the same user session. On PC 2 the starter refuses an empty study or the wrong ID. The earlier manual PC 2 instructions remain compatible. Use only one route per machine.
+
+Both starters run the machine checks. They save the GUI's own five-case preview, then compare a direct cell's inputs and three ledgers against the launcher's real automated self-test. This performs the launcher checks without opening another GUI sweep. The extra tests do not count toward the study. The two workers each use two concurrent cases and wait at every review boundary. The starter never advances or retries failed research cases automatically.
+
+**For monitoring and review**, open a second PowerShell window, change to `v7start\outputs\pilot`, set `$study` to the printed synced folder path and follow [section 4](#4-coordinator-and-independent-reviewer). On an error retain the full logs. To resume, rerun the starter command for your PC after the old worker is stopped and the folder has synced. For an interrupted attempt needing a documented retry, use the manual instructions from that same pinned pilot directory.
+
 ## 1. On each PC
 
 Use Windows, Git and Python 3.11 with the Python launcher. Use a short writable path and a full clone. The simulator commit must be present in Git history. A downloaded source ZIP is insufficient. Start PowerShell in a writable local folder. Keep the clone outside any synced directory.

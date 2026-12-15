@@ -12,6 +12,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import v7_fleet as fleet  # noqa: E402
+import start_v7_pc as starter  # noqa: E402
 
 
 @pytest.mark.parametrize('pcs', [1, 2, 3, 4, 5])
@@ -107,7 +108,13 @@ def test_real_cells_on_two_local_workers(monkeypatch):
     try:
         with tempfile.TemporaryDirectory(dir=ROOT / 'outputs') as tmp:
             folder = Path(tmp)
-            fleet.init(folder, 2)
+            with pytest.raises(RuntimeError, match='must wait'):
+                starter.join(fleet, folder, 2, 'invalid')
+            study = starter.join(fleet, folder, 1)['id']
+            with pytest.raises(RuntimeError, match='does not match'):
+                starter.join(fleet, folder, 2, 'invalid')
+            assert starter.join(fleet, folder, 2, study)['id'] == study
+            assert starter.join(fleet, folder, 1)['id'] == study
             fleet.work(folder, pc, 2)
             fleet.status(folder)
             # Simulate an interrupted transfer. Restore from PC 1 without a second simulation.
@@ -147,3 +154,48 @@ def test_real_cells_on_two_local_workers(monkeypatch):
         for path in roots:
             assert path.parent == ROOT / 'outputs' and path.name.startswith('v7-')
             subprocess.run(['git', 'worktree', 'remove', '--force', str(path)], cwd=ROOT, check=True)
+
+
+def test_starter_finds_only_existing_study_and_checks_preview(tmp_path):
+    shared = tmp_path / 'My Drive' / starter.FOLDER
+    shared.mkdir(parents=True)
+    assert starter.choose_study(drives=[tmp_path]) == shared.resolve()
+    with pytest.raises(RuntimeError, match='existing synced'):
+        starter.choose_study(tmp_path)
+    (shared / 'coordinator.txt').write_text('building')
+    with pytest.raises(RuntimeError, match='incomplete'):
+        starter.join(fleet, shared, 1)
+    plan = starter.preview(ROOT)
+    assert plan['runs']['total'] == 5 and plan['arms'] == ['human', 'av-off', 'av-v7']
+
+
+def test_starter_rejects_ledger_drift_and_caches_parity(monkeypatch, tmp_path):
+    monkeypatch.setattr(starter, 'preview', lambda path: starter_plan)
+    starter_plan = {'runs': {'total': 5}}
+    monkeypatch.setattr(fleet, 'uid', lambda: 'test')
+    case = fleet.key((600, 1, 80, 'av-off'))
+    src = tmp_path / fleet.SWEEP / 'launcher-selftest' / case
+    dst = tmp_path / fleet.SWEEP / 'parity-test' / case
+    src.mkdir(parents=True)
+    (src / 'burden.json').write_text('{"inputs_sha":"known"}')
+    for filename in ('trips.csv', 'car_ledger.csv', 'leg_ledger.csv'):
+        (src / filename).write_text('example\n1\n')
+
+    def direct(sim, out, params, minutes, warmup):
+        assert sim == tmp_path and out == dst and fleet.key(params) == case
+        assert (minutes, warmup) == (5, 120)
+        shutil.copytree(src, out, dirs_exist_ok=True)
+
+    monkeypatch.setattr(fleet, 'run', direct)
+
+    def drift(*args):
+        direct(*args)
+        (dst / 'car_ledger.csv').write_text('example\n2\n')
+
+    monkeypatch.setattr(fleet, 'run', drift)
+    with pytest.raises(RuntimeError, match='parity failed'):
+        starter.parity(fleet, tmp_path)
+    monkeypatch.setattr(fleet, 'run', direct)
+    starter.parity(fleet, tmp_path)
+    monkeypatch.setattr(fleet, 'run', lambda *args: pytest.fail('replayed parity'))
+    starter.parity(fleet, tmp_path)

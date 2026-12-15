@@ -5,6 +5,10 @@ Dates below use America/Los_Angeles. Existing experiment reports remain the
 authority for historical measurements and failures. Release entries state what changed, how it affects tests
 and results, what was tested, and the limits.
 
+## 2026-12-15 - Windows two-PC startup
+
+The [two-PC starter](atlas-v7/DISTRIBUTED.md) sets up the frozen research revision, restricts initialization to PC 1 and verifies the shared study ID before PC 2 joins. Added tests for folder selection, ID mismatch, partial setup and independent launcher checks. No simulator or policy edits.
+
 ## 2026-12-15 - Shared-folder pilot
 
 Added [distributed execution](atlas-v7/DISTRIBUTED.md) with static per-stage ownership, a shared map, isolated local workers, checksummed raw archives and cumulative paired review. Tests include a short two-worktree exercise. This changes scheduling only. The release simulator and open-merge status are unchanged.
