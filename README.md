@@ -9,6 +9,7 @@ all-human run; a live 3D view draws a running scene in Isaac Sim.
 
 ## Start here
 
+- **[Offline interactive atlas](documentation/atlas-v7/atlas.html)** — download the HTML and open it in a browser to play the side-by-side demo.
 - **[Research evidence and reproduction guide](documentation/atlas-v7/README.md)** — paired learning results, braking replay and the v7 freeway pilot.
 
 - **[Handoff guide](documentation/handoff.md)**: install, check the machine, run a sweep, which arm is which, what

@@ -1,0 +1,36 @@
+name: Offline atlas verification
+on:
+  push:
+    branches: ['research-v7-atlas-20261215']
+    paths:
+      - 'documentation/atlas-v7/atlas.html'
+      - 'documentation/atlas-v7/check_browser.py'
+      - '.github/workflows/atlas-browser.yml'
+permissions:
+  contents: read
+jobs:
+  demo:
+    if: github.repository == 'samfrausto/hivemind-traffic'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.11'
+      - name: Test offline playback, exports and four viewport sizes
+        run: |
+          python -m pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+          python documentation/atlas-v7/check_browser.py
+      - name: Save offline page and browser previews
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: HiveMind-browser-demo
+          path: |
+            documentation/atlas-v7/atlas.html
+            outputs/atlas-browser/*.png
+          retention-days: 30

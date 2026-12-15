@@ -58,3 +58,7 @@ python documentation/atlas-v7/replay.py manifest
 Use a fresh outputs/atlas-replay directory. The program preserves prior results by refusing to start inside an existing capture. In the output package, keep world.usda, motion.usdc, layout.usda, model.usda and map together. Select /World/Cameras/Comparison or the Plain and Cooperative cameras, then play frames 0–200 at 10 ticks per second. Pose records give the SUMO front bumper and angle. Drawing uses the project's road-height correction, centers vehicles 2.3 m behind their bumper, and applies yaw of 90° minus the SUMO angle. Instancer IDs index slot-ids.json. Plain and cooperative positions are offset by −2,300 m and +2,300 m. There is no physics or sensor simulation in the replay.
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), Open Database License. See [map provenance](../../highway_usd/la_10_110/PROVENANCE.md).
+
+## Presentation
+
+Download [the self-contained atlas](atlas.html) and open it in a current browser. It embeds the measured ML endpoint comparison, the one-lane model, the radio grid and an overhead lane diagram. The positions in the braking display belong to the eight-car model. The LA capture is separate. [Offline browser checks](check_browser.py) exercise the controls, four viewport sizes and five data downloads. The [upstream reference inventory](upstream-refs.json) identifies 100 branch tips, seven releases and release-only assets. Identifiers are not an archive of divergent histories.
