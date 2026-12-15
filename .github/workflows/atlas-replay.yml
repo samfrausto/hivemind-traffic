@@ -36,7 +36,8 @@ jobs:
         id: capture
         run: python documentation/atlas-v7/replay.py run
       - name: Install video encoder and OpenUSD
-        run: python -m pip install --only-binary=:all: imageio-ffmpeg==0.6.0 usd-core==25.11
+        run: |
+          python -m pip install --only-binary=:all: imageio-ffmpeg==0.6.0 usd-core==25.11
       - name: Render the paired trajectory video
         id: render
         run: python documentation/atlas-v7/replay.py movie
