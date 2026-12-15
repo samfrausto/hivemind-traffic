@@ -1,0 +1,60 @@
+name: Atlas SUMO development pilot
+on:
+  push:
+    branches: ['research-v7-atlas-20261215']
+    paths: ['.github/workflows/atlas-v7-pilot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: atlas-v7-development
+  cancel-in-progress: false
+jobs:
+  pilot:
+    if: github.repository == 'samfrausto/hivemind-traffic'
+    runs-on: windows-latest
+    timeout-minutes: 330
+    env:
+      HIVEMIND_JUNCTION_HOLD: '1'
+      PYTHONHASHSEED: '0'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.11'
+      - name: Install pinned simulator
+        run: |
+          python -m pip install -r requirements-ci.txt
+          python -m pip check
+          sumo --version
+      - name: Verify paired ML analysis and original braking code
+        run: |
+          python documentation/atlas-v7/verify_ml.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python documentation/atlas-v7/verify_braking.py
+      - name: Run the development design with the released controller sources
+        run: python documentation/atlas-v7/atlas_sweep.py pilot --jobs 3
+      - name: Report all arm estimates
+        if: always()
+        run: |
+          if (Test-Path 'outputs/sumo-sweep/atlas-v7-20261215/atlas-3.json') {
+            python -c "import json; d=json.load(open('outputs/sumo-sweep/atlas-v7-20261215/atlas-3.json')); print('Strict exit',d['strict_exit']); print(json.dumps(d['cells'])); print(json.dumps(d['paired']))"
+          }
+      - name: Preserve the raw development records including failed cases
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: atlas-sumo-evidence
+          path: |
+            outputs/sumo-sweep/**/*.json
+            outputs/sumo-sweep/**/*.sha256
+            outputs/sumo-sweep/**/*.csv
+            outputs/sumo-sweep/**/*.csv.gz
+            outputs/sumo-sweep/**/*.log
+          if-no-files-found: warn
+          retention-days: 7
