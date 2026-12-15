@@ -5,6 +5,13 @@ Dates below use America/Los_Angeles. Existing experiment reports remain the
 authority for historical measurements and failures. Release entries state what changed, how it affects tests
 and results, what was tested, and the limits.
 
+## 2026-12-15 - Research branch comparison and pilot
+
+Added the [research record](atlas-v7/README.md), archived paired ML analysis, single-lane numerical reproduction,
+diagnostic OpenUSD replay and a separate SUMO development runner. The source controllers are unchanged.
+A completed v7 network study requires checked run artifacts. The independent braking model and the earlier
+learning records answer different questions.
+
 ## 2026-12-15 - The repository keeps only what the releases use
 
 - **Changed:** main keeps what release v7 runs or documents: the sweep and every arm from v2 to v7 with the no-link

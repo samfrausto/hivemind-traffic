@@ -9,6 +9,8 @@ all-human run; a live 3D view draws a running scene in Isaac Sim.
 
 ## Start here
 
+- **[Research evidence and reproduction guide](documentation/atlas-v7/README.md)** — paired learning results, braking replay and the v7 freeway pilot.
+
 - **[Handoff guide](documentation/handoff.md)**: install, check the machine, run a sweep, which arm is which, what
   the output columns mean, known issues.
 - Release guides, newest first: [v7](documentation/release-v7.md), [v6](documentation/release-v6.md),

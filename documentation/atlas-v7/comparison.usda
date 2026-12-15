@@ -1,0 +1,2829 @@
+#usda 1.0
+(
+ defaultPrim = "World"
+ metersPerUnit = 1
+ upAxis = "Z"
+ timeCodesPerSecond = 100
+ framesPerSecond = 20
+ startTimeCode = 0
+ endTimeCode = 909
+)
+class Xform "Car0" {
+def Cube "Body" {
+ double size = 1
+ double3 xformOp:translate = (0, 0, 0.63)
+ double3 xformOp:scale = (4.8, 1.85, 0.78)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.96,0.39,0.12)]
+}
+def Cube "Glass" {
+ double size = 1
+ double3 xformOp:translate = (-0.15, 0, 1.22)
+ double3 xformOp:scale = (2.55, 1.72, 0.51)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.045,0.09,0.16)]
+}
+def Cube "Roof" {
+ double size = 1
+ double3 xformOp:translate = (-0.22, 0, 1.495)
+ double3 xformOp:scale = (1.69, 1.6, 0.06)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.96,0.39,0.12)]
+}
+def Cylinder "Wheel_0" {
+ uniform token axis = "Y"
+ double radius = 0.34
+ double height = 0.23
+ double3 xformOp:translate = (-1.46, -0.86, 0.34)
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+ color3f[] primvars:displayColor = [(0.025,0.025,0.035)]
+}
+def Cylinder "Wheel_1" {
+ uniform token axis = "Y"
+ double radius = 0.34
+ double height = 0.23
+ double3 xformOp:translate = (1.46, -0.86, 0.34)
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+ color3f[] primvars:displayColor = [(0.025,0.025,0.035)]
+}
+def Cylinder "Wheel_2" {
+ uniform token axis = "Y"
+ double radius = 0.34
+ double height = 0.23
+ double3 xformOp:translate = (-1.46, 0.86, 0.34)
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+ color3f[] primvars:displayColor = [(0.025,0.025,0.035)]
+}
+def Cylinder "Wheel_3" {
+ uniform token axis = "Y"
+ double radius = 0.34
+ double height = 0.23
+ double3 xformOp:translate = (1.46, 0.86, 0.34)
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+ color3f[] primvars:displayColor = [(0.025,0.025,0.035)]
+}
+}
+class Xform "Car1" {
+def Cube "Body" {
+ double size = 1
+ double3 xformOp:translate = (0, 0, 0.63)
+ double3 xformOp:scale = (4.8, 1.85, 0.78)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.02,0.65,0.61)]
+}
+def Cube "Glass" {
+ double size = 1
+ double3 xformOp:translate = (-0.15, 0, 1.22)
+ double3 xformOp:scale = (2.55, 1.72, 0.51)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.045,0.09,0.16)]
+}
+def Cube "Roof" {
+ double size = 1
+ double3 xformOp:translate = (-0.22, 0, 1.495)
+ double3 xformOp:scale = (1.69, 1.6, 0.06)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.02,0.65,0.61)]
+}
+def Cylinder "Wheel_0" {
+ uniform token axis = "Y"
+ double radius = 0.34
+ double height = 0.23
+ double3 xformOp:translate = (-1.46, -0.86, 0.34)
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+ color3f[] primvars:displayColor = [(0.025,0.025,0.035)]
+}
+def Cylinder "Wheel_1" {
+ uniform token axis = "Y"
+ double radius = 0.34
+ double height = 0.23
+ double3 xformOp:translate = (1.46, -0.86, 0.34)
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+ color3f[] primvars:displayColor = [(0.025,0.025,0.035)]
+}
+def Cylinder "Wheel_2" {
+ uniform token axis = "Y"
+ double radius = 0.34
+ double height = 0.23
+ double3 xformOp:translate = (-1.46, 0.86, 0.34)
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+ color3f[] primvars:displayColor = [(0.025,0.025,0.035)]
+}
+def Cylinder "Wheel_3" {
+ uniform token axis = "Y"
+ double radius = 0.34
+ double height = 0.23
+ double3 xformOp:translate = (1.46, 0.86, 0.34)
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+ color3f[] primvars:displayColor = [(0.025,0.025,0.035)]
+}
+}
+class Xform "Car2" {
+def Cube "Body" {
+ double size = 1
+ double3 xformOp:translate = (0, 0, 0.63)
+ double3 xformOp:scale = (4.8, 1.85, 0.78)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.89,0.9,0.94)]
+}
+def Cube "Glass" {
+ double size = 1
+ double3 xformOp:translate = (-0.15, 0, 1.22)
+ double3 xformOp:scale = (2.55, 1.72, 0.51)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.045,0.09,0.16)]
+}
+def Cube "Roof" {
+ double size = 1
+ double3 xformOp:translate = (-0.22, 0, 1.495)
+ double3 xformOp:scale = (1.69, 1.6, 0.06)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.89,0.9,0.94)]
+}
+def Cylinder "Wheel_0" {
+ uniform token axis = "Y"
+ double radius = 0.34
+ double height = 0.23
+ double3 xformOp:translate = (-1.46, -0.86, 0.34)
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+ color3f[] primvars:displayColor = [(0.025,0.025,0.035)]
+}
+def Cylinder "Wheel_1" {
+ uniform token axis = "Y"
+ double radius = 0.34
+ double height = 0.23
+ double3 xformOp:translate = (1.46, -0.86, 0.34)
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+ color3f[] primvars:displayColor = [(0.025,0.025,0.035)]
+}
+def Cylinder "Wheel_2" {
+ uniform token axis = "Y"
+ double radius = 0.34
+ double height = 0.23
+ double3 xformOp:translate = (-1.46, 0.86, 0.34)
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+ color3f[] primvars:displayColor = [(0.025,0.025,0.035)]
+}
+def Cylinder "Wheel_3" {
+ uniform token axis = "Y"
+ double radius = 0.34
+ double height = 0.23
+ double3 xformOp:translate = (1.46, 0.86, 0.34)
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+ color3f[] primvars:displayColor = [(0.025,0.025,0.035)]
+}
+}
+def Xform "World" {
+ custom string experiment = "Eight-car IDM | top sensors | bottom shared | independent simulation | no physics"
+ custom double headway = 0.8
+ custom double lag = 1
+ custom double initialSpeed = 29
+ custom double leaderBrake = 9
+ custom double followerLimit = 9
+ def Xform "Environment" {
+def Cube "Road_0" {
+ double size = 1
+ double3 xformOp:translate = (-83.38884999999998, 7, -0.14)
+ double3 xformOp:scale = (288.22230000000013, 6, 0.25)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.08,0.1,0.14)]
+}
+def Cube "Stripe_0" {
+ double size = 1
+ double3 xformOp:translate = (-83.38884999999998, 9.4, -0.01)
+ double3 xformOp:scale = (288.22230000000013, 0.18, 0.015)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.96,0.39,0.12)]
+}
+def Cube "Edge_0" {
+ double size = 1
+ double3 xformOp:translate = (-83.38884999999998, 4.6, -0.01)
+ double3 xformOp:scale = (288.22230000000013, 0.12, 0.015)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.88,0.88,0.88)]
+}
+def Cube "Mark_0_0" {
+ double size = 1
+ double3 xformOp:translate = (-225.50000000000003, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_10" {
+ double size = 1
+ double3 xformOp:translate = (-215.50000000000003, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_20" {
+ double size = 1
+ double3 xformOp:translate = (-205.50000000000003, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_30" {
+ double size = 1
+ double3 xformOp:translate = (-195.50000000000003, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_40" {
+ double size = 1
+ double3 xformOp:translate = (-185.50000000000003, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_50" {
+ double size = 1
+ double3 xformOp:translate = (-175.50000000000003, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_60" {
+ double size = 1
+ double3 xformOp:translate = (-165.50000000000003, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_70" {
+ double size = 1
+ double3 xformOp:translate = (-155.50000000000003, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_80" {
+ double size = 1
+ double3 xformOp:translate = (-145.50000000000003, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_90" {
+ double size = 1
+ double3 xformOp:translate = (-135.50000000000003, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_100" {
+ double size = 1
+ double3 xformOp:translate = (-125.50000000000003, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_110" {
+ double size = 1
+ double3 xformOp:translate = (-115.50000000000003, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_120" {
+ double size = 1
+ double3 xformOp:translate = (-105.50000000000003, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_130" {
+ double size = 1
+ double3 xformOp:translate = (-95.50000000000003, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_140" {
+ double size = 1
+ double3 xformOp:translate = (-85.50000000000003, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_150" {
+ double size = 1
+ double3 xformOp:translate = (-75.50000000000003, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_160" {
+ double size = 1
+ double3 xformOp:translate = (-65.50000000000003, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_170" {
+ double size = 1
+ double3 xformOp:translate = (-55.50000000000003, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_180" {
+ double size = 1
+ double3 xformOp:translate = (-45.50000000000003, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_190" {
+ double size = 1
+ double3 xformOp:translate = (-35.50000000000003, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_200" {
+ double size = 1
+ double3 xformOp:translate = (-25.50000000000003, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_210" {
+ double size = 1
+ double3 xformOp:translate = (-15.500000000000028, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_220" {
+ double size = 1
+ double3 xformOp:translate = (-5.500000000000028, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_230" {
+ double size = 1
+ double3 xformOp:translate = (4.499999999999972, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_240" {
+ double size = 1
+ double3 xformOp:translate = (14.499999999999972, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_250" {
+ double size = 1
+ double3 xformOp:translate = (24.49999999999997, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_260" {
+ double size = 1
+ double3 xformOp:translate = (34.49999999999997, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_270" {
+ double size = 1
+ double3 xformOp:translate = (44.49999999999997, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_0_280" {
+ double size = 1
+ double3 xformOp:translate = (54.49999999999997, 8.8, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Road_1" {
+ double size = 1
+ double3 xformOp:translate = (-83.38884999999998, -7, -0.14)
+ double3 xformOp:scale = (288.22230000000013, 6, 0.25)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.08,0.1,0.14)]
+}
+def Cube "Stripe_1" {
+ double size = 1
+ double3 xformOp:translate = (-83.38884999999998, -4.6, -0.01)
+ double3 xformOp:scale = (288.22230000000013, 0.18, 0.015)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.02,0.65,0.61)]
+}
+def Cube "Edge_1" {
+ double size = 1
+ double3 xformOp:translate = (-83.38884999999998, -9.4, -0.01)
+ double3 xformOp:scale = (288.22230000000013, 0.12, 0.015)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.88,0.88,0.88)]
+}
+def Cube "Mark_1_0" {
+ double size = 1
+ double3 xformOp:translate = (-225.50000000000003, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_10" {
+ double size = 1
+ double3 xformOp:translate = (-215.50000000000003, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_20" {
+ double size = 1
+ double3 xformOp:translate = (-205.50000000000003, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_30" {
+ double size = 1
+ double3 xformOp:translate = (-195.50000000000003, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_40" {
+ double size = 1
+ double3 xformOp:translate = (-185.50000000000003, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_50" {
+ double size = 1
+ double3 xformOp:translate = (-175.50000000000003, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_60" {
+ double size = 1
+ double3 xformOp:translate = (-165.50000000000003, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_70" {
+ double size = 1
+ double3 xformOp:translate = (-155.50000000000003, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_80" {
+ double size = 1
+ double3 xformOp:translate = (-145.50000000000003, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_90" {
+ double size = 1
+ double3 xformOp:translate = (-135.50000000000003, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_100" {
+ double size = 1
+ double3 xformOp:translate = (-125.50000000000003, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_110" {
+ double size = 1
+ double3 xformOp:translate = (-115.50000000000003, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_120" {
+ double size = 1
+ double3 xformOp:translate = (-105.50000000000003, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_130" {
+ double size = 1
+ double3 xformOp:translate = (-95.50000000000003, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_140" {
+ double size = 1
+ double3 xformOp:translate = (-85.50000000000003, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_150" {
+ double size = 1
+ double3 xformOp:translate = (-75.50000000000003, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_160" {
+ double size = 1
+ double3 xformOp:translate = (-65.50000000000003, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_170" {
+ double size = 1
+ double3 xformOp:translate = (-55.50000000000003, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_180" {
+ double size = 1
+ double3 xformOp:translate = (-45.50000000000003, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_190" {
+ double size = 1
+ double3 xformOp:translate = (-35.50000000000003, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_200" {
+ double size = 1
+ double3 xformOp:translate = (-25.50000000000003, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_210" {
+ double size = 1
+ double3 xformOp:translate = (-15.500000000000028, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_220" {
+ double size = 1
+ double3 xformOp:translate = (-5.500000000000028, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_230" {
+ double size = 1
+ double3 xformOp:translate = (4.499999999999972, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_240" {
+ double size = 1
+ double3 xformOp:translate = (14.499999999999972, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_250" {
+ double size = 1
+ double3 xformOp:translate = (24.49999999999997, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_260" {
+ double size = 1
+ double3 xformOp:translate = (34.49999999999997, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_270" {
+ double size = 1
+ double3 xformOp:translate = (44.49999999999997, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+def Cube "Mark_1_280" {
+ double size = 1
+ double3 xformOp:translate = (54.49999999999997, -5.2, -0.01)
+ double3 xformOp:scale = (3, 0.1, 0.01)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.75,0.8,0.8)]
+}
+}
+ def Xform "Vehicles" {
+def Xform "Sensing" {
+def Xform "Vehicle_00" ( prepend inherits = </Car2> ) {
+ double3 xformOp:translate.timeSamples = {
+0: (0.00000, 7, 0),
+5: (1.43875, 7, 0),
+10: (2.85500, 7, 0),
+15: (4.24875, 7, 0),
+20: (5.62000, 7, 0),
+25: (6.96875, 7, 0),
+30: (8.29500, 7, 0),
+35: (9.59875, 7, 0),
+40: (10.88000, 7, 0),
+45: (12.13875, 7, 0),
+50: (13.37500, 7, 0),
+55: (14.58875, 7, 0),
+60: (15.78000, 7, 0),
+65: (16.94875, 7, 0),
+70: (18.09500, 7, 0),
+75: (19.21875, 7, 0),
+80: (20.32000, 7, 0),
+85: (21.39875, 7, 0),
+90: (22.45500, 7, 0),
+95: (23.48875, 7, 0),
+100: (24.50000, 7, 0),
+105: (25.48875, 7, 0),
+110: (26.45500, 7, 0),
+115: (27.39875, 7, 0),
+120: (28.32000, 7, 0),
+125: (29.21875, 7, 0),
+130: (30.09500, 7, 0),
+135: (30.94875, 7, 0),
+140: (31.78000, 7, 0),
+145: (32.58875, 7, 0),
+150: (33.37500, 7, 0),
+155: (34.13875, 7, 0),
+160: (34.88000, 7, 0),
+165: (35.59875, 7, 0),
+170: (36.29500, 7, 0),
+175: (36.96875, 7, 0),
+180: (37.62000, 7, 0),
+185: (38.24875, 7, 0),
+190: (38.85500, 7, 0),
+195: (39.43875, 7, 0),
+200: (40.00000, 7, 0),
+205: (40.53875, 7, 0),
+210: (41.05500, 7, 0),
+215: (41.54875, 7, 0),
+220: (42.02000, 7, 0),
+225: (42.46875, 7, 0),
+230: (42.89500, 7, 0),
+235: (43.29875, 7, 0),
+240: (43.68000, 7, 0),
+245: (44.03875, 7, 0),
+250: (44.37500, 7, 0),
+255: (44.68875, 7, 0),
+260: (44.98000, 7, 0),
+265: (45.24875, 7, 0),
+270: (45.49500, 7, 0),
+275: (45.71875, 7, 0),
+280: (45.92000, 7, 0),
+285: (46.09875, 7, 0),
+290: (46.25500, 7, 0),
+295: (46.38875, 7, 0),
+300: (46.50000, 7, 0),
+305: (46.58875, 7, 0),
+310: (46.65500, 7, 0),
+315: (46.69875, 7, 0),
+320: (46.72000, 7, 0),
+325: (46.72230, 7, 0),
+330: (46.72230, 7, 0),
+335: (46.72230, 7, 0),
+340: (46.72230, 7, 0),
+345: (46.72230, 7, 0),
+350: (46.72230, 7, 0),
+355: (46.72230, 7, 0),
+360: (46.72230, 7, 0),
+365: (46.72230, 7, 0),
+370: (46.72230, 7, 0),
+375: (46.72230, 7, 0),
+380: (46.72230, 7, 0),
+385: (46.72230, 7, 0),
+390: (46.72230, 7, 0),
+395: (46.72230, 7, 0),
+400: (46.72230, 7, 0),
+405: (46.72230, 7, 0),
+410: (46.72230, 7, 0),
+415: (46.72230, 7, 0),
+420: (46.72230, 7, 0),
+425: (46.72230, 7, 0),
+430: (46.72230, 7, 0),
+435: (46.72230, 7, 0),
+440: (46.72230, 7, 0),
+445: (46.72230, 7, 0),
+450: (46.72230, 7, 0),
+455: (46.72230, 7, 0),
+460: (46.72230, 7, 0),
+465: (46.72230, 7, 0),
+470: (46.72230, 7, 0),
+475: (46.72230, 7, 0),
+480: (46.72230, 7, 0),
+485: (46.72230, 7, 0),
+490: (46.72230, 7, 0),
+495: (46.72230, 7, 0),
+500: (46.72230, 7, 0),
+505: (46.72230, 7, 0),
+510: (46.72230, 7, 0),
+515: (46.72230, 7, 0),
+520: (46.72230, 7, 0),
+525: (46.72230, 7, 0),
+530: (46.72230, 7, 0),
+535: (46.72230, 7, 0),
+540: (46.72230, 7, 0),
+545: (46.72230, 7, 0),
+550: (46.72230, 7, 0),
+555: (46.72230, 7, 0),
+560: (46.72230, 7, 0),
+565: (46.72230, 7, 0),
+570: (46.72230, 7, 0),
+575: (46.72230, 7, 0),
+580: (46.72230, 7, 0),
+585: (46.72230, 7, 0),
+590: (46.72230, 7, 0),
+595: (46.72230, 7, 0),
+600: (46.72230, 7, 0),
+605: (46.72230, 7, 0),
+610: (46.72230, 7, 0),
+615: (46.72230, 7, 0),
+620: (46.72230, 7, 0),
+625: (46.72230, 7, 0),
+630: (46.72230, 7, 0),
+635: (46.72230, 7, 0),
+640: (46.72230, 7, 0),
+645: (46.72230, 7, 0),
+650: (46.72230, 7, 0),
+655: (46.72230, 7, 0),
+660: (46.72230, 7, 0),
+665: (46.72230, 7, 0),
+670: (46.72230, 7, 0),
+675: (46.72230, 7, 0),
+680: (46.72230, 7, 0),
+685: (46.72230, 7, 0),
+690: (46.72230, 7, 0),
+695: (46.72230, 7, 0),
+700: (46.72230, 7, 0),
+705: (46.72230, 7, 0),
+710: (46.72230, 7, 0),
+715: (46.72230, 7, 0),
+720: (46.72230, 7, 0),
+725: (46.72230, 7, 0),
+730: (46.72230, 7, 0),
+735: (46.72230, 7, 0),
+740: (46.72230, 7, 0),
+745: (46.72230, 7, 0),
+750: (46.72230, 7, 0),
+755: (46.72230, 7, 0),
+760: (46.72230, 7, 0),
+765: (46.72230, 7, 0),
+770: (46.72230, 7, 0),
+775: (46.72230, 7, 0),
+780: (46.72230, 7, 0),
+785: (46.72230, 7, 0),
+790: (46.72230, 7, 0),
+795: (46.72230, 7, 0),
+800: (46.72230, 7, 0),
+805: (46.72230, 7, 0),
+810: (46.72230, 7, 0),
+815: (46.72230, 7, 0),
+820: (46.72230, 7, 0),
+825: (46.72230, 7, 0),
+830: (46.72230, 7, 0),
+835: (46.72230, 7, 0),
+840: (46.72230, 7, 0),
+845: (46.72230, 7, 0),
+850: (46.72230, 7, 0),
+855: (46.72230, 7, 0),
+860: (46.72230, 7, 0),
+865: (46.72230, 7, 0),
+870: (46.72230, 7, 0),
+875: (46.72230, 7, 0),
+880: (46.72230, 7, 0),
+885: (46.72230, 7, 0),
+890: (46.72230, 7, 0),
+895: (46.72230, 7, 0),
+900: (46.72230, 7, 0),
+905: (46.72230, 7, 0),
+909: (46.72230, 7, 0)
+}
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Xform "Vehicle_01" ( prepend inherits = </Car0> ) {
+ double3 xformOp:translate.timeSamples = {
+0: (-30.50000, 7, 0),
+5: (-29.05187, 7, 0),
+10: (-27.60750, 7, 0),
+15: (-26.16687, 7, 0),
+20: (-24.72999, 7, 0),
+25: (-23.29686, 7, 0),
+30: (-21.86747, 7, 0),
+35: (-20.44184, 7, 0),
+40: (-19.01995, 7, 0),
+45: (-17.60181, 7, 0),
+50: (-16.18743, 7, 0),
+55: (-14.77678, 7, 0),
+60: (-13.36989, 7, 0),
+65: (-11.96675, 7, 0),
+70: (-10.56735, 7, 0),
+75: (-9.17171, 7, 0),
+80: (-7.77981, 7, 0),
+85: (-6.39166, 7, 0),
+90: (-5.00726, 7, 0),
+95: (-3.62660, 7, 0),
+100: (-2.24970, 7, 0),
+105: (-0.87665, 7, 0),
+110: (0.49182, 7, 0),
+115: (1.85470, 7, 0),
+120: (3.21086, 7, 0),
+125: (4.55905, 7, 0),
+130: (5.89790, 7, 0),
+135: (7.22589, 7, 0),
+140: (8.54138, 7, 0),
+145: (9.84257, 7, 0),
+150: (11.12752, 7, 0),
+155: (12.39408, 7, 0),
+160: (13.63995, 7, 0),
+165: (14.86348, 7, 0),
+170: (16.06452, 7, 0),
+175: (17.24305, 7, 0),
+180: (18.39909, 7, 0),
+185: (19.53263, 7, 0),
+190: (20.64366, 7, 0),
+195: (21.73220, 7, 0),
+200: (22.79824, 7, 0),
+205: (23.84177, 7, 0),
+210: (24.86281, 7, 0),
+215: (25.86134, 7, 0),
+220: (26.83738, 7, 0),
+225: (27.79092, 7, 0),
+230: (28.72195, 7, 0),
+235: (29.63049, 7, 0),
+240: (30.51652, 7, 0),
+245: (31.38006, 7, 0),
+250: (32.22110, 7, 0),
+255: (33.03963, 7, 0),
+260: (33.83567, 7, 0),
+265: (34.60921, 7, 0),
+270: (35.36024, 7, 0),
+275: (36.08878, 7, 0),
+280: (36.79481, 7, 0),
+285: (37.47835, 7, 0),
+290: (38.13939, 7, 0),
+295: (38.77792, 7, 0),
+300: (39.39396, 7, 0),
+305: (39.98749, 7, 0),
+310: (40.55853, 7, 0),
+315: (41.10707, 7, 0),
+320: (41.63310, 7, 0),
+325: (41.92230, 7, 0),
+330: (41.92230, 7, 0),
+335: (41.92230, 7, 0),
+340: (41.92230, 7, 0),
+345: (41.92230, 7, 0),
+350: (41.92230, 7, 0),
+355: (41.92230, 7, 0),
+360: (41.92230, 7, 0),
+365: (41.92230, 7, 0),
+370: (41.92230, 7, 0),
+375: (41.92230, 7, 0),
+380: (41.92230, 7, 0),
+385: (41.92230, 7, 0),
+390: (41.92230, 7, 0),
+395: (41.92230, 7, 0),
+400: (41.92230, 7, 0),
+405: (41.92230, 7, 0),
+410: (41.92230, 7, 0),
+415: (41.92230, 7, 0),
+420: (41.92230, 7, 0),
+425: (41.92230, 7, 0),
+430: (41.92230, 7, 0),
+435: (41.92230, 7, 0),
+440: (41.92230, 7, 0),
+445: (41.92230, 7, 0),
+450: (41.92230, 7, 0),
+455: (41.92230, 7, 0),
+460: (41.92230, 7, 0),
+465: (41.92230, 7, 0),
+470: (41.92230, 7, 0),
+475: (41.92230, 7, 0),
+480: (41.92230, 7, 0),
+485: (41.92230, 7, 0),
+490: (41.92230, 7, 0),
+495: (41.92230, 7, 0),
+500: (41.92230, 7, 0),
+505: (41.92230, 7, 0),
+510: (41.92230, 7, 0),
+515: (41.92230, 7, 0),
+520: (41.92230, 7, 0),
+525: (41.92230, 7, 0),
+530: (41.92230, 7, 0),
+535: (41.92230, 7, 0),
+540: (41.92230, 7, 0),
+545: (41.92230, 7, 0),
+550: (41.92230, 7, 0),
+555: (41.92230, 7, 0),
+560: (41.92230, 7, 0),
+565: (41.92230, 7, 0),
+570: (41.92230, 7, 0),
+575: (41.92230, 7, 0),
+580: (41.92230, 7, 0),
+585: (41.92230, 7, 0),
+590: (41.92230, 7, 0),
+595: (41.92230, 7, 0),
+600: (41.92230, 7, 0),
+605: (41.92230, 7, 0),
+610: (41.92230, 7, 0),
+615: (41.92230, 7, 0),
+620: (41.92230, 7, 0),
+625: (41.92230, 7, 0),
+630: (41.92230, 7, 0),
+635: (41.92230, 7, 0),
+640: (41.92230, 7, 0),
+645: (41.92230, 7, 0),
+650: (41.92230, 7, 0),
+655: (41.92230, 7, 0),
+660: (41.92230, 7, 0),
+665: (41.92230, 7, 0),
+670: (41.92230, 7, 0),
+675: (41.92230, 7, 0),
+680: (41.92230, 7, 0),
+685: (41.92230, 7, 0),
+690: (41.92230, 7, 0),
+695: (41.92230, 7, 0),
+700: (41.92230, 7, 0),
+705: (41.92230, 7, 0),
+710: (41.92230, 7, 0),
+715: (41.92230, 7, 0),
+720: (41.92230, 7, 0),
+725: (41.92230, 7, 0),
+730: (41.92230, 7, 0),
+735: (41.92230, 7, 0),
+740: (41.92230, 7, 0),
+745: (41.92230, 7, 0),
+750: (41.92230, 7, 0),
+755: (41.92230, 7, 0),
+760: (41.92230, 7, 0),
+765: (41.92230, 7, 0),
+770: (41.92230, 7, 0),
+775: (41.92230, 7, 0),
+780: (41.92230, 7, 0),
+785: (41.92230, 7, 0),
+790: (41.92230, 7, 0),
+795: (41.92230, 7, 0),
+800: (41.92230, 7, 0),
+805: (41.92230, 7, 0),
+810: (41.92230, 7, 0),
+815: (41.92230, 7, 0),
+820: (41.92230, 7, 0),
+825: (41.92230, 7, 0),
+830: (41.92230, 7, 0),
+835: (41.92230, 7, 0),
+840: (41.92230, 7, 0),
+845: (41.92230, 7, 0),
+850: (41.92230, 7, 0),
+855: (41.92230, 7, 0),
+860: (41.92230, 7, 0),
+865: (41.92230, 7, 0),
+870: (41.92230, 7, 0),
+875: (41.92230, 7, 0),
+880: (41.92230, 7, 0),
+885: (41.92230, 7, 0),
+890: (41.92230, 7, 0),
+895: (41.92230, 7, 0),
+900: (41.92230, 7, 0),
+905: (41.92230, 7, 0),
+909: (41.92230, 7, 0)
+}
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Xform "Vehicle_02" ( prepend inherits = </Car0> ) {
+ double3 xformOp:translate.timeSamples = {
+0: (-61.00000, 7, 0),
+5: (-59.55187, 7, 0),
+10: (-58.10750, 7, 0),
+15: (-56.66687, 7, 0),
+20: (-55.22999, 7, 0),
+25: (-53.79686, 7, 0),
+30: (-52.36747, 7, 0),
+35: (-50.94184, 7, 0),
+40: (-49.51995, 7, 0),
+45: (-48.10181, 7, 0),
+50: (-46.68743, 7, 0),
+55: (-45.27678, 7, 0),
+60: (-43.86989, 7, 0),
+65: (-42.46675, 7, 0),
+70: (-41.06735, 7, 0),
+75: (-39.67171, 7, 0),
+80: (-38.27981, 7, 0),
+85: (-36.89166, 7, 0),
+90: (-35.50726, 7, 0),
+95: (-34.12660, 7, 0),
+100: (-32.74970, 7, 0),
+105: (-31.37654, 7, 0),
+110: (-30.00707, 7, 0),
+115: (-28.64125, 7, 0),
+120: (-27.27902, 7, 0),
+125: (-25.92031, 7, 0),
+130: (-24.56508, 7, 0),
+135: (-23.21328, 7, 0),
+140: (-21.86484, 7, 0),
+145: (-20.51972, 7, 0),
+150: (-19.17786, 7, 0),
+155: (-17.83921, 7, 0),
+160: (-16.50371, 7, 0),
+165: (-15.17132, 7, 0),
+170: (-13.84197, 7, 0),
+175: (-12.51563, 7, 0),
+180: (-11.19223, 7, 0),
+185: (-9.87173, 7, 0),
+190: (-8.55407, 7, 0),
+195: (-7.23921, 7, 0),
+200: (-5.92709, 7, 0),
+205: (-4.61767, 7, 0),
+210: (-3.31091, 7, 0),
+215: (-2.00682, 7, 0),
+220: (-0.70546, 7, 0),
+225: (0.59305, 7, 0),
+230: (1.88852, 7, 0),
+235: (3.18069, 7, 0),
+240: (4.46920, 7, 0),
+245: (5.75357, 7, 0),
+250: (7.03319, 7, 0),
+255: (8.30729, 7, 0),
+260: (9.57488, 7, 0),
+265: (10.83471, 7, 0),
+270: (12.08538, 7, 0),
+275: (13.32532, 7, 0),
+280: (14.55280, 7, 0),
+285: (15.76595, 7, 0),
+290: (16.96270, 7, 0),
+295: (18.14078, 7, 0),
+300: (19.29779, 7, 0),
+305: (20.43236, 7, 0),
+310: (21.54443, 7, 0),
+315: (22.63400, 7, 0),
+320: (23.70107, 7, 0),
+325: (24.74564, 7, 0),
+330: (25.76770, 7, 0),
+335: (26.76727, 7, 0),
+340: (27.74434, 7, 0),
+345: (28.69891, 7, 0),
+350: (29.63098, 7, 0),
+355: (30.54055, 7, 0),
+360: (31.42762, 7, 0),
+365: (32.29219, 7, 0),
+370: (33.13426, 7, 0),
+375: (33.95383, 7, 0),
+380: (34.75090, 7, 0),
+385: (35.52547, 7, 0),
+390: (36.27754, 7, 0),
+395: (37.00711, 7, 0),
+400: (37.12230, 7, 0),
+405: (37.12230, 7, 0),
+410: (37.12230, 7, 0),
+415: (37.12230, 7, 0),
+420: (37.12230, 7, 0),
+425: (37.12230, 7, 0),
+430: (37.12230, 7, 0),
+435: (37.12230, 7, 0),
+440: (37.12230, 7, 0),
+445: (37.12230, 7, 0),
+450: (37.12230, 7, 0),
+455: (37.12230, 7, 0),
+460: (37.12230, 7, 0),
+465: (37.12230, 7, 0),
+470: (37.12230, 7, 0),
+475: (37.12230, 7, 0),
+480: (37.12230, 7, 0),
+485: (37.12230, 7, 0),
+490: (37.12230, 7, 0),
+495: (37.12230, 7, 0),
+500: (37.12230, 7, 0),
+505: (37.12230, 7, 0),
+510: (37.12230, 7, 0),
+515: (37.12230, 7, 0),
+520: (37.12230, 7, 0),
+525: (37.12230, 7, 0),
+530: (37.12230, 7, 0),
+535: (37.12230, 7, 0),
+540: (37.12230, 7, 0),
+545: (37.12230, 7, 0),
+550: (37.12230, 7, 0),
+555: (37.12230, 7, 0),
+560: (37.12230, 7, 0),
+565: (37.12230, 7, 0),
+570: (37.12230, 7, 0),
+575: (37.12230, 7, 0),
+580: (37.12230, 7, 0),
+585: (37.12230, 7, 0),
+590: (37.12230, 7, 0),
+595: (37.12230, 7, 0),
+600: (37.12230, 7, 0),
+605: (37.12230, 7, 0),
+610: (37.12230, 7, 0),
+615: (37.12230, 7, 0),
+620: (37.12230, 7, 0),
+625: (37.12230, 7, 0),
+630: (37.12230, 7, 0),
+635: (37.12230, 7, 0),
+640: (37.12230, 7, 0),
+645: (37.12230, 7, 0),
+650: (37.12230, 7, 0),
+655: (37.12230, 7, 0),
+660: (37.12230, 7, 0),
+665: (37.12230, 7, 0),
+670: (37.12230, 7, 0),
+675: (37.12230, 7, 0),
+680: (37.12230, 7, 0),
+685: (37.12230, 7, 0),
+690: (37.12230, 7, 0),
+695: (37.12230, 7, 0),
+700: (37.12230, 7, 0),
+705: (37.12230, 7, 0),
+710: (37.12230, 7, 0),
+715: (37.12230, 7, 0),
+720: (37.12230, 7, 0),
+725: (37.12230, 7, 0),
+730: (37.12230, 7, 0),
+735: (37.12230, 7, 0),
+740: (37.12230, 7, 0),
+745: (37.12230, 7, 0),
+750: (37.12230, 7, 0),
+755: (37.12230, 7, 0),
+760: (37.12230, 7, 0),
+765: (37.12230, 7, 0),
+770: (37.12230, 7, 0),
+775: (37.12230, 7, 0),
+780: (37.12230, 7, 0),
+785: (37.12230, 7, 0),
+790: (37.12230, 7, 0),
+795: (37.12230, 7, 0),
+800: (37.12230, 7, 0),
+805: (37.12230, 7, 0),
+810: (37.12230, 7, 0),
+815: (37.12230, 7, 0),
+820: (37.12230, 7, 0),
+825: (37.12230, 7, 0),
+830: (37.12230, 7, 0),
+835: (37.12230, 7, 0),
+840: (37.12230, 7, 0),
+845: (37.12230, 7, 0),
+850: (37.12230, 7, 0),
+855: (37.12230, 7, 0),
+860: (37.12230, 7, 0),
+865: (37.12230, 7, 0),
+870: (37.12230, 7, 0),
+875: (37.12230, 7, 0),
+880: (37.12230, 7, 0),
+885: (37.12230, 7, 0),
+890: (37.12230, 7, 0),
+895: (37.12230, 7, 0),
+900: (37.12230, 7, 0),
+905: (37.12230, 7, 0),
+909: (37.12230, 7, 0)
+}
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Xform "Vehicle_03" ( prepend inherits = </Car0> ) {
+ double3 xformOp:translate.timeSamples = {
+0: (-91.50000, 7, 0),
+5: (-90.05187, 7, 0),
+10: (-88.60750, 7, 0),
+15: (-87.16687, 7, 0),
+20: (-85.72999, 7, 0),
+25: (-84.29686, 7, 0),
+30: (-82.86747, 7, 0),
+35: (-81.44184, 7, 0),
+40: (-80.01995, 7, 0),
+45: (-78.60181, 7, 0),
+50: (-77.18743, 7, 0),
+55: (-75.77678, 7, 0),
+60: (-74.36989, 7, 0),
+65: (-72.96675, 7, 0),
+70: (-71.56735, 7, 0),
+75: (-70.17171, 7, 0),
+80: (-68.77981, 7, 0),
+85: (-67.39166, 7, 0),
+90: (-66.00726, 7, 0),
+95: (-64.62660, 7, 0),
+100: (-63.24970, 7, 0),
+105: (-61.87654, 7, 0),
+110: (-60.50707, 7, 0),
+115: (-59.14125, 7, 0),
+120: (-57.77902, 7, 0),
+125: (-56.42031, 7, 0),
+130: (-55.06508, 7, 0),
+135: (-53.71328, 7, 0),
+140: (-52.36484, 7, 0),
+145: (-51.01972, 7, 0),
+150: (-49.67786, 7, 0),
+155: (-48.33921, 7, 0),
+160: (-47.00371, 7, 0),
+165: (-45.67132, 7, 0),
+170: (-44.34197, 7, 0),
+175: (-43.01563, 7, 0),
+180: (-41.69223, 7, 0),
+185: (-40.37173, 7, 0),
+190: (-39.05407, 7, 0),
+195: (-37.73921, 7, 0),
+200: (-36.42709, 7, 0),
+205: (-35.11767, 7, 0),
+210: (-33.81089, 7, 0),
+215: (-32.50671, 7, 0),
+220: (-31.20508, 7, 0),
+225: (-29.90595, 7, 0),
+230: (-28.60928, 7, 0),
+235: (-27.31502, 7, 0),
+240: (-26.02313, 7, 0),
+245: (-24.73357, 7, 0),
+250: (-23.44630, 7, 0),
+255: (-22.16127, 7, 0),
+260: (-20.87845, 7, 0),
+265: (-19.59779, 7, 0),
+270: (-18.31926, 7, 0),
+275: (-17.04282, 7, 0),
+280: (-15.76844, 7, 0),
+285: (-14.49608, 7, 0),
+290: (-13.22570, 7, 0),
+295: (-11.95727, 7, 0),
+300: (-10.69075, 7, 0),
+305: (-9.42613, 7, 0),
+310: (-8.16335, 7, 0),
+315: (-6.90240, 7, 0),
+320: (-5.64324, 7, 0),
+325: (-4.38587, 7, 0),
+330: (-3.13026, 7, 0),
+335: (-1.87641, 7, 0),
+340: (-0.62434, 7, 0),
+345: (0.62591, 7, 0),
+350: (1.87430, 7, 0),
+355: (3.12072, 7, 0),
+360: (4.36506, 7, 0),
+365: (5.60713, 7, 0),
+370: (6.84668, 7, 0),
+375: (8.08338, 7, 0),
+380: (9.31681, 7, 0),
+385: (10.54640, 7, 0),
+390: (11.77146, 7, 0),
+395: (12.99113, 7, 0),
+400: (14.20428, 7, 0),
+405: (15.40957, 7, 0),
+410: (16.60544, 7, 0),
+415: (17.79021, 7, 0),
+420: (18.96199, 7, 0),
+425: (20.11874, 7, 0),
+430: (21.25819, 7, 0),
+435: (22.37787, 7, 0),
+440: (23.47554, 7, 0),
+445: (24.55071, 7, 0),
+450: (25.60338, 7, 0),
+455: (26.63355, 7, 0),
+460: (27.64122, 7, 0),
+465: (28.62639, 7, 0),
+470: (29.58906, 7, 0),
+475: (30.52923, 7, 0),
+480: (31.44690, 7, 0),
+485: (32.32230, 7, 0),
+490: (32.32230, 7, 0),
+495: (32.32230, 7, 0),
+500: (32.32230, 7, 0),
+505: (32.32230, 7, 0),
+510: (32.32230, 7, 0),
+515: (32.32230, 7, 0),
+520: (32.32230, 7, 0),
+525: (32.32230, 7, 0),
+530: (32.32230, 7, 0),
+535: (32.32230, 7, 0),
+540: (32.32230, 7, 0),
+545: (32.32230, 7, 0),
+550: (32.32230, 7, 0),
+555: (32.32230, 7, 0),
+560: (32.32230, 7, 0),
+565: (32.32230, 7, 0),
+570: (32.32230, 7, 0),
+575: (32.32230, 7, 0),
+580: (32.32230, 7, 0),
+585: (32.32230, 7, 0),
+590: (32.32230, 7, 0),
+595: (32.32230, 7, 0),
+600: (32.32230, 7, 0),
+605: (32.32230, 7, 0),
+610: (32.32230, 7, 0),
+615: (32.32230, 7, 0),
+620: (32.32230, 7, 0),
+625: (32.32230, 7, 0),
+630: (32.32230, 7, 0),
+635: (32.32230, 7, 0),
+640: (32.32230, 7, 0),
+645: (32.32230, 7, 0),
+650: (32.32230, 7, 0),
+655: (32.32230, 7, 0),
+660: (32.32230, 7, 0),
+665: (32.32230, 7, 0),
+670: (32.32230, 7, 0),
+675: (32.32230, 7, 0),
+680: (32.32230, 7, 0),
+685: (32.32230, 7, 0),
+690: (32.32230, 7, 0),
+695: (32.32230, 7, 0),
+700: (32.32230, 7, 0),
+705: (32.32230, 7, 0),
+710: (32.32230, 7, 0),
+715: (32.32230, 7, 0),
+720: (32.32230, 7, 0),
+725: (32.32230, 7, 0),
+730: (32.32230, 7, 0),
+735: (32.32230, 7, 0),
+740: (32.32230, 7, 0),
+745: (32.32230, 7, 0),
+750: (32.32230, 7, 0),
+755: (32.32230, 7, 0),
+760: (32.32230, 7, 0),
+765: (32.32230, 7, 0),
+770: (32.32230, 7, 0),
+775: (32.32230, 7, 0),
+780: (32.32230, 7, 0),
+785: (32.32230, 7, 0),
+790: (32.32230, 7, 0),
+795: (32.32230, 7, 0),
+800: (32.32230, 7, 0),
+805: (32.32230, 7, 0),
+810: (32.32230, 7, 0),
+815: (32.32230, 7, 0),
+820: (32.32230, 7, 0),
+825: (32.32230, 7, 0),
+830: (32.32230, 7, 0),
+835: (32.32230, 7, 0),
+840: (32.32230, 7, 0),
+845: (32.32230, 7, 0),
+850: (32.32230, 7, 0),
+855: (32.32230, 7, 0),
+860: (32.32230, 7, 0),
+865: (32.32230, 7, 0),
+870: (32.32230, 7, 0),
+875: (32.32230, 7, 0),
+880: (32.32230, 7, 0),
+885: (32.32230, 7, 0),
+890: (32.32230, 7, 0),
+895: (32.32230, 7, 0),
+900: (32.32230, 7, 0),
+905: (32.32230, 7, 0),
+909: (32.32230, 7, 0)
+}
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Xform "Vehicle_04" ( prepend inherits = </Car0> ) {
+ double3 xformOp:translate.timeSamples = {
+0: (-122.00000, 7, 0),
+5: (-120.55187, 7, 0),
+10: (-119.10750, 7, 0),
+15: (-117.66687, 7, 0),
+20: (-116.22999, 7, 0),
+25: (-114.79686, 7, 0),
+30: (-113.36747, 7, 0),
+35: (-111.94184, 7, 0),
+40: (-110.51995, 7, 0),
+45: (-109.10181, 7, 0),
+50: (-107.68743, 7, 0),
+55: (-106.27678, 7, 0),
+60: (-104.86989, 7, 0),
+65: (-103.46675, 7, 0),
+70: (-102.06735, 7, 0),
+75: (-100.67171, 7, 0),
+80: (-99.27981, 7, 0),
+85: (-97.89166, 7, 0),
+90: (-96.50726, 7, 0),
+95: (-95.12660, 7, 0),
+100: (-93.74970, 7, 0),
+105: (-92.37654, 7, 0),
+110: (-91.00707, 7, 0),
+115: (-89.64125, 7, 0),
+120: (-88.27902, 7, 0),
+125: (-86.92031, 7, 0),
+130: (-85.56508, 7, 0),
+135: (-84.21328, 7, 0),
+140: (-82.86484, 7, 0),
+145: (-81.51972, 7, 0),
+150: (-80.17786, 7, 0),
+155: (-78.83921, 7, 0),
+160: (-77.50371, 7, 0),
+165: (-76.17132, 7, 0),
+170: (-74.84197, 7, 0),
+175: (-73.51563, 7, 0),
+180: (-72.19223, 7, 0),
+185: (-70.87173, 7, 0),
+190: (-69.55407, 7, 0),
+195: (-68.23921, 7, 0),
+200: (-66.92709, 7, 0),
+205: (-65.61767, 7, 0),
+210: (-64.31089, 7, 0),
+215: (-63.00671, 7, 0),
+220: (-61.70508, 7, 0),
+225: (-60.40595, 7, 0),
+230: (-59.10928, 7, 0),
+235: (-57.81502, 7, 0),
+240: (-56.52313, 7, 0),
+245: (-55.23357, 7, 0),
+250: (-53.94630, 7, 0),
+255: (-52.66127, 7, 0),
+260: (-51.37845, 7, 0),
+265: (-50.09779, 7, 0),
+270: (-48.81926, 7, 0),
+275: (-47.54282, 7, 0),
+280: (-46.26844, 7, 0),
+285: (-44.99608, 7, 0),
+290: (-43.72570, 7, 0),
+295: (-42.45727, 7, 0),
+300: (-41.19075, 7, 0),
+305: (-39.92613, 7, 0),
+310: (-38.66335, 7, 0),
+315: (-37.40240, 7, 0),
+320: (-36.14323, 7, 0),
+325: (-34.88583, 7, 0),
+330: (-33.63017, 7, 0),
+335: (-32.37620, 7, 0),
+340: (-31.12391, 7, 0),
+345: (-29.87328, 7, 0),
+350: (-28.62426, 7, 0),
+355: (-27.37684, 7, 0),
+360: (-26.13099, 7, 0),
+365: (-24.88669, 7, 0),
+370: (-23.64391, 7, 0),
+375: (-22.40263, 7, 0),
+380: (-21.16283, 7, 0),
+385: (-19.92448, 7, 0),
+390: (-18.68756, 7, 0),
+395: (-17.45204, 7, 0),
+400: (-16.21791, 7, 0),
+405: (-14.98515, 7, 0),
+410: (-13.75374, 7, 0),
+415: (-12.52364, 7, 0),
+420: (-11.29486, 7, 0),
+425: (-10.06736, 7, 0),
+430: (-8.84113, 7, 0),
+435: (-7.61614, 7, 0),
+440: (-6.39240, 7, 0),
+445: (-5.16988, 7, 0),
+450: (-3.94857, 7, 0),
+455: (-2.72846, 7, 0),
+460: (-1.50956, 7, 0),
+465: (-0.29187, 7, 0),
+470: (0.92460, 7, 0),
+475: (2.13981, 7, 0),
+480: (3.35373, 7, 0),
+485: (4.56630, 7, 0),
+490: (5.77742, 7, 0),
+495: (6.98698, 7, 0),
+500: (8.19481, 7, 0),
+505: (9.40068, 7, 0),
+510: (10.60432, 7, 0),
+515: (11.80532, 7, 0),
+520: (13.00321, 7, 0),
+525: (14.19735, 7, 0),
+530: (15.38698, 7, 0),
+535: (16.57108, 7, 0),
+540: (17.74844, 7, 0),
+545: (18.91757, 7, 0),
+550: (20.07684, 7, 0),
+555: (21.22446, 7, 0),
+560: (22.35845, 7, 0),
+565: (23.47663, 7, 0),
+570: (24.57660, 7, 0),
+575: (25.65578, 7, 0),
+580: (26.71257, 7, 0),
+585: (27.52230, 7, 0),
+590: (27.52230, 7, 0),
+595: (27.52230, 7, 0),
+600: (27.52230, 7, 0),
+605: (27.52230, 7, 0),
+610: (27.52230, 7, 0),
+615: (27.52230, 7, 0),
+620: (27.52230, 7, 0),
+625: (27.52230, 7, 0),
+630: (27.52230, 7, 0),
+635: (27.52230, 7, 0),
+640: (27.52230, 7, 0),
+645: (27.52230, 7, 0),
+650: (27.52230, 7, 0),
+655: (27.52230, 7, 0),
+660: (27.52230, 7, 0),
+665: (27.52230, 7, 0),
+670: (27.52230, 7, 0),
+675: (27.52230, 7, 0),
+680: (27.52230, 7, 0),
+685: (27.52230, 7, 0),
+690: (27.52230, 7, 0),
+695: (27.52230, 7, 0),
+700: (27.52230, 7, 0),
+705: (27.52230, 7, 0),
+710: (27.52230, 7, 0),
+715: (27.52230, 7, 0),
+720: (27.52230, 7, 0),
+725: (27.52230, 7, 0),
+730: (27.52230, 7, 0),
+735: (27.52230, 7, 0),
+740: (27.52230, 7, 0),
+745: (27.52230, 7, 0),
+750: (27.52230, 7, 0),
+755: (27.52230, 7, 0),
+760: (27.52230, 7, 0),
+765: (27.52230, 7, 0),
+770: (27.52230, 7, 0),
+775: (27.52230, 7, 0),
+780: (27.52230, 7, 0),
+785: (27.52230, 7, 0),
+790: (27.52230, 7, 0),
+795: (27.52230, 7, 0),
+800: (27.52230, 7, 0),
+805: (27.52230, 7, 0),
+810: (27.52230, 7, 0),
+815: (27.52230, 7, 0),
+820: (27.52230, 7, 0),
+825: (27.52230, 7, 0),
+830: (27.52230, 7, 0),
+835: (27.52230, 7, 0),
+840: (27.52230, 7, 0),
+845: (27.52230, 7, 0),
+850: (27.52230, 7, 0),
+855: (27.52230, 7, 0),
+860: (27.52230, 7, 0),
+865: (27.52230, 7, 0),
+870: (27.52230, 7, 0),
+875: (27.52230, 7, 0),
+880: (27.52230, 7, 0),
+885: (27.52230, 7, 0),
+890: (27.52230, 7, 0),
+895: (27.52230, 7, 0),
+900: (27.52230, 7, 0),
+905: (27.52230, 7, 0),
+909: (27.52230, 7, 0)
+}
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Xform "Vehicle_05" ( prepend inherits = </Car0> ) {
+ double3 xformOp:translate.timeSamples = {
+0: (-152.50000, 7, 0),
+5: (-151.05187, 7, 0),
+10: (-149.60750, 7, 0),
+15: (-148.16687, 7, 0),
+20: (-146.72999, 7, 0),
+25: (-145.29686, 7, 0),
+30: (-143.86747, 7, 0),
+35: (-142.44184, 7, 0),
+40: (-141.01995, 7, 0),
+45: (-139.60181, 7, 0),
+50: (-138.18743, 7, 0),
+55: (-136.77678, 7, 0),
+60: (-135.36989, 7, 0),
+65: (-133.96675, 7, 0),
+70: (-132.56735, 7, 0),
+75: (-131.17171, 7, 0),
+80: (-129.77981, 7, 0),
+85: (-128.39166, 7, 0),
+90: (-127.00726, 7, 0),
+95: (-125.62660, 7, 0),
+100: (-124.24970, 7, 0),
+105: (-122.87654, 7, 0),
+110: (-121.50707, 7, 0),
+115: (-120.14125, 7, 0),
+120: (-118.77902, 7, 0),
+125: (-117.42031, 7, 0),
+130: (-116.06508, 7, 0),
+135: (-114.71328, 7, 0),
+140: (-113.36484, 7, 0),
+145: (-112.01972, 7, 0),
+150: (-110.67786, 7, 0),
+155: (-109.33921, 7, 0),
+160: (-108.00371, 7, 0),
+165: (-106.67132, 7, 0),
+170: (-105.34197, 7, 0),
+175: (-104.01563, 7, 0),
+180: (-102.69223, 7, 0),
+185: (-101.37173, 7, 0),
+190: (-100.05407, 7, 0),
+195: (-98.73921, 7, 0),
+200: (-97.42709, 7, 0),
+205: (-96.11767, 7, 0),
+210: (-94.81089, 7, 0),
+215: (-93.50671, 7, 0),
+220: (-92.20508, 7, 0),
+225: (-90.90595, 7, 0),
+230: (-89.60928, 7, 0),
+235: (-88.31502, 7, 0),
+240: (-87.02313, 7, 0),
+245: (-85.73357, 7, 0),
+250: (-84.44630, 7, 0),
+255: (-83.16127, 7, 0),
+260: (-81.87845, 7, 0),
+265: (-80.59779, 7, 0),
+270: (-79.31926, 7, 0),
+275: (-78.04282, 7, 0),
+280: (-76.76844, 7, 0),
+285: (-75.49608, 7, 0),
+290: (-74.22570, 7, 0),
+295: (-72.95727, 7, 0),
+300: (-71.69075, 7, 0),
+305: (-70.42613, 7, 0),
+310: (-69.16335, 7, 0),
+315: (-67.90240, 7, 0),
+320: (-66.64323, 7, 0),
+325: (-65.38583, 7, 0),
+330: (-64.13017, 7, 0),
+335: (-62.87620, 7, 0),
+340: (-61.62391, 7, 0),
+345: (-60.37328, 7, 0),
+350: (-59.12426, 7, 0),
+355: (-57.87684, 7, 0),
+360: (-56.63099, 7, 0),
+365: (-55.38669, 7, 0),
+370: (-54.14391, 7, 0),
+375: (-52.90263, 7, 0),
+380: (-51.66283, 7, 0),
+385: (-50.42448, 7, 0),
+390: (-49.18756, 7, 0),
+395: (-47.95204, 7, 0),
+400: (-46.71791, 7, 0),
+405: (-45.48515, 7, 0),
+410: (-44.25374, 7, 0),
+415: (-43.02364, 7, 0),
+420: (-41.79486, 7, 0),
+425: (-40.56736, 7, 0),
+430: (-39.34112, 7, 0),
+435: (-38.11614, 7, 0),
+440: (-36.89238, 7, 0),
+445: (-35.66984, 7, 0),
+450: (-34.44849, 7, 0),
+455: (-33.22832, 7, 0),
+460: (-32.00930, 7, 0),
+465: (-30.79144, 7, 0),
+470: (-29.57469, 7, 0),
+475: (-28.35906, 7, 0),
+480: (-27.14453, 7, 0),
+485: (-25.93108, 7, 0),
+490: (-24.71869, 7, 0),
+495: (-23.50735, 7, 0),
+500: (-22.29705, 7, 0),
+505: (-21.08776, 7, 0),
+510: (-19.87949, 7, 0),
+515: (-18.67221, 7, 0),
+520: (-17.46590, 7, 0),
+525: (-16.26057, 7, 0),
+530: (-15.05619, 7, 0),
+535: (-13.85274, 7, 0),
+540: (-12.65023, 7, 0),
+545: (-11.44863, 7, 0),
+550: (-10.24793, 7, 0),
+555: (-9.04813, 7, 0),
+560: (-7.84920, 7, 0),
+565: (-6.65115, 7, 0),
+570: (-5.45397, 7, 0),
+575: (-4.25763, 7, 0),
+580: (-3.06215, 7, 0),
+585: (-1.86752, 7, 0),
+590: (-0.67373, 7, 0),
+595: (0.51921, 7, 0),
+600: (1.71128, 7, 0),
+605: (2.90247, 7, 0),
+610: (4.09276, 7, 0),
+615: (5.28209, 7, 0),
+620: (6.47042, 7, 0),
+625: (7.65767, 7, 0),
+630: (8.84373, 7, 0),
+635: (10.02845, 7, 0),
+640: (11.21165, 7, 0),
+645: (12.39308, 7, 0),
+650: (13.57240, 7, 0),
+655: (14.74918, 7, 0),
+660: (15.92290, 7, 0),
+665: (17.09286, 7, 0),
+670: (18.25821, 7, 0),
+675: (19.41787, 7, 0),
+680: (20.57049, 7, 0),
+685: (21.71430, 7, 0),
+690: (22.72230, 7, 0),
+695: (22.72230, 7, 0),
+700: (22.72230, 7, 0),
+705: (22.72230, 7, 0),
+710: (22.72230, 7, 0),
+715: (22.72230, 7, 0),
+720: (22.72230, 7, 0),
+725: (22.72230, 7, 0),
+730: (22.72230, 7, 0),
+735: (22.72230, 7, 0),
+740: (22.72230, 7, 0),
+745: (22.72230, 7, 0),
+750: (22.72230, 7, 0),
+755: (22.72230, 7, 0),
+760: (22.72230, 7, 0),
+765: (22.72230, 7, 0),
+770: (22.72230, 7, 0),
+775: (22.72230, 7, 0),
+780: (22.72230, 7, 0),
+785: (22.72230, 7, 0),
+790: (22.72230, 7, 0),
+795: (22.72230, 7, 0),
+800: (22.72230, 7, 0),
+805: (22.72230, 7, 0),
+810: (22.72230, 7, 0),
+815: (22.72230, 7, 0),
+820: (22.72230, 7, 0),
+825: (22.72230, 7, 0),
+830: (22.72230, 7, 0),
+835: (22.72230, 7, 0),
+840: (22.72230, 7, 0),
+845: (22.72230, 7, 0),
+850: (22.72230, 7, 0),
+855: (22.72230, 7, 0),
+860: (22.72230, 7, 0),
+865: (22.72230, 7, 0),
+870: (22.72230, 7, 0),
+875: (22.72230, 7, 0),
+880: (22.72230, 7, 0),
+885: (22.72230, 7, 0),
+890: (22.72230, 7, 0),
+895: (22.72230, 7, 0),
+900: (22.72230, 7, 0),
+905: (22.72230, 7, 0),
+909: (22.72230, 7, 0)
+}
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Xform "Vehicle_06" ( prepend inherits = </Car0> ) {
+ double3 xformOp:translate.timeSamples = {
+0: (-183.00000, 7, 0),
+5: (-181.55187, 7, 0),
+10: (-180.10750, 7, 0),
+15: (-178.66687, 7, 0),
+20: (-177.22999, 7, 0),
+25: (-175.79686, 7, 0),
+30: (-174.36747, 7, 0),
+35: (-172.94184, 7, 0),
+40: (-171.51995, 7, 0),
+45: (-170.10181, 7, 0),
+50: (-168.68743, 7, 0),
+55: (-167.27678, 7, 0),
+60: (-165.86989, 7, 0),
+65: (-164.46675, 7, 0),
+70: (-163.06735, 7, 0),
+75: (-161.67171, 7, 0),
+80: (-160.27981, 7, 0),
+85: (-158.89166, 7, 0),
+90: (-157.50726, 7, 0),
+95: (-156.12660, 7, 0),
+100: (-154.74970, 7, 0),
+105: (-153.37654, 7, 0),
+110: (-152.00707, 7, 0),
+115: (-150.64125, 7, 0),
+120: (-149.27902, 7, 0),
+125: (-147.92031, 7, 0),
+130: (-146.56508, 7, 0),
+135: (-145.21328, 7, 0),
+140: (-143.86484, 7, 0),
+145: (-142.51972, 7, 0),
+150: (-141.17786, 7, 0),
+155: (-139.83921, 7, 0),
+160: (-138.50371, 7, 0),
+165: (-137.17132, 7, 0),
+170: (-135.84197, 7, 0),
+175: (-134.51563, 7, 0),
+180: (-133.19223, 7, 0),
+185: (-131.87173, 7, 0),
+190: (-130.55407, 7, 0),
+195: (-129.23921, 7, 0),
+200: (-127.92709, 7, 0),
+205: (-126.61767, 7, 0),
+210: (-125.31089, 7, 0),
+215: (-124.00671, 7, 0),
+220: (-122.70508, 7, 0),
+225: (-121.40595, 7, 0),
+230: (-120.10928, 7, 0),
+235: (-118.81502, 7, 0),
+240: (-117.52313, 7, 0),
+245: (-116.23357, 7, 0),
+250: (-114.94630, 7, 0),
+255: (-113.66127, 7, 0),
+260: (-112.37845, 7, 0),
+265: (-111.09779, 7, 0),
+270: (-109.81926, 7, 0),
+275: (-108.54282, 7, 0),
+280: (-107.26844, 7, 0),
+285: (-105.99608, 7, 0),
+290: (-104.72570, 7, 0),
+295: (-103.45727, 7, 0),
+300: (-102.19075, 7, 0),
+305: (-100.92613, 7, 0),
+310: (-99.66335, 7, 0),
+315: (-98.40240, 7, 0),
+320: (-97.14323, 7, 0),
+325: (-95.88583, 7, 0),
+330: (-94.63017, 7, 0),
+335: (-93.37620, 7, 0),
+340: (-92.12391, 7, 0),
+345: (-90.87328, 7, 0),
+350: (-89.62426, 7, 0),
+355: (-88.37684, 7, 0),
+360: (-87.13099, 7, 0),
+365: (-85.88669, 7, 0),
+370: (-84.64391, 7, 0),
+375: (-83.40263, 7, 0),
+380: (-82.16283, 7, 0),
+385: (-80.92448, 7, 0),
+390: (-79.68756, 7, 0),
+395: (-78.45204, 7, 0),
+400: (-77.21791, 7, 0),
+405: (-75.98515, 7, 0),
+410: (-74.75374, 7, 0),
+415: (-73.52364, 7, 0),
+420: (-72.29486, 7, 0),
+425: (-71.06736, 7, 0),
+430: (-69.84112, 7, 0),
+435: (-68.61614, 7, 0),
+440: (-67.39238, 7, 0),
+445: (-66.16984, 7, 0),
+450: (-64.94849, 7, 0),
+455: (-63.72832, 7, 0),
+460: (-62.50930, 7, 0),
+465: (-61.29144, 7, 0),
+470: (-60.07469, 7, 0),
+475: (-58.85906, 7, 0),
+480: (-57.64453, 7, 0),
+485: (-56.43108, 7, 0),
+490: (-55.21869, 7, 0),
+495: (-54.00735, 7, 0),
+500: (-52.79705, 7, 0),
+505: (-51.58776, 7, 0),
+510: (-50.37949, 7, 0),
+515: (-49.17221, 7, 0),
+520: (-47.96590, 7, 0),
+525: (-46.76057, 7, 0),
+530: (-45.55619, 7, 0),
+535: (-44.35274, 7, 0),
+540: (-43.15023, 7, 0),
+545: (-41.94863, 7, 0),
+550: (-40.74793, 7, 0),
+555: (-39.54812, 7, 0),
+560: (-38.34919, 7, 0),
+565: (-37.15113, 7, 0),
+570: (-35.95392, 7, 0),
+575: (-34.75756, 7, 0),
+580: (-33.56203, 7, 0),
+585: (-32.36732, 7, 0),
+590: (-31.17342, 7, 0),
+595: (-29.98032, 7, 0),
+600: (-28.78802, 7, 0),
+605: (-27.59649, 7, 0),
+610: (-26.40573, 7, 0),
+615: (-25.21574, 7, 0),
+620: (-24.02649, 7, 0),
+625: (-22.83798, 7, 0),
+630: (-21.65020, 7, 0),
+635: (-20.46315, 7, 0),
+640: (-19.27680, 7, 0),
+645: (-18.09116, 7, 0),
+650: (-16.90622, 7, 0),
+655: (-15.72196, 7, 0),
+660: (-14.53837, 7, 0),
+665: (-13.35546, 7, 0),
+670: (-12.17320, 7, 0),
+675: (-10.99160, 7, 0),
+680: (-9.81064, 7, 0),
+685: (-8.63031, 7, 0),
+690: (-7.45062, 7, 0),
+695: (-6.27155, 7, 0),
+700: (-5.09310, 7, 0),
+705: (-3.91527, 7, 0),
+710: (-2.73804, 7, 0),
+715: (-1.56142, 7, 0),
+720: (-0.38541, 7, 0),
+725: (0.79000, 7, 0),
+730: (1.96478, 7, 0),
+735: (3.13894, 7, 0),
+740: (4.31245, 7, 0),
+745: (5.48530, 7, 0),
+750: (6.65743, 7, 0),
+755: (7.82882, 7, 0),
+760: (8.99939, 7, 0),
+765: (10.16904, 7, 0),
+770: (11.33767, 7, 0),
+775: (12.50511, 7, 0),
+780: (13.67115, 7, 0),
+785: (14.83551, 7, 0),
+790: (15.99773, 7, 0),
+795: (17.14734, 7, 0),
+800: (17.92230, 7, 0),
+805: (17.92230, 7, 0),
+810: (17.92230, 7, 0),
+815: (17.92230, 7, 0),
+820: (17.92230, 7, 0),
+825: (17.92230, 7, 0),
+830: (17.92230, 7, 0),
+835: (17.92230, 7, 0),
+840: (17.92230, 7, 0),
+845: (17.92230, 7, 0),
+850: (17.92230, 7, 0),
+855: (17.92230, 7, 0),
+860: (17.92230, 7, 0),
+865: (17.92230, 7, 0),
+870: (17.92230, 7, 0),
+875: (17.92230, 7, 0),
+880: (17.92230, 7, 0),
+885: (17.92230, 7, 0),
+890: (17.92230, 7, 0),
+895: (17.92230, 7, 0),
+900: (17.92230, 7, 0),
+905: (17.92230, 7, 0),
+909: (17.92230, 7, 0)
+}
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Xform "Vehicle_07" ( prepend inherits = </Car0> ) {
+ double3 xformOp:translate.timeSamples = {
+0: (-213.50000, 7, 0),
+5: (-212.05187, 7, 0),
+10: (-210.60750, 7, 0),
+15: (-209.16687, 7, 0),
+20: (-207.72999, 7, 0),
+25: (-206.29686, 7, 0),
+30: (-204.86747, 7, 0),
+35: (-203.44184, 7, 0),
+40: (-202.01995, 7, 0),
+45: (-200.60181, 7, 0),
+50: (-199.18743, 7, 0),
+55: (-197.77678, 7, 0),
+60: (-196.36989, 7, 0),
+65: (-194.96675, 7, 0),
+70: (-193.56735, 7, 0),
+75: (-192.17171, 7, 0),
+80: (-190.77981, 7, 0),
+85: (-189.39166, 7, 0),
+90: (-188.00726, 7, 0),
+95: (-186.62660, 7, 0),
+100: (-185.24970, 7, 0),
+105: (-183.87654, 7, 0),
+110: (-182.50707, 7, 0),
+115: (-181.14125, 7, 0),
+120: (-179.77902, 7, 0),
+125: (-178.42031, 7, 0),
+130: (-177.06508, 7, 0),
+135: (-175.71328, 7, 0),
+140: (-174.36484, 7, 0),
+145: (-173.01972, 7, 0),
+150: (-171.67786, 7, 0),
+155: (-170.33921, 7, 0),
+160: (-169.00371, 7, 0),
+165: (-167.67132, 7, 0),
+170: (-166.34197, 7, 0),
+175: (-165.01563, 7, 0),
+180: (-163.69223, 7, 0),
+185: (-162.37173, 7, 0),
+190: (-161.05407, 7, 0),
+195: (-159.73921, 7, 0),
+200: (-158.42709, 7, 0),
+205: (-157.11767, 7, 0),
+210: (-155.81089, 7, 0),
+215: (-154.50671, 7, 0),
+220: (-153.20508, 7, 0),
+225: (-151.90595, 7, 0),
+230: (-150.60928, 7, 0),
+235: (-149.31502, 7, 0),
+240: (-148.02313, 7, 0),
+245: (-146.73357, 7, 0),
+250: (-145.44630, 7, 0),
+255: (-144.16127, 7, 0),
+260: (-142.87845, 7, 0),
+265: (-141.59779, 7, 0),
+270: (-140.31926, 7, 0),
+275: (-139.04282, 7, 0),
+280: (-137.76844, 7, 0),
+285: (-136.49608, 7, 0),
+290: (-135.22570, 7, 0),
+295: (-133.95727, 7, 0),
+300: (-132.69075, 7, 0),
+305: (-131.42613, 7, 0),
+310: (-130.16335, 7, 0),
+315: (-128.90240, 7, 0),
+320: (-127.64323, 7, 0),
+325: (-126.38583, 7, 0),
+330: (-125.13017, 7, 0),
+335: (-123.87620, 7, 0),
+340: (-122.62391, 7, 0),
+345: (-121.37328, 7, 0),
+350: (-120.12426, 7, 0),
+355: (-118.87684, 7, 0),
+360: (-117.63099, 7, 0),
+365: (-116.38669, 7, 0),
+370: (-115.14391, 7, 0),
+375: (-113.90263, 7, 0),
+380: (-112.66283, 7, 0),
+385: (-111.42448, 7, 0),
+390: (-110.18756, 7, 0),
+395: (-108.95204, 7, 0),
+400: (-107.71791, 7, 0),
+405: (-106.48515, 7, 0),
+410: (-105.25374, 7, 0),
+415: (-104.02364, 7, 0),
+420: (-102.79486, 7, 0),
+425: (-101.56736, 7, 0),
+430: (-100.34112, 7, 0),
+435: (-99.11614, 7, 0),
+440: (-97.89238, 7, 0),
+445: (-96.66984, 7, 0),
+450: (-95.44849, 7, 0),
+455: (-94.22832, 7, 0),
+460: (-93.00930, 7, 0),
+465: (-91.79144, 7, 0),
+470: (-90.57469, 7, 0),
+475: (-89.35906, 7, 0),
+480: (-88.14453, 7, 0),
+485: (-86.93108, 7, 0),
+490: (-85.71869, 7, 0),
+495: (-84.50735, 7, 0),
+500: (-83.29705, 7, 0),
+505: (-82.08776, 7, 0),
+510: (-80.87949, 7, 0),
+515: (-79.67221, 7, 0),
+520: (-78.46590, 7, 0),
+525: (-77.26057, 7, 0),
+530: (-76.05619, 7, 0),
+535: (-74.85274, 7, 0),
+540: (-73.65023, 7, 0),
+545: (-72.44863, 7, 0),
+550: (-71.24793, 7, 0),
+555: (-70.04812, 7, 0),
+560: (-68.84919, 7, 0),
+565: (-67.65113, 7, 0),
+570: (-66.45392, 7, 0),
+575: (-65.25756, 7, 0),
+580: (-64.06203, 7, 0),
+585: (-62.86732, 7, 0),
+590: (-61.67342, 7, 0),
+595: (-60.48032, 7, 0),
+600: (-59.28802, 7, 0),
+605: (-58.09649, 7, 0),
+610: (-56.90573, 7, 0),
+615: (-55.71574, 7, 0),
+620: (-54.52649, 7, 0),
+625: (-53.33798, 7, 0),
+630: (-52.15020, 7, 0),
+635: (-50.96315, 7, 0),
+640: (-49.77680, 7, 0),
+645: (-48.59116, 7, 0),
+650: (-47.40622, 7, 0),
+655: (-46.22196, 7, 0),
+660: (-45.03837, 7, 0),
+665: (-43.85545, 7, 0),
+670: (-42.67320, 7, 0),
+675: (-41.49159, 7, 0),
+680: (-40.31063, 7, 0),
+685: (-39.13030, 7, 0),
+690: (-37.95060, 7, 0),
+695: (-36.77152, 7, 0),
+700: (-35.59305, 7, 0),
+705: (-34.41518, 7, 0),
+710: (-33.23792, 7, 0),
+715: (-32.06123, 7, 0),
+720: (-30.88514, 7, 0),
+725: (-29.70961, 7, 0),
+730: (-28.53466, 7, 0),
+735: (-27.36026, 7, 0),
+740: (-26.18642, 7, 0),
+745: (-25.01312, 7, 0),
+750: (-23.84037, 7, 0),
+755: (-22.66815, 7, 0),
+760: (-21.49646, 7, 0),
+765: (-20.32528, 7, 0),
+770: (-19.15462, 7, 0),
+775: (-17.98447, 7, 0),
+780: (-16.81483, 7, 0),
+785: (-15.64567, 7, 0),
+790: (-14.47701, 7, 0),
+795: (-13.30883, 7, 0),
+800: (-12.14114, 7, 0),
+805: (-10.97391, 7, 0),
+810: (-9.80715, 7, 0),
+815: (-8.64086, 7, 0),
+820: (-7.47502, 7, 0),
+825: (-6.30964, 7, 0),
+830: (-5.14471, 7, 0),
+835: (-3.98022, 7, 0),
+840: (-2.81618, 7, 0),
+845: (-1.65258, 7, 0),
+850: (-0.48942, 7, 0),
+855: (0.67330, 7, 0),
+860: (1.83557, 7, 0),
+865: (2.99739, 7, 0),
+870: (4.15875, 7, 0),
+875: (5.31963, 7, 0),
+880: (6.48001, 7, 0),
+885: (7.63987, 7, 0),
+890: (8.79916, 7, 0),
+895: (9.95773, 7, 0),
+900: (11.11453, 7, 0),
+905: (12.25546, 7, 0),
+909: (13.12230, 7, 0)
+}
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+}
+def Xform "Sharing" {
+def Xform "Vehicle_00" ( prepend inherits = </Car2> ) {
+ double3 xformOp:translate.timeSamples = {
+0: (0.00000, -7, 0),
+5: (1.43875, -7, 0),
+10: (2.85500, -7, 0),
+15: (4.24875, -7, 0),
+20: (5.62000, -7, 0),
+25: (6.96875, -7, 0),
+30: (8.29500, -7, 0),
+35: (9.59875, -7, 0),
+40: (10.88000, -7, 0),
+45: (12.13875, -7, 0),
+50: (13.37500, -7, 0),
+55: (14.58875, -7, 0),
+60: (15.78000, -7, 0),
+65: (16.94875, -7, 0),
+70: (18.09500, -7, 0),
+75: (19.21875, -7, 0),
+80: (20.32000, -7, 0),
+85: (21.39875, -7, 0),
+90: (22.45500, -7, 0),
+95: (23.48875, -7, 0),
+100: (24.50000, -7, 0),
+105: (25.48875, -7, 0),
+110: (26.45500, -7, 0),
+115: (27.39875, -7, 0),
+120: (28.32000, -7, 0),
+125: (29.21875, -7, 0),
+130: (30.09500, -7, 0),
+135: (30.94875, -7, 0),
+140: (31.78000, -7, 0),
+145: (32.58875, -7, 0),
+150: (33.37500, -7, 0),
+155: (34.13875, -7, 0),
+160: (34.88000, -7, 0),
+165: (35.59875, -7, 0),
+170: (36.29500, -7, 0),
+175: (36.96875, -7, 0),
+180: (37.62000, -7, 0),
+185: (38.24875, -7, 0),
+190: (38.85500, -7, 0),
+195: (39.43875, -7, 0),
+200: (40.00000, -7, 0),
+205: (40.53875, -7, 0),
+210: (41.05500, -7, 0),
+215: (41.54875, -7, 0),
+220: (42.02000, -7, 0),
+225: (42.46875, -7, 0),
+230: (42.89500, -7, 0),
+235: (43.29875, -7, 0),
+240: (43.68000, -7, 0),
+245: (44.03875, -7, 0),
+250: (44.37500, -7, 0),
+255: (44.68875, -7, 0),
+260: (44.98000, -7, 0),
+265: (45.24875, -7, 0),
+270: (45.49500, -7, 0),
+275: (45.71875, -7, 0),
+280: (45.92000, -7, 0),
+285: (46.09875, -7, 0),
+290: (46.25500, -7, 0),
+295: (46.38875, -7, 0),
+300: (46.50000, -7, 0),
+305: (46.58875, -7, 0),
+310: (46.65500, -7, 0),
+315: (46.69875, -7, 0),
+320: (46.72000, -7, 0),
+325: (46.72230, -7, 0),
+330: (46.72230, -7, 0),
+335: (46.72230, -7, 0),
+340: (46.72230, -7, 0),
+345: (46.72230, -7, 0),
+350: (46.72230, -7, 0),
+355: (46.72230, -7, 0),
+360: (46.72230, -7, 0),
+365: (46.72230, -7, 0),
+370: (46.72230, -7, 0),
+375: (46.72230, -7, 0),
+380: (46.72230, -7, 0),
+385: (46.72230, -7, 0),
+387: (46.72230, -7, 0)
+}
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Xform "Vehicle_01" ( prepend inherits = </Car1> ) {
+ double3 xformOp:translate.timeSamples = {
+0: (-30.50000, -7, 0),
+5: (-29.05187, -7, 0),
+10: (-27.60750, -7, 0),
+15: (-26.17287, -7, 0),
+20: (-24.76037, -7, 0),
+25: (-23.37036, -7, 0),
+30: (-22.00286, -7, 0),
+35: (-20.65786, -7, 0),
+40: (-19.33535, -7, 0),
+45: (-18.03535, -7, 0),
+50: (-16.75785, -7, 0),
+55: (-15.50284, -7, 0),
+60: (-14.27034, -7, 0),
+65: (-13.06034, -7, 0),
+70: (-11.87283, -7, 0),
+75: (-10.70783, -7, 0),
+80: (-9.56533, -7, 0),
+85: (-8.44532, -7, 0),
+90: (-7.34782, -7, 0),
+95: (-6.27282, -7, 0),
+100: (-5.22031, -7, 0),
+105: (-4.19031, -7, 0),
+110: (-3.18281, -7, 0),
+115: (-2.19780, -7, 0),
+120: (-1.23530, -7, 0),
+125: (-0.29530, -7, 0),
+130: (0.62221, -7, 0),
+135: (1.51721, -7, 0),
+140: (2.38971, -7, 0),
+145: (3.23972, -7, 0),
+150: (4.06722, -7, 0),
+155: (4.87222, -7, 0),
+160: (5.65473, -7, 0),
+165: (6.41473, -7, 0),
+170: (7.15223, -7, 0),
+175: (7.86724, -7, 0),
+180: (8.55974, -7, 0),
+185: (9.22974, -7, 0),
+190: (9.87725, -7, 0),
+195: (10.50225, -7, 0),
+200: (11.10475, -7, 0),
+205: (11.68476, -7, 0),
+210: (12.24226, -7, 0),
+215: (12.77726, -7, 0),
+220: (13.28977, -7, 0),
+225: (13.77977, -7, 0),
+230: (14.24727, -7, 0),
+235: (14.69228, -7, 0),
+240: (15.11478, -7, 0),
+245: (15.51478, -7, 0),
+250: (15.89229, -7, 0),
+255: (16.24729, -7, 0),
+260: (16.57979, -7, 0),
+265: (16.88980, -7, 0),
+270: (17.17730, -7, 0),
+275: (17.44230, -7, 0),
+280: (17.68481, -7, 0),
+285: (17.90481, -7, 0),
+290: (18.10231, -7, 0),
+295: (18.27732, -7, 0),
+300: (18.42982, -7, 0),
+305: (18.55982, -7, 0),
+310: (18.66733, -7, 0),
+315: (18.75233, -7, 0),
+320: (18.81483, -7, 0),
+325: (18.85484, -7, 0),
+330: (18.87234, -7, 0),
+335: (18.87332, -7, 0),
+340: (18.87332, -7, 0),
+345: (18.87332, -7, 0),
+350: (18.87332, -7, 0),
+355: (18.87332, -7, 0),
+360: (18.87332, -7, 0),
+365: (18.87332, -7, 0),
+370: (18.87332, -7, 0),
+375: (18.87332, -7, 0),
+380: (18.87332, -7, 0),
+385: (18.87332, -7, 0),
+387: (18.87332, -7, 0)
+}
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Xform "Vehicle_02" ( prepend inherits = </Car1> ) {
+ double3 xformOp:translate.timeSamples = {
+0: (-61.00000, -7, 0),
+5: (-59.55187, -7, 0),
+10: (-58.10750, -7, 0),
+15: (-56.66687, -7, 0),
+20: (-55.22999, -7, 0),
+25: (-53.80023, -7, 0),
+30: (-52.39147, -7, 0),
+35: (-51.00522, -7, 0),
+40: (-49.64146, -7, 0),
+45: (-48.30021, -7, 0),
+50: (-46.98145, -7, 0),
+55: (-45.68519, -7, 0),
+60: (-44.41144, -7, 0),
+65: (-43.16018, -7, 0),
+70: (-41.93142, -7, 0),
+75: (-40.72517, -7, 0),
+80: (-39.54141, -7, 0),
+85: (-38.38015, -7, 0),
+90: (-37.24140, -7, 0),
+95: (-36.12514, -7, 0),
+100: (-35.03138, -7, 0),
+105: (-33.96013, -7, 0),
+110: (-32.91137, -7, 0),
+115: (-31.88511, -7, 0),
+120: (-30.88136, -7, 0),
+125: (-29.90010, -7, 0),
+130: (-28.94134, -7, 0),
+135: (-28.00509, -7, 0),
+140: (-27.09133, -7, 0),
+145: (-26.20007, -7, 0),
+150: (-25.33132, -7, 0),
+155: (-24.48506, -7, 0),
+160: (-23.66130, -7, 0),
+165: (-22.86005, -7, 0),
+170: (-22.08129, -7, 0),
+175: (-21.32503, -7, 0),
+180: (-20.59128, -7, 0),
+185: (-19.88002, -7, 0),
+190: (-19.19126, -7, 0),
+195: (-18.52501, -7, 0),
+200: (-17.88125, -7, 0),
+205: (-17.25999, -7, 0),
+210: (-16.66124, -7, 0),
+215: (-16.08498, -7, 0),
+220: (-15.53122, -7, 0),
+225: (-14.99997, -7, 0),
+230: (-14.49121, -7, 0),
+235: (-14.00495, -7, 0),
+240: (-13.54120, -7, 0),
+245: (-13.09994, -7, 0),
+250: (-12.68118, -7, 0),
+255: (-12.28493, -7, 0),
+260: (-11.91117, -7, 0),
+265: (-11.55991, -7, 0),
+270: (-11.23116, -7, 0),
+275: (-10.92490, -7, 0),
+280: (-10.64115, -7, 0),
+285: (-10.37989, -7, 0),
+290: (-10.14113, -7, 0),
+295: (-9.92488, -7, 0),
+300: (-9.73112, -7, 0),
+305: (-9.55986, -7, 0),
+310: (-9.41111, -7, 0),
+315: (-9.28485, -7, 0),
+320: (-9.18109, -7, 0),
+325: (-9.09984, -7, 0),
+330: (-9.04108, -7, 0),
+335: (-9.00482, -7, 0),
+340: (-8.99107, -7, 0),
+345: (-8.99082, -7, 0),
+350: (-8.99082, -7, 0),
+355: (-8.99082, -7, 0),
+360: (-8.99082, -7, 0),
+365: (-8.99082, -7, 0),
+370: (-8.99082, -7, 0),
+375: (-8.99082, -7, 0),
+380: (-8.99082, -7, 0),
+385: (-8.99082, -7, 0),
+387: (-8.99082, -7, 0)
+}
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Xform "Vehicle_03" ( prepend inherits = </Car1> ) {
+ double3 xformOp:translate.timeSamples = {
+0: (-91.50000, -7, 0),
+5: (-90.05187, -7, 0),
+10: (-88.60750, -7, 0),
+15: (-87.16687, -7, 0),
+20: (-85.72999, -7, 0),
+25: (-84.29686, -7, 0),
+30: (-82.86747, -7, 0),
+35: (-81.44334, -7, 0),
+40: (-80.03833, -7, 0),
+45: (-78.65582, -7, 0),
+50: (-77.29581, -7, 0),
+55: (-75.95830, -7, 0),
+60: (-74.64329, -7, 0),
+65: (-73.35078, -7, 0),
+70: (-72.08077, -7, 0),
+75: (-70.83326, -7, 0),
+80: (-69.60825, -7, 0),
+85: (-68.40574, -7, 0),
+90: (-67.22573, -7, 0),
+95: (-66.06822, -7, 0),
+100: (-64.93321, -7, 0),
+105: (-63.82070, -7, 0),
+110: (-62.73069, -7, 0),
+115: (-61.66318, -7, 0),
+120: (-60.61817, -7, 0),
+125: (-59.59566, -7, 0),
+130: (-58.59565, -7, 0),
+135: (-57.61814, -7, 0),
+140: (-56.66313, -7, 0),
+145: (-55.73062, -7, 0),
+150: (-54.82061, -7, 0),
+155: (-53.93310, -7, 0),
+160: (-53.06809, -7, 0),
+165: (-52.22558, -7, 0),
+170: (-51.40557, -7, 0),
+175: (-50.60806, -7, 0),
+180: (-49.83305, -7, 0),
+185: (-49.08054, -7, 0),
+190: (-48.35053, -7, 0),
+195: (-47.64302, -7, 0),
+200: (-46.95801, -7, 0),
+205: (-46.29550, -7, 0),
+210: (-45.65549, -7, 0),
+215: (-45.03798, -7, 0),
+220: (-44.44297, -7, 0),
+225: (-43.87046, -7, 0),
+230: (-43.32045, -7, 0),
+235: (-42.79294, -7, 0),
+240: (-42.28793, -7, 0),
+245: (-41.80542, -7, 0),
+250: (-41.34541, -7, 0),
+255: (-40.90790, -7, 0),
+260: (-40.49289, -7, 0),
+265: (-40.10038, -7, 0),
+270: (-39.73037, -7, 0),
+275: (-39.38286, -7, 0),
+280: (-39.05785, -7, 0),
+285: (-38.75534, -7, 0),
+290: (-38.47533, -7, 0),
+295: (-38.21782, -7, 0),
+300: (-37.98281, -7, 0),
+305: (-37.77030, -7, 0),
+310: (-37.58029, -7, 0),
+315: (-37.41278, -7, 0),
+320: (-37.26777, -7, 0),
+325: (-37.14526, -7, 0),
+330: (-37.04525, -7, 0),
+335: (-36.96774, -7, 0),
+340: (-36.91273, -7, 0),
+345: (-36.88022, -7, 0),
+350: (-36.87009, -7, 0),
+355: (-36.87009, -7, 0),
+360: (-36.87009, -7, 0),
+365: (-36.87009, -7, 0),
+370: (-36.87009, -7, 0),
+375: (-36.87009, -7, 0),
+380: (-36.87009, -7, 0),
+385: (-36.87009, -7, 0),
+387: (-36.87009, -7, 0)
+}
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Xform "Vehicle_04" ( prepend inherits = </Car1> ) {
+ double3 xformOp:translate.timeSamples = {
+0: (-122.00000, -7, 0),
+5: (-120.55187, -7, 0),
+10: (-119.10750, -7, 0),
+15: (-117.66687, -7, 0),
+20: (-116.22999, -7, 0),
+25: (-114.79686, -7, 0),
+30: (-113.36747, -7, 0),
+35: (-111.94184, -7, 0),
+40: (-110.51995, -7, 0),
+45: (-109.10219, -7, 0),
+50: (-107.70093, -7, 0),
+55: (-106.32216, -7, 0),
+60: (-104.96590, -7, 0),
+65: (-103.63214, -7, 0),
+70: (-102.32087, -7, 0),
+75: (-101.03211, -7, 0),
+80: (-99.76585, -7, 0),
+85: (-98.52208, -7, 0),
+90: (-97.30082, -7, 0),
+95: (-96.10206, -7, 0),
+100: (-94.92579, -7, 0),
+105: (-93.77203, -7, 0),
+110: (-92.64077, -7, 0),
+115: (-91.53200, -7, 0),
+120: (-90.44574, -7, 0),
+125: (-89.38198, -7, 0),
+130: (-88.34071, -7, 0),
+135: (-87.32195, -7, 0),
+140: (-86.32569, -7, 0),
+145: (-85.35193, -7, 0),
+150: (-84.40066, -7, 0),
+155: (-83.47190, -7, 0),
+160: (-82.56564, -7, 0),
+165: (-81.68187, -7, 0),
+170: (-80.82061, -7, 0),
+175: (-79.98185, -7, 0),
+180: (-79.16558, -7, 0),
+185: (-78.37182, -7, 0),
+190: (-77.60056, -7, 0),
+195: (-76.85179, -7, 0),
+200: (-76.12553, -7, 0),
+205: (-75.42177, -7, 0),
+210: (-74.74050, -7, 0),
+215: (-74.08174, -7, 0),
+220: (-73.44548, -7, 0),
+225: (-72.83171, -7, 0),
+230: (-72.24045, -7, 0),
+235: (-71.67169, -7, 0),
+240: (-71.12542, -7, 0),
+245: (-70.60166, -7, 0),
+250: (-70.10040, -7, 0),
+255: (-69.62164, -7, 0),
+260: (-69.16537, -7, 0),
+265: (-68.73161, -7, 0),
+270: (-68.32035, -7, 0),
+275: (-67.93158, -7, 0),
+280: (-67.56532, -7, 0),
+285: (-67.22156, -7, 0),
+290: (-66.90029, -7, 0),
+295: (-66.60153, -7, 0),
+300: (-66.32527, -7, 0),
+305: (-66.07150, -7, 0),
+310: (-65.84024, -7, 0),
+315: (-65.63148, -7, 0),
+320: (-65.44521, -7, 0),
+325: (-65.28145, -7, 0),
+330: (-65.14019, -7, 0),
+335: (-65.02142, -7, 0),
+340: (-64.92516, -7, 0),
+345: (-64.85140, -7, 0),
+350: (-64.80013, -7, 0),
+355: (-64.77137, -7, 0),
+360: (-64.76451, -7, 0),
+365: (-64.76451, -7, 0),
+370: (-64.76451, -7, 0),
+375: (-64.76451, -7, 0),
+380: (-64.76451, -7, 0),
+385: (-64.76451, -7, 0),
+387: (-64.76451, -7, 0)
+}
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Xform "Vehicle_05" ( prepend inherits = </Car1> ) {
+ double3 xformOp:translate.timeSamples = {
+0: (-152.50000, -7, 0),
+5: (-151.05187, -7, 0),
+10: (-149.60750, -7, 0),
+15: (-148.16687, -7, 0),
+20: (-146.72999, -7, 0),
+25: (-145.29686, -7, 0),
+30: (-143.86747, -7, 0),
+35: (-142.44184, -7, 0),
+40: (-141.01995, -7, 0),
+45: (-139.60181, -7, 0),
+50: (-138.18743, -7, 0),
+55: (-136.77678, -7, 0),
+60: (-135.37927, -7, 0),
+65: (-134.00425, -7, 0),
+70: (-132.65173, -7, 0),
+75: (-131.32172, -7, 0),
+80: (-130.01420, -7, 0),
+85: (-128.72919, -7, 0),
+90: (-127.46667, -7, 0),
+95: (-126.22665, -7, 0),
+100: (-125.00914, -7, 0),
+105: (-123.81412, -7, 0),
+110: (-122.64160, -7, 0),
+115: (-121.49159, -7, 0),
+120: (-120.36407, -7, 0),
+125: (-119.25905, -7, 0),
+130: (-118.17654, -7, 0),
+135: (-117.11652, -7, 0),
+140: (-116.07900, -7, 0),
+145: (-115.06399, -7, 0),
+150: (-114.07147, -7, 0),
+155: (-113.10145, -7, 0),
+160: (-112.15394, -7, 0),
+165: (-111.22892, -7, 0),
+170: (-110.32640, -7, 0),
+175: (-109.44639, -7, 0),
+180: (-108.58887, -7, 0),
+185: (-107.75386, -7, 0),
+190: (-106.94134, -7, 0),
+195: (-106.15132, -7, 0),
+200: (-105.38381, -7, 0),
+205: (-104.63879, -7, 0),
+210: (-103.91627, -7, 0),
+215: (-103.21626, -7, 0),
+220: (-102.53874, -7, 0),
+225: (-101.88372, -7, 0),
+230: (-101.25121, -7, 0),
+235: (-100.64119, -7, 0),
+240: (-100.05367, -7, 0),
+245: (-99.48866, -7, 0),
+250: (-98.94614, -7, 0),
+255: (-98.42612, -7, 0),
+260: (-97.92861, -7, 0),
+265: (-97.45359, -7, 0),
+270: (-97.00107, -7, 0),
+275: (-96.57106, -7, 0),
+280: (-96.16354, -7, 0),
+285: (-95.77853, -7, 0),
+290: (-95.41601, -7, 0),
+295: (-95.07599, -7, 0),
+300: (-94.75848, -7, 0),
+305: (-94.46346, -7, 0),
+310: (-94.19094, -7, 0),
+315: (-93.94093, -7, 0),
+320: (-93.71341, -7, 0),
+325: (-93.50839, -7, 0),
+330: (-93.32588, -7, 0),
+335: (-93.16586, -7, 0),
+340: (-93.02834, -7, 0),
+345: (-92.91333, -7, 0),
+350: (-92.82081, -7, 0),
+355: (-92.75079, -7, 0),
+360: (-92.70328, -7, 0),
+365: (-92.67826, -7, 0),
+370: (-92.67402, -7, 0),
+375: (-92.67402, -7, 0),
+380: (-92.67402, -7, 0),
+385: (-92.67402, -7, 0),
+387: (-92.67402, -7, 0)
+}
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Xform "Vehicle_06" ( prepend inherits = </Car1> ) {
+ double3 xformOp:translate.timeSamples = {
+0: (-183.00000, -7, 0),
+5: (-181.55187, -7, 0),
+10: (-180.10750, -7, 0),
+15: (-178.66687, -7, 0),
+20: (-177.22999, -7, 0),
+25: (-175.79686, -7, 0),
+30: (-174.36747, -7, 0),
+35: (-172.94184, -7, 0),
+40: (-171.51995, -7, 0),
+45: (-170.10181, -7, 0),
+50: (-168.68743, -7, 0),
+55: (-167.27678, -7, 0),
+60: (-165.86989, -7, 0),
+65: (-164.46675, -7, 0),
+70: (-163.07335, -7, 0),
+75: (-161.70208, -7, 0),
+80: (-160.35331, -7, 0),
+85: (-159.02704, -7, 0),
+90: (-157.72327, -7, 0),
+95: (-156.44200, -7, 0),
+100: (-155.18323, -7, 0),
+105: (-153.94696, -7, 0),
+110: (-152.73320, -7, 0),
+115: (-151.54193, -7, 0),
+120: (-150.37316, -7, 0),
+125: (-149.22689, -7, 0),
+130: (-148.10312, -7, 0),
+135: (-147.00185, -7, 0),
+140: (-145.92308, -7, 0),
+145: (-144.86681, -7, 0),
+150: (-143.83304, -7, 0),
+155: (-142.82177, -7, 0),
+160: (-141.83300, -7, 0),
+165: (-140.86673, -7, 0),
+170: (-139.92296, -7, 0),
+175: (-139.00169, -7, 0),
+180: (-138.10292, -7, 0),
+185: (-137.22665, -7, 0),
+190: (-136.37288, -7, 0),
+195: (-135.54161, -7, 0),
+200: (-134.73284, -7, 0),
+205: (-133.94657, -7, 0),
+210: (-133.18280, -7, 0),
+215: (-132.44153, -7, 0),
+220: (-131.72276, -7, 0),
+225: (-131.02649, -7, 0),
+230: (-130.35272, -7, 0),
+235: (-129.70145, -7, 0),
+240: (-129.07268, -7, 0),
+245: (-128.46641, -7, 0),
+250: (-127.88264, -7, 0),
+255: (-127.32137, -7, 0),
+260: (-126.78260, -7, 0),
+265: (-126.26633, -7, 0),
+270: (-125.77256, -7, 0),
+275: (-125.30129, -7, 0),
+280: (-124.85252, -7, 0),
+285: (-124.42625, -7, 0),
+290: (-124.02248, -7, 0),
+295: (-123.64121, -7, 0),
+300: (-123.28244, -7, 0),
+305: (-122.94617, -7, 0),
+310: (-122.63240, -7, 0),
+315: (-122.34113, -7, 0),
+320: (-122.07236, -7, 0),
+325: (-121.82609, -7, 0),
+330: (-121.60232, -7, 0),
+335: (-121.40105, -7, 0),
+340: (-121.22228, -7, 0),
+345: (-121.06601, -7, 0),
+350: (-120.93224, -7, 0),
+355: (-120.82098, -7, 0),
+360: (-120.73221, -7, 0),
+365: (-120.66594, -7, 0),
+370: (-120.62217, -7, 0),
+375: (-120.60090, -7, 0),
+380: (-120.59859, -7, 0),
+385: (-120.59859, -7, 0),
+387: (-120.59859, -7, 0)
+}
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+def Xform "Vehicle_07" ( prepend inherits = </Car1> ) {
+ double3 xformOp:translate.timeSamples = {
+0: (-213.50000, -7, 0),
+5: (-212.05187, -7, 0),
+10: (-210.60750, -7, 0),
+15: (-209.16687, -7, 0),
+20: (-207.72999, -7, 0),
+25: (-206.29686, -7, 0),
+30: (-204.86747, -7, 0),
+35: (-203.44184, -7, 0),
+40: (-202.01995, -7, 0),
+45: (-200.60181, -7, 0),
+50: (-199.18743, -7, 0),
+55: (-197.77678, -7, 0),
+60: (-196.36989, -7, 0),
+65: (-194.96675, -7, 0),
+70: (-193.56735, -7, 0),
+75: (-192.17171, -7, 0),
+80: (-190.78318, -7, 0),
+85: (-189.41566, -7, 0),
+90: (-188.07064, -7, 0),
+95: (-186.74811, -7, 0),
+100: (-185.44809, -7, 0),
+105: (-184.17057, -7, 0),
+110: (-182.91554, -7, 0),
+115: (-181.68302, -7, 0),
+120: (-180.47300, -7, 0),
+125: (-179.28548, -7, 0),
+130: (-178.12045, -7, 0),
+135: (-176.97793, -7, 0),
+140: (-175.85791, -7, 0),
+145: (-174.76038, -7, 0),
+150: (-173.68536, -7, 0),
+155: (-172.63284, -7, 0),
+160: (-171.60281, -7, 0),
+165: (-170.59529, -7, 0),
+170: (-169.61027, -7, 0),
+175: (-168.64774, -7, 0),
+180: (-167.70772, -7, 0),
+185: (-166.79020, -7, 0),
+190: (-165.89518, -7, 0),
+195: (-165.02265, -7, 0),
+200: (-164.17263, -7, 0),
+205: (-163.34511, -7, 0),
+210: (-162.54008, -7, 0),
+215: (-161.75756, -7, 0),
+220: (-160.99754, -7, 0),
+225: (-160.26001, -7, 0),
+230: (-159.54499, -7, 0),
+235: (-158.85247, -7, 0),
+240: (-158.18244, -7, 0),
+245: (-157.53492, -7, 0),
+250: (-156.90990, -7, 0),
+255: (-156.30738, -7, 0),
+260: (-155.72735, -7, 0),
+265: (-155.16983, -7, 0),
+270: (-154.63481, -7, 0),
+275: (-154.12228, -7, 0),
+280: (-153.63226, -7, 0),
+285: (-153.16474, -7, 0),
+290: (-152.71971, -7, 0),
+295: (-152.29719, -7, 0),
+300: (-151.89717, -7, 0),
+305: (-151.51964, -7, 0),
+310: (-151.16462, -7, 0),
+315: (-150.83210, -7, 0),
+320: (-150.52207, -7, 0),
+325: (-150.23455, -7, 0),
+330: (-149.96953, -7, 0),
+335: (-149.72701, -7, 0),
+340: (-149.50698, -7, 0),
+345: (-149.30946, -7, 0),
+350: (-149.13444, -7, 0),
+355: (-148.98191, -7, 0),
+360: (-148.85189, -7, 0),
+365: (-148.74437, -7, 0),
+370: (-148.65934, -7, 0),
+375: (-148.59682, -7, 0),
+380: (-148.55680, -7, 0),
+385: (-148.53927, -7, 0),
+387: (-148.53829, -7, 0)
+}
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+}
+}
+ def Xform "Lighting" {
+ def DomeLight "Sky" {
+ float inputs:intensity = 750
+ }
+ }
+ def Xform "Cameras" {
+ def Camera "Comparison" {
+ float focalLength = 35
+ float horizontalAperture = 36
+ float verticalAperture = 20.25
+ double3 xformOp:translate = (-83.38884999999998,0,302.6334150000001)
+ uniform token[] xformOpOrder = ["xformOp:translate"]
+ }
+ }
+}

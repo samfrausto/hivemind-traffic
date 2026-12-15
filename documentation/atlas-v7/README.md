@@ -1,0 +1,43 @@
+# HiveMind traffic research • 15 December 2026
+
+## Three distinct questions
+
+**Passing and following.** On 50 matched 60-second three-lane tests the selected MAPPO actor moved the four controlled cars 336.5 m farther per car than the fixed-lane reference, on average. A scripted controller went 40.7 m farther than the learned one. The fixed-lane reference cannot independently change lanes. These figures describe controlled vehicles in one fixture. They do not measure whole-network throughput or isolate messaging.
+
+| Reference | Learned minus reference, m per car | 95% paired t interval, m | Seeds with more progress |
+| --- | ---: | ---: | ---: |
+| Native fixed lane | +336.51 | +319.54 to +353.47 | 50 / 50 |
+| Scripted | −40.69 | −56.97 to −24.41 | 6 / 50 |
+
+The intervals use seed-level differences and 49 degrees of freedom. They exclude training and domain uncertainty. See the [150 evaluation rows](https://github.com/hudsonkaneko/hivemind-traffic/blob/17ea4e41b6aad759786de3617f153ae2446515cb/documentation/evidence/sumo-mappo-v4-stability/held-out-metrics.csv) and [actor manifest](https://github.com/hudsonkaneko/hivemind-traffic/blob/17ea4e41b6aad759786de3617f153ae2446515cb/policies/versions/mappo-v04r2/manifest.json). All four manifest sizes and SHA-256 hashes matched. Update 175 completed 74 passes with 3,810 interventions in 120,000 agent decisions. Scripted control completed 84 with 284 interventions. The [separate v05 candidate](https://github.com/hudsonkaneko/hivemind-traffic/blob/17ea4e41b6aad759786de3617f153ae2446515cb/documentation/highway-environment-v05-results.md) improved stable merges from 2 to 8 of 9, but its pooled intervention rate increased from 13.37% to 19.83%. It failed 19 of 24 validation cases.
+
+**Shared braking.** A numerical reproduction of the [one-lane experiment](https://github.com/hudsonkaneko/hivemind-traffic/blob/49bac2b259b7ab024aa1ce4d98c9f8b0363e921c/experiments/shared_brake_test.py) found at least one contact in 18 of 96 sensor-only settings and 4 of 96 with sharing. Fourteen pairs improved, four still had contact and 78 had none under either condition. All four remaining failures involved weaker followers. The frequency of selected stress conditions cannot estimate a real-world collision probability. The eight-car replay uses a one-second lag to expose the mechanism. At a half-second lag with matched brakes the same example has zero contacts in either condition.
+
+The radio sweep covers 90 conditions and 8,448 trials including repeated seeds and deterministic controls. With equal brakes, 1 s perception lag, 50% loss and 300 ms latency, 3 of 200 trials had contact. This agrees with the archived table and corrects its accompanying prose. The perfect-link path refreshes at 100 Hz. Loss and outage use 10 Hz. The 10 Hz loss-free control increases the residual closing speed from 0.70 to 4.88 m/s in the unequal-braking example at 1 s lag.
+
+The source starts at the IDM desired gap with almost no free-speed reserve. It yields an initial follower command of about −1.4994 m/s². At zero packet loss and 10 Hz delivery, the original, steady-start fixed-gap and steady-start fixed-target variants produced 18/4, 27/4 and 19/0 configurations with contact for sensing/sharing out of 96 each. Halving the step to 5 ms gave 18/4, 26/4, 19/0. The two steady-start variants use a desired speed of 1.25 times initial speed and adjust either the IDM time target or the initial gap using [equation 8](https://arxiv.org/pdf/cond-mat/0002177#page=6). All these checks overlap.
+
+**LA freeway.** The [v7 guide](https://github.com/hudsonkaneko/hivemind-traffic/blob/49bac2b259b7ab024aa1ce4d98c9f8b0363e921c/documentation/release-v7.md) describes development aggregates only. Compared with v6 at 2,000 requested cars and 80% assignment, fleet hard-braking steps fell 13.6%, high jerk fell 32.8%, distance fell 1.4%, and modeled fuel per km rose 0.4%. Both arms are scripted. The scratch probe and the regular ledger have different scopes. The new pilot is a test plan until completed outputs pass review.
+
+## Reproduce and inspect
+
+Run from the repository root with full Git history and Python 3.11. The archived ML check uses Git objects from 17ea4e4. ZIP downloads omit Git history.
+
+```sh
+python -m pip install -r requirements-ci.txt
+python -m pip check
+sumo --version
+python tools/repo_audit.py
+python documentation/atlas-v7/verify_ml.py
+python documentation/atlas-v7/verify_braking.py
+node documentation/atlas-v7/reproduce.cjs
+python documentation/atlas-v7/atlas_sweep.py plan --jobs 3
+python documentation/atlas-v7/atlas_sweep.py pilot --jobs 3
+```
+
+- [ML analysis](verify_ml.py) recomputes the archived paired comparisons. [Direct Python parity](verify_braking.py) checks grid rows and radio summaries.
+- [Reproduction program](reproduce.cjs) recomputes the numerical tests. Use the optional `--save` flag once to keep the six initialization grids in the outputs directory. The [evidence](evidence.json) includes one pair of trajectories, all 192 base runs, radio summaries, 288 timing sensitivity rows and 36 idealized two-car release pairs. In the radio rows, n counts runs, crash counts runs with any contact, hits counts individual followers and worst is in m/s. Time is in seconds. Loss is an independent probability per packet.
+- [Diagnostic OpenUSD scene](comparison.usda) is a standalone kinematic test fixture generated by the reproduction program. Select /World/Cameras/Comparison. Top is sensing, bottom is sharing. Vehicle indices 00–07 are leader to rear. Time codes use 100 per second. Samples occur every 0.05 s plus the terminal state. World units are metres, Z up, travel along +X. The two groups are offset by ±7 m. Each index subtracts 4.8 m of display length from point-model positions. No physical vehicle dynamics, LA road or Omniverse render is implied.
+- [Pilot runner](atlas_sweep.py) checks the tracked simulator against [the pinned release implementation](https://github.com/hudsonkaneko/hivemind-traffic/commit/49bac2b259b7ab024aa1ce4d98c9f8b0363e921c) and records the actual study commit. It first runs 27 smoke cells, then 1,400 cars, 3 seeds, humans and 4 arms at 80% assignment, 40 simulated minutes with a 20-minute warmup. Extension mode reuses verified pilot cells for 200 development runs covering 250, 500, 1,400 and 2,000 cars with ten seeds each. Reserve new seeds for confirmation.
+
+The usual counted-leg score excludes unfinished legs. The observer records missed-route detections in (1,200, 2,400] seconds and uses all human legs exposed to that window. It also reports start-cohort and whole-run rates. Detection location can differ from the fork. Check both total fuel mass and modeled litres per 100 km. The car ledger includes the warmup boundary step. Vehicle-km per nominal clock hour measures movement, not completed trips. Inspect every strict flag and preserve failures. Do not infer an ML, messaging or fuel benefit from v7 versus v6.
