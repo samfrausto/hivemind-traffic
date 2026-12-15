@@ -1,18 +1,118 @@
-# Shared-folder v7 pilot
+# Run the 144-case v7 pilot on multiple PCs
 
-Run the [current plan](CURRENT-PLAN.md) with [fleet.cmd](../../fleet.cmd). Keep one full local Git clone per PC on the research branch and one private shared folder. Each computer runs SUMO locally. Only one coordinator initializes and advances the study. Give each active PC one number. Use a fresh folder and replace the example drive path everywhere.
+Start with Sam's PC as **1** and Hudson's as **2**. Choose one coordinator with continuing access to the shared folder. Hudson can coordinate even when Sam leaves the lab. Number additional PCs 3, 4 and 5. Keep each local checkout on its own disk. Exchange completed archives through a trusted private shared folder.
+
+The [research question and methods](CURRENT-PLAN.md) stay fixed. Each row of the [manifest](pilot-manifest.csv) runs once. The pilot covers 18 circulating traffic settings, three traffic seeds and both no-link controls. The [54 open-merge settings](merge-grid.csv) remain a separate experiment. No amount of parallelism gives the released simulator independent mainline inflow and ramp entry controls.
+
+## 1. On each PC
+
+Use Windows, Git and Python 3.11 with the Python launcher. Use a short writable path and a full clone. The simulator commit must be present in Git history. A downloaded source ZIP is insufficient. Start PowerShell in a writable local folder. Keep the clone outside any synced directory.
 
 ```powershell
+git clone --branch research-v7-atlas-20261215 https://github.com/samfrausto/hivemind-traffic.git v7
+Set-Location .\v7
+git rev-parse HEAD
 .\fleet.cmd setup
 .\fleet.cmd estimate --pcs 2 --jobs 2
-# Coordinator only
-.\fleet.cmd init Z:\traffic\pilot01 --pcs 2
-# Each PC, using its assigned number
-.\fleet.cmd prepare Z:\traffic\pilot01
-.\fleet.cmd work Z:\traffic\pilot01 --pc 1 --jobs 2
-# Coordinator after all PCs finish
-.\fleet.cmd status Z:\traffic\pilot01
-.\fleet.cmd merge Z:\traffic\pilot01
+.\fleet.cmd preview --pcs 2
 ```
 
-Review the cumulative checks and raw evidence before advancing. Retain the full exchange and a verified backup. Run [the tests](../../tests/test_v7_fleet.py) with pytest. The [scheduler](../../tools/v7_fleet.py) uses the pinned simulator and covers the circulating pilot only. The open merge grid still needs independent inflow controls.
+Preview writes two separate CSVs into a new local outputs folder. One shows all 144 assignments if the roster stays fixed. The other distributes all 54 proposed merge settings including controls per future seed for planning only. The worker cannot execute the blocked merge grid.
+
+Use the same research revision everywhere. Keep it frozen during this campaign. [fleet.cmd](../../fleet.cmd) installs the pinned CPU traffic environment in `.venv-traffic`. It leaves Isaac Sim alone. The [scheduler](../../tools/v7_fleet.py) builds a second, detached, clean local Git worktree at `49bac2b259b7ab024aa1ce4d98c9f8b0363e921c` inside the clone's ignored outputs. Each case calls the release's own `experiments/sumo_sweep.py cell` in a separate process.
+
+Choose a **new** folder on an existing shared drive. All PCs need read and write access. In every PowerShell window set `$study` to the same folder, using the drive letter or UNC path on that machine. The example path below is a placeholder. Never put data in a public GitHub repo. For a cloud sync provider, pin the study folder for offline use and wait for transfers to finish. A direct network share is preferable.
+
+```powershell
+$study = 'Z:\traffic\pilot01'
+```
+
+## 2. Coordinator only, once
+
+```powershell
+.\fleet.cmd init $study --pcs 2
+.\fleet.cmd status $study
+```
+
+Initialization runs a short v7 reference case and publishes a checksummed map, study identity and first assignments. All computers use those exact network bytes. The coordinator also participates as a worker. The shared folder holds data only. Workers use their local code and reject a different manifest or scheduler.
+
+Review [Hudson's launcher](../../sweep-launcher.cmd) once from the research checkout. Use More options, Compare ON vs OFF and Eased let-off v7. Clear the other comparisons. With 1,400 cars, one seed, 50% and 100%, 40 minutes, 1,200 seconds warm-up and baseline-v4, expect five preview cases including the human baseline. Save a screenshot for the auditor and close the preview. **Do not press Start.** The scheduler includes these five plus two `av-tight-app` controls. The Atlas preset selects v3. See the [flag rationale](CURRENT-PLAN.md#using-hudsons-launcher).
+
+## 3. Run the workers in parallel
+
+On every PC, after the initial files arrive, run the machine checks once. Run them concurrently across computers.
+
+```powershell
+.\fleet.cmd prepare $study --jobs 2
+```
+
+Each PC imports the map when needed, reproduces the short probe and compares vehicle and leg ledgers, environment, network and inputs. It then runs Hudson's release smoke check including the A/A comparison and the sweep launcher self-test. The self-test uses three processes briefly. These checks can take substantial time. They stay outside the study. Stop on any failure. Verify the logs under the printed simulator path. Complete the independent launcher parity check in the [plan](CURRENT-PLAN.md#independent-audit-at-every-batch) before recording scientific data.
+
+Use one worker terminal per PC. Keep a second terminal for the coordinator. In each terminal use the local checkout as the current directory and define `$study`. Use **only the command for that PC**.
+
+```powershell
+# Sam
+.\fleet.cmd work $study --pc 1 --jobs 2 --follow
+```
+
+```powershell
+# Hudson
+.\fleet.cmd work $study --pc 2 --jobs 2 --follow
+```
+
+The first batch has four cases on PC 1 and three on PC 2. Each starts two independent SUMO processes. Increase `--jobs` to four on an individual PC only if its measured throughput and memory support it. The reference check runs first even if you skip the separate prepare command. `--follow` waits for a reviewed release after the current assignments finish. Omit it to exit after one batch. Stop a waiting worker with Ctrl+C.
+
+## 4. Coordinator and independent reviewer
+
+Check progress in the shared folder. When all workers finish and results have synced, merge once.
+
+```powershell
+.\fleet.cmd status $study
+.\fleet.cmd merge $study
+```
+
+Status counts visible archives and lists pending, started or interrupted cases. Merge verifies the complete inventory, hashes and study identity. It restores the raw case trees locally in a fresh audit folder, rechecks the policy, assignment, simulation window and common destinations by slot, and runs Hudson's `check --strict` and `collect`. Every report has a unique ID. A failed integrity check blocks release. Keep the console output and logs.
+
+Open the new folder under `reports`. The auditor should check these files and the original archives.
+
+| Evidence | Check |
+|---|---|
+| `checks.csv`, `cells.csv` | Load both into the [offline auditor](auditor.html). Select the cumulative target. Check all fields, flags and expected counts. |
+| `inventory.csv` | Review realized counts, destination fallbacks, short-notice events, hashes and runtimes. |
+| `pairs.csv` | Positive means more arrivals per requested vehicle-hour with v7. Check the raw counts and a hand-counted example. The same unassigned slots define regular drivers in each comparison. Their rate is unavailable at 100%. |
+| `strict.log`, `collect.log`, `review.json` | Resolve incidents before expanding. A flag remains visible even after review. |
+| `results`, `events` and local attempt folders | Retain compressed raw files, receipts, logs, assignments, errors and any retry explanation. |
+
+Back up the complete study and failed attempts to independent private storage. Verify checksums there and restore a comparison. Record the reviewer, backup location and decision. After review use the report ID printed by merge. The example prompts for the real values.
+
+```powershell
+$report = Read-Host 'Report ID from merge'
+$review = Read-Host 'Reviewer, findings, backup verification and release decision'
+.\fleet.cmd advance $study --pcs 2 --report $report --review $review
+```
+
+Advance rechecks the reviewed files and all raw archive hashes. It releases one batch only. If a real traffic event or placement issue triggers a hold, investigate and retain it. Only after independent incident review authorizes continuing with unchanged settings, append `--retain-flags` and document the disposition in the review. This cannot bypass a missing case, wrong input, changed archive, failed collection or broken ledger. Never rerun a bad traffic outcome to replace it with a favorable one. Keep affected comparisons flagged.
+
+Repeat through cumulative totals **7 → 21 → 48 → 80 → 144**. After 144, merge, verify, back up and record the final review. No further advance is needed. These are development seeds. Report the results as pilot evidence and size a separate confirmation study using fresh seeds.
+
+## Adding computers or recovering from a failure
+
+- **More PCs** can prepare in parallel at any time. At the next advance use `--pcs 4` or `--pcs 5`. Start each new worker with its unique number. Waiting workers see the new stage automatically. The scheduler assigns the expensive loads first, balancing estimated minutes across similar PCs.
+- **Losing a PC** at a boundary is straightforward. Stop its worker and use a smaller contiguous roster at the next advance. If only Hudson remains, use `--pcs 1` and restart him as PC 1. Only one person should coordinate releases, even after a handoff.
+- **Interrupted during a stage** means the current owner retains the assignment. Stop the old process, verify that the shared folder is fully synced and inspect the local logs. Once the original worker is offline, a qualified replacement can take the same number. Rerun the work command. Completed verified cases are skipped. For an unfinished previous attempt, add `--retry "reason for retry"` after confirming an execution fault. Log the actual cause. Never run the same PC number concurrently. Independent sync clients cannot safely arbitrate simultaneous owners.
+- **Lost connection** can leave a complete ZIP on the originating PC. Rerun the same worker after sync. It restores a verified local ZIP before considering a new attempt. For an incomplete ZIP, check `outputs/sumo-sweep` in the detached simulator worktree for the attempt ID from `events`. Preserve local raw files until fully backed up. Files ending in `.part` do not count as results. Review conflicts or unexpected archives without deleting evidence. Resolve sync issues before merging.
+- **Disk use** grows with raw ledgers. Check free space after seven cases. Allow room for the original attempts, compressed transfers and cumulative restored audits. Use the continuing computer for merges if the lab PC will be returned. Never sync the entire Git clone or a running SUMO output directory.
+
+## Time budget
+
+The scheduler models 16, 31 and 85 minutes per case at 250, 500 and 1,400 cars respectively. Only the dense duration has a historical basis. It includes the wait for the last case at each batch boundary. Setup, machine checks, manual reviews, backups, transfer, failures and contention are additional. See the [timing assumptions](CURRENT-PLAN.md#time-and-compute-budget).
+
+| PCs | Concurrent cases per PC | First 48 | Full 144 |
+|---:|---:|---:|---:|
+| 2 | 2 | 9.4 h | 27.1 h |
+| 2 | 4 | 5.0 h | 13.8 h |
+| 4 | 2 | 5.0 h | 13.8 h |
+| 4 | 4 | 3.4 h | 7.8 h |
+| 5 | 4 | 3.4 h | 7.5 h |
+
+Use `.\fleet.cmd estimate --pcs 4 --jobs 4` to compare rosters. Reprice with actual timings before committing more machines. Use `.\.venv-traffic\Scripts\python.exe -m pytest -q tests/test_v7_fleet.py` to run the [scheduler tests](../../tests/test_v7_fleet.py). The short two-worktree exercise uses a test revision, abbreviated windows and two local worker identities. It cannot validate your actual network, hardware or research outcomes.

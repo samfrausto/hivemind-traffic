@@ -31,6 +31,30 @@ def test_all_assignments(pcs):
     fleet.estimate(pcs, 4)
 
 
+def test_scoring_window_and_matched_regular_slots():
+    legs = [dict(slot='a', status='arrived', start_t=0, end_t=t) for t in [1200, 1201, 2400, 2401]]
+    legs.append(dict(slot='b', status='unfinished', end_t=2400))
+    assert fleet.arrivals(legs, 1200, 2400) == {'a': 2}
+    data = {}
+    for arm in fleet.SPECS:
+        counts = Counter(a=3, b=1) if arm == 'av-v7' else Counter(a=1, b=2)
+        data[2, 1, 0 if arm == 'none' else 50, arm] = dict(
+            count=sum(counts.values()), arrived=counts, human={'b'})
+    rows = list(fleet.contrasts(data))
+    assert len(rows) == 3
+    assert all(r['gain_per_vehicle_hour'] == 1.5 and r['regular_gain_per_hour'] == -3 for r in rows)
+
+
+def test_separate_open_merge_plan(monkeypatch, tmp_path):
+    monkeypatch.setattr(fleet, 'ROOT', tmp_path)
+    folder = fleet.preview(5)
+    assert len(fleet.table(folder / 'pilot.csv')) == 144
+    rows = fleet.table(folder / 'merge-planning-only.csv')
+    assert len(rows) == 144
+    assert all(r['status'].startswith('blocked') for r in rows)
+    assert len({(r['inflow'], r['ramp'], r['share']) for r in rows}) == 54
+
+
 def test_reject_partial_duplicate_corrupt_and_unsafe(tmp_path):
     folder = tmp_path / 'results'
     folder.mkdir()
@@ -67,7 +91,7 @@ def test_real_cells_on_two_local_workers(monkeypatch):
     grid = [(7 if p != 25 else 10, (60, 1, p, arm)) for p in (0, 50, 100, 25)
             for arm in fleet.SPECS if (p == 0) == (arm == 'none')]
     monkeypatch.setattr(fleet, 'cases', lambda: iter(grid))
-    monkeypatch.setattr(fleet, 'qualify', lambda sim: None)  # exclude the long 27-cell machine check
+    monkeypatch.setattr(fleet, 'qualify', lambda sim, jobs: None)  # exclude the long 27-cell machine check
     checkout = fleet.checkout
     roots = set()
     second = fleet.uid()
@@ -86,6 +110,11 @@ def test_real_cells_on_two_local_workers(monkeypatch):
             fleet.init(folder, 2)
             fleet.work(folder, pc, 2)
             fleet.status(folder)
+            # Simulate an interrupted transfer. Restore from PC 1 without a second simulation.
+            archive = next((folder / 'results').glob('*.zip'))
+            archive.unlink()
+            fleet.work(folder, pc, 2)
+            assert archive.is_file()
             with pytest.raises(ValueError, match='Missing'):
                 fleet.merge(folder)
             pc = 2
@@ -101,7 +130,14 @@ def test_real_cells_on_two_local_workers(monkeypatch):
             assert len(pairs) == 6
             assert all((r['regular_gain_per_hour'] == 'NA') == (r['share'] == '100') for r in pairs)
             assert fleet.read(report / 'review.json')['strict_exit'] == 0
-            fleet.merge(folder, 3, 'test audit')
+            with pytest.raises(ValueError, match='Record the independent'):
+                fleet.advance(folder, 3, report.name, '')
+            extra = report / 'sync-conflict.csv'
+            extra.touch()
+            with pytest.raises(ValueError, match='Report changed'):
+                fleet.advance(folder, 3, report.name, 'test audit')
+            extra.unlink()
+            fleet.advance(folder, 3, report.name, 'test audit')
             assert len(fleet.state(folder)[2]) == 10
             next((folder / 'results').glob('*.zip')).unlink()
             with pytest.raises(ValueError, match='Reviewed batch changed'):

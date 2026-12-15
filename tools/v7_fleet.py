@@ -150,6 +150,33 @@ def assignments(stage, pcs):
     return result
 
 
+def preview(pcs):
+    """Planning output only. Neither file is accepted by init or work."""
+    target = ROOT / 'outputs' / ('roster-' + uid())
+    target.mkdir(parents=True)
+    owners = {label: pc for stage in STAGES for label, pc in assignments(stage, pcs).items()}
+    pilot = [dict(pc=owners[name(c)], stage=b, case=name(c), estimated_minutes=COST[c[0]])
+             for b, c in cases()]
+    write_csv(target / 'pilot.csv', pilot)
+    merge_grid = table(MANIFEST.with_name('merge-grid.csv'))
+    rows = []
+    seen = set()
+    for item in merge_grid:
+        flow, ramp, p = item['inflow_level'], item['ramp_fraction_level'], int(item['assigned_share_pct'])
+        policies = item['policies'].split('|')
+        require(flow in ('light', 'onset', 'congested') and ramp in ('low', 'nominal', 'high')
+                and p in (0, 10, 25, 50, 75, 100) and (flow, ramp, p) not in seen
+                and policies == (list(SPECS)[1:] if p else ['none']), 'Unexpected merge design')
+        seen.add((flow, ramp, p))
+        for arm in policies:
+            rows.append(dict(pc=1 + len(rows) % pcs, inflow=flow, ramp=ramp, share=p, arm=arm,
+                             scope='per future seed', status='blocked pending open inflow implementation'))
+    require(len(seen) == 54 and len(rows) == 144, 'Incomplete merge design')
+    write_csv(target / 'merge-planning-only.csv', rows)
+    print('Planning only. See', target)
+    return target
+
+
 def estimate(pcs, jobs):
     total = 0
     for stage in STAGES:
@@ -259,10 +286,10 @@ def state(folder):
     return config, stages, owners
 
 
-def qualify(sim):
+def qualify(sim, jobs):
     log = sim / 'outputs' / ('smoke-' + uid() + '.log')
     print('Running Hudson smoke and launcher checks. Logs under', log.parent, flush=True)
-    require(execute(sim, log, [RUNNER, 'smoke', '--jobs', '1', '--tag', log.stem]) == 0,
+    require(execute(sim, log, [RUNNER, 'smoke', '--jobs', str(jobs), '--tag', log.stem]) == 0,
             f'Smoke failed. Inspect {log}')
     old = sim / SWEEP / 'launcher-selftest'
     if old.exists():
@@ -272,7 +299,7 @@ def qualify(sim):
             f'Launcher self-test failed. Inspect {log}')
 
 
-def prepare(folder, config):
+def prepare(folder, config, jobs=2):
     sim = checkout(config['id'])
     stamp = sim / 'outputs/qualified.json'
     identity = dict(config=hashed(config), host=socket.gethostname(), python=platform.python_version())
@@ -283,12 +310,17 @@ def prepare(folder, config):
                 unpack(folder / 'map.zip', config['map_sha'], target)
                 target.rename(sim / MAP)
         require(probe(sim) == config['probe'], 'Parity check failed. Compare versions, network and ledgers.')
-        qualify(sim)
+        qualify(sim, jobs)
         if stamp.exists():
             stamp.rename(stamp.with_name('old-' + uid() + '.json'))
         publish(stamp, identity)
     require(digest(sim / NET) == config['probe']['network'], 'Local network changed')
     return sim
+
+
+def arrivals(legs, warmup, horizon):
+    return Counter(row['slot'] for row in legs if row['status'] == 'arrived'
+                   and warmup < float(row['end_t']) <= horizon)
 
 
 def audit(dest, config, case, blocks):
@@ -328,6 +360,10 @@ def audit(dest, config, case, blocks):
             and all(x['car'] == car_map[x['slot']] for x in legs), f'{dest} realized fleet mismatch')
     sequences = {s: goals[c] for s, c in car_map.items()}
     inputs = b['inputs']
+    require(b['arm'] == arm and b['share'] == p and inputs['seed'] == seed and inputs['total'] == n
+            and inputs['drivers'] == 'baseline-v4' and inputs['events'] == 'none'
+            and inputs['goal_rule'] == 'sumo_sweep.GoalRule' and inputs['warmup_s'] == WARMUP
+            and inputs['H_s'] == horizon and inputs['legs_per_trip'] == 1, f'{dest} input settings')
     require(b == r['burden'] and b['H_s'] == horizon and b['inputs_sha'] == hashed(inputs)[:16]
             and b['cohort_sha'] == hashlib.sha256('\n'.join(sorted(slots)).encode()).hexdigest()[:16]
             and inputs['network_sha'] == config['probe']['network'][:16]
@@ -344,8 +380,7 @@ def audit(dest, config, case, blocks):
             longest[slot] = seq
     require(len(legs) == r['legs_driven'] and
             sum(l['status'] == 'arrived' for l in legs) == r['legs_arrived'], f'{dest} leg count')
-    arrived = Counter(l['slot'] for l in legs if l['status'] == 'arrived'
-                      and WARMUP < float(l['end_t']) <= horizon)
+    arrived = arrivals(legs, WARMUP, horizon)
     return dict(count=sum(arrived.values()), arrived=arrived, human=slots - selected,
                 placed=r['placed'], treated=len(active), fallbacks=rule['first_goal_fallbacks'],
                 later=rule['later_goal_fallbacks'], short=rule['driven_legs_short_of_notice'])
@@ -404,6 +439,7 @@ def do_case(folder, config, sim, pc, jobs, case, retry):
         archive = root / 'cell.zip'
         pack(dest, archive)
         target = folder / 'results' / f'{label}.{digest(archive)}.zip'
+        publish(root / 'ready.json', dict(label=label, study=hashed(config), pc=pc, sha=digest(archive)))
         publish(target, archive)
         record['archive'] = target.name
         print('Published', label, flush=True)
@@ -414,20 +450,44 @@ def do_case(folder, config, sim, pc, jobs, case, retry):
         publish(Path(str(path) + '.end.json'), record)
 
 
+def recover(folder, config, sim, pc, label):
+    # A completed, verified local archive survives a lost connection during upload.
+    records = []
+    for marker in (sim / SWEEP).glob('*/ready.json'):
+        info = read(marker)
+        if (info['study'], info['pc'], info['label']) == (hashed(config), pc, label):
+            records.append((marker.parent / 'cell.zip', info['sha']))
+    require(len(records) <= 1, f'Conflicting local results for {label}')
+    if records:
+        archive, sha = records[0]
+        require(digest(archive) == sha, f'Local archive damaged {archive}')
+        target = folder / 'results' / f'{label}.{sha}.zip'
+        if not target.exists():
+            publish(target, archive)
+        require(digest(target) == sha, f'Corrupt copy {target}')
+        print('Recovered', label, 'from', archive)
+        return True
+    return False
+
+
 def work(folder, pc, jobs, retry=''):
     config, stages, owners = state(folder)
     item = stages[-1]
     require(1 <= pc <= item['pcs'], 'This PC number is outside the current roster')
-    found = inventory(folder, stages, owners, verify=True)
+    found = inventory(folder, stages, owners)
+    for label, file in found.items():
+        if item['owners'].get(label) == pc:
+            require(digest(file) == file.name.split('.')[1], f'Corrupt or syncing {file}')
     todo = [case for stage, case in cases() if stage == item['stage']
             and owners[name(case)] == pc and name(case) not in found]
     if not todo:
         print(f'PC {pc} has no outstanding cases in stage {item["stage"]}')
         return
+    sim = prepare(folder, config, jobs)
+    todo = [case for case in todo if not recover(folder, config, sim, pc, name(case))]
     for case in todo:
         if any((folder / 'events').glob(name(case) + '.*.start.json')):
             require(retry.strip(), f'{name(case)} already started. Check logs, sync and use --retry "reason"')
-    sim = prepare(folder, config)
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         pending = [pool.submit(do_case, folder, config, sim, pc, jobs, case, retry)
                    for case in sorted(todo, key=lambda c: -COST[c[0]])]
@@ -446,7 +506,7 @@ def write_csv(file, rows):
         writer.writerows(rows)
 
 
-def merge(folder, next_pcs=None, review=''):
+def merge(folder):
     config, stages, owners = state(folder)
     stage = stages[-1]['stage']
     found = inventory(folder, stages, owners)
@@ -482,19 +542,55 @@ def merge(folder, next_pcs=None, review=''):
             publish(report / f.name, f)
     require(not integrity and not collected and len(table(root / 'checks.csv')) == len(owners)
             and len(table(root / 'cells.csv')) == len(owners), f'Integrity or collection failed. See {report}')
+    require(strict == 0 or (strict == 1 and any(row['flags'] for row in table(root / 'checks.csv'))),
+            f'Strict check failed without a verified traffic flag. Inspect {report}')
     flags = [name(c) for c, m in metrics.items() if m['placed'] != c[0] or m['short'] or m['later']]
-    snapshot = dict(inventory=hashed({k: f.name for k, f in found.items()}), report=report.name,
-                    strict_exit=strict, review=review, extra_flags=flags)
+    snapshot = dict(config=hashed(config), stage=stage, inventory=hashed({k: f.name for k, f in found.items()}), report=report.name,
+                    strict_exit=strict, extra_flags=flags,
+                    files={f.name: digest(f) for f in root.iterdir() if f.is_file()})
     publish(report / 'review.json', snapshot)
     print(f'{len(owners)} restored. Strict exit {strict}. Additional flagged cases {len(flags)}. See {report}')
-    if next_pcs is not None:
-        require(review.strip(), 'Record the independent review and backup using --review')
-        require(not strict and not flags, 'Hold expansion for incident review. Keep all flagged data.')
-        index = STAGES.index(stage) + 1
-        require(index < len(STAGES), 'Final stage already reached')
-        release(folder, config, STAGES[index], next_pcs, snapshot)
-        print('Released stage', STAGES[index])
+    print('Report ID', report.name)
     return report
+
+
+def advance(folder, pcs, report_id, review, retain_flags=False):
+    config, stages, owners = state(folder)
+    stage = stages[-1]['stage']
+    index = STAGES.index(stage) + 1
+    require(index < len(STAGES), 'Final stage already reached')
+    require(review.strip(), 'Record the independent review and backup using --review')
+    require(re.fullmatch(f'{stage:03}-audit-[0-9a-f]{{12}}', report_id), 'Use the current report ID')
+    report = folder / 'reports' / report_id
+    snapshot = read(report / 'review.json')
+    require(snapshot['config'] == hashed(config) and snapshot['stage'] == stage and
+            snapshot['report'] == report_id and
+            snapshot['files'] == {f.name: digest(f) for f in report.iterdir()
+                                  if f.is_file() and f.name != 'review.json'}, 'Report changed or still syncing')
+    found = inventory(folder, stages, owners, verify=True)
+    require(set(found) == set(owners) and snapshot['inventory'] == hashed({k: f.name for k, f in found.items()}),
+            'Evidence changed after review')
+    require(retain_flags or not (snapshot['strict_exit'] or snapshot['extra_flags']),
+            'Hold expansion pending incident review. Preserve every flagged case.')
+    previous = dict(inventory=snapshot['inventory'], report=report_id, review=review,
+                    review_sha=digest(report / 'review.json'), retain_flags=retain_flags, time=time.time())
+    release(folder, config, STAGES[index], pcs, previous)
+    print('Released stage', STAGES[index])
+
+
+def follow(folder, pc, jobs, retry):
+    while True:
+        stage = state(folder)[1][-1]
+        if pc > stage['pcs']:
+            print('This worker is outside the new roster. Stopping.')
+            return
+        work(folder, pc, jobs, retry)
+        retry = ''
+        if stage['stage'] == STAGES[-1]:
+            return
+        print('Waiting for coordinator review and new assignments. Ctrl+C stops waiting.', flush=True)
+        while state(folder)[1][-1] == stage:
+            time.sleep(30)
 
 
 def status(folder):
@@ -519,35 +615,40 @@ def main():
     require(sys.version_info[:2] == (3, 11), 'Use the Python 3.11 traffic environment')
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='action', required=True)
-    for cmd in ('estimate', 'init', 'prepare', 'work', 'status', 'merge', 'advance'):
+    for cmd in ('estimate', 'preview', 'init', 'prepare', 'work', 'status', 'merge', 'advance'):
         p = sub.add_parser(cmd)
-        if cmd != 'estimate':
+        if cmd not in ('estimate', 'preview'):
             p.add_argument('folder', type=Path)
-        if cmd in ('init', 'advance', 'estimate'):
+        if cmd in ('init', 'advance', 'estimate', 'preview'):
             p.add_argument('--pcs', type=int, required=True, choices=range(1, 33))
-        if cmd in ('work', 'estimate'):
+        if cmd in ('work', 'estimate', 'prepare'):
             p.add_argument('--jobs', type=int, default=2, choices=range(1, 33))
         if cmd == 'work':
             p.add_argument('--pc', type=int, required=True)
             p.add_argument('--retry', default='')
+            p.add_argument('--follow', action='store_true', help='wait for later reviewed stages')
         if cmd == 'advance':
+            p.add_argument('--report', required=True)
             p.add_argument('--review', required=True)
+            p.add_argument('--retain-flags', action='store_true', help='only after documented incident review')
     a = parser.parse_args()
     if a.action == 'estimate':
         return estimate(a.pcs, a.jobs)
+    if a.action == 'preview':
+        return preview(a.pcs)
     folder = a.folder.resolve()
     if a.action == 'init':
         init(folder, a.pcs)
     elif a.action == 'prepare':
-        print('Qualified', prepare(folder, state(folder)[0]))
+        print('Qualified', prepare(folder, state(folder)[0], a.jobs))
     elif a.action == 'work':
-        work(folder, a.pc, a.jobs, a.retry)
+        (follow if a.follow else work)(folder, a.pc, a.jobs, a.retry)
     elif a.action == 'status':
         status(folder)
     elif a.action == 'merge':
         merge(folder)
     elif a.action == 'advance':
-        merge(folder, a.pcs, a.review)
+        advance(folder, a.pcs, a.report, a.review, a.retain_flags)
 
 
 if __name__ == '__main__':
