@@ -1,0 +1,43 @@
+name: Frozen actor communication evaluation
+on:
+  push:
+    branches: ['research-v7-atlas-20261215']
+    paths: ['documentation/atlas-v7/actor_study.py', '.github/workflows/atlas-actor.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.repository == 'samfrausto/hivemind-traffic'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONHASHSEED: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.11'
+      - name: Install pinned SUMO and CPU inference stack
+        run: |
+          python -m pip install -r requirements-ci.txt
+          python -m pip check
+          sumo --version
+      - name: Evaluate all five conditions on each frozen test case
+        run: python -u documentation/atlas-v7/actor_study.py
+      - name: Retain paired metrics and first-seed trajectories including partial results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actor-experiment
+          path: |
+            outputs/atlas-actor/*.json
+            outputs/atlas-actor/source/logs/sumo_mappo/*.log
+          retention-days: 30
+          if-no-files-found: warn

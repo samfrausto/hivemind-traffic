@@ -81,3 +81,13 @@ Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright
 ## Presentation
 
 Download [the self-contained atlas](atlas.html) and open it in a current browser. It embeds the measured ML endpoint comparison, the one-lane model, the radio grid and an overhead lane diagram. The positions in the braking display belong to the eight-car model. The LA capture is separate. [Offline browser checks](check_browser.py) exercise the controls, four viewport sizes and five data downloads. The [upstream reference inventory](upstream-refs.json) identifies 100 branch tips, seven releases and release-only assets. Identifiers are not an archive of divergent histories.
+
+## Frozen actor communication experiment
+
+[actor_study.py](actor_study.py) pairs the 50 published test seeds across five conditions for 60 seconds each. Run `python documentation/atlas-v7/actor_study.py` once under the pinned environment in a fresh full clone. It creates a detached worktree of the training commit under outputs/atlas-actor. All four archived files are checked against their SHA-256 hashes, with Windows line endings used to compare the training environment source to its original digest. No weights are updated.
+
+**Primary comparison.** The same learned driver with the normal local radio versus communication mode none. This changes the received messages and any eligibility for cooperative headways. The primary outcome is mean metres per controlled car. Check the cost in interventions, hard braking and modeled grams per fleet-km. Summarize paired differences across seeds, retaining negative and null effects. These are the original test seeds, so this is a new intervention on a known benchmark.
+
+**Mechanism check.** Masked zeroes only features 33–80 when calling the actor. The channel and the rest of the driving system stay active. Differences can persist through headway and related inputs. Scripted and fixed-lane native controls provide context. Compare the three unmodified conditions against the published 150 rows for progress, passes, overrides and collision counts.
+
+Fuel is integrated from [SUMO vehicle subscriptions](https://sumo.dlr.de/docs/TraCI/Vehicle_Value_Retrieval.html) in mg/s at 0.1 s per step. Distance uses successive odometer values. Skip the insertion step for both. Measure the full active fleet and the four controlled cars separately. The scene is a straight 5 km road with arriving traffic, four controlled cars and a slow leader. Differences here cannot predict LA savings.
