@@ -53,6 +53,23 @@ with sync_playwright() as pw:
             if selector=='#hmSave':
                 assert len(data.splitlines())==51
             print('Verified',download.suggested_filename,len(data))
+        for prefix in ['ac']:
+            for w in [320,375,768,1440]:
+                page.set_viewport_size(dict(width=w,height=850))
+                stage=page.locator('#'+prefix+'Canvas')
+                stage.scroll_into_view_if_needed()
+                page.wait_for_function("p=>{let c=document.getElementById(p+'Canvas');return c.width>=200 && c.toDataURL().length>2500 && Math.abs(c.width-c.clientWidth)<2}",arg=prefix)
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth+1')
+            page.locator('#'+prefix+'Play').click()
+            page.wait_for_function("p=>Number(document.getElementById(p+'Seek').value)>.25",arg=prefix)
+            page.locator('#'+prefix+'Play').click()
+            page.locator('#'+prefix+'Seek').press('End')
+            assert body('#'+prefix+'Now')==('60.0 s' if prefix=='ac' else '1220.0 s')
+            if prefix=='ac':
+                for opt in ('masked','scripted','native','silent'):
+                    page.locator('#acOther').select_option(opt)
+            page.locator('#'+prefix+'Back').click()
+            assert page.locator('#'+prefix+'Seek').input_value()=='0'
         assert not exceptions,exceptions
     browser.close()
 print('OFFLINE_DEMO_OK')

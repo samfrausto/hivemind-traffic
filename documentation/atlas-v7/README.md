@@ -1,5 +1,23 @@
 # HiveMind traffic research • 15 December 2026
 
+## What the actor did with messages
+
+[250 runs and paired analysis](actor-benchmark.json) · [First-seed animation data](actor-positions.json) · [Five-arm job](https://github.com/samfrausto/hivemind-traffic/actions/runs/49624773702)
+
+| Condition | Progress per controlled car | Flagged decisions | Fleet fuel, g/km | Passes |
+| --- | ---: | ---: | ---: | ---: |
+| Learned with radio | 1,446.9 m | 3.175% | 68.247 | 74 |
+| Learned without radio | 1,456.2 m | 29.835% | 68.419 | 86 |
+| Learned with message inputs hidden | 1,455.5 m | 29.446% | 68.399 | 87 |
+| Scripted | 1,487.6 m | 0.237% | 68.693 | 84 |
+| Fixed lanes | 1,110.4 m | — | 66.633 | 0 |
+
+On the 50 original seeds, all 150 benchmark rows matched on progress (within 0.00001 m), passes, interventions and collision vehicles. There were no recorded collisions, teleports or overspeed steps across 250 runs. Each row in this table averages 50 runs of 600 steps. Passes are totals. The native condition does not submit policy actions. For the other conditions the denominator is 120,000 agent decisions. Interventions include tiny command changes, speed clipping and rejected manoeuvres. They cannot be converted to crashes avoided.
+
+Compared with the same frozen policy in radio silence, the local radio lowered intervention counts in 50 of 50 seeds. Progress changed by −9.33 m per car (exploratory paired 95% t interval −26.89 to +8.23). Modeled fuel intensity fell by 0.172 g/km (−0.300 to −0.044). Mean absolute jerk for controlled cars rose from 0.105 to 0.246 m/s³. The radio-on driver made fewer passes. All-fleet distance fell by 0.17%. A stronger scripted driver also traveled farther with fewer interventions. A model trained in silence could behave differently.
+
+The animation shows seed 3,210,001, chosen before evaluation. In each frame the first four [x in metres, lane index] entries are the agents in identifier order. The last entry is the slow leader. Frames run from 0 to 60 s in 0.5 s increments. The animation interpolates positions and omits other background vehicles. The metrics include all recorded vehicles where indicated.
+
 ## First LA result
 
 [LA-traffic-video.zip](https://github.com/samfrausto/hivemind-traffic/actions/runs/49619460903/artifacts/16918113477) · [LA-traffic-replay.zip](https://github.com/samfrausto/hivemind-traffic/actions/runs/49619460903/artifacts/16919595748) · [Capture job](https://github.com/samfrausto/hivemind-traffic/actions/runs/49619460903) · [Measurements and archive hashes](LA-buildup.json)
