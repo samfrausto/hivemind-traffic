@@ -9,11 +9,15 @@ from pathlib import Path
 RELEASE = '17ea4e41b6aad759786de3617f153ae2446515cb'
 TRAIN = 'bd59d2f008c4c59615276c759377562fc339e826'
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'outputs' / 'atlas-actor'
+FRESH = '--fresh' in sys.argv
+OUT = ROOT / 'outputs' / ('atlas-fresh' if FRESH else 'atlas-actor')
 SRC = OUT / 'source'
 MODEL = 'policies/versions/mappo-v04r2/'
 ARMS = ('learned', 'silent', 'masked', 'scripted', 'native')
-SEEDS = list(range(3210001, 3210051))
+KNOWN = list(range(3210001, 3210051))
+SEEDS = list(range(4210001,4210101)) if FRESH else KNOWN
+if FRESH:
+    ARMS = ARMS[:-1]
 def require(ok, message):
     if not ok:
         raise RuntimeError(str(message))
@@ -63,6 +67,9 @@ def run(spec):
     env = environment_class(cfg, backend_factory=lambda: backend)
     env.control_mode = 'native' if arm == 'native' else 'policy'
     metrics = Metrics(seed)
+    from collections import Counter
+    audit = Counter(dict(local=0,sumo=0,both=0,speed_only=0,other=0,changed_01=0,changed_05=0))
+    absolute = 0.
     trace, m, fuel, cm, cf, hard, steps, slots, collisions, teleport = [], 0., 0., 0., 0., 0, 0, 0, 0, 0
     ids = ['agent_'+str(k) for k in range(4)] + ['background_initial_0_1']
     def snapshot(t):
@@ -96,6 +103,20 @@ def run(spec):
             prev = env._result.states
             obs, rewards, _, _, infos = env.step(act)
             metrics.add(dict(rewards=rewards, infos=infos))
+            for info in infos.values():
+                if info['safety_intervention']:
+                    local = bool(info['local_safety_intervention'])
+                    sim = bool(info['sumo_safety_intervention'])
+                    audit['local'] += int(local)
+                    audit['sumo'] += int(sim)
+                    audit['both'] += int(local and sim)
+                    speed = set(info['safety_reasons']) == {'speed_ceiling'} and not sim
+                    audit['speed_only' if speed else 'other'] += 1
+                if info['realized_acceleration_m_s2'] is not None and info['requested_acceleration_m_s2'] is not None:
+                    gap = abs(float(info['realized_acceleration_m_s2'])-float(info['requested_acceleration_m_s2']))
+                    absolute += gap
+                    audit['changed_01'] += int(gap > .1)
+                    audit['changed_05'] += int(gap > .5)
             snapshot(t)
             current = env._result
             collisions += len(current.collisions)
@@ -126,6 +147,9 @@ def run(spec):
             messages=ch['delivered_messages'], observed_slots=slots, fleet_steps=steps, cars=len(current.states),
             hard_1k=1000*hard/steps, fleet_km=m/1000, fuel_g=fuel/1000, g_per_km=fuel/m,
             controlled_km=cm/1000, controlled_g=cf/1000, controlled_g_per_km=cf/cm)
+        result.update(reason_counts=r['driving']['shield_reason_counts'],audit=dict(audit),
+                      mean_abs_action_error=absolute/result['decisions'])
+        require(audit['local']+audit['sumo']-audit['both']==result['interventions'], 'intervention count')
         if arm == 'silent':
             require(ch['delivered_messages']==slots==result['cooperative_steps']==0, result)
         elif arm in ('learned','masked'):
@@ -148,7 +172,7 @@ def main():
         data = blob(MODEL+name)
         require(sha(data)==spec['sha256'] and len(data)==spec['bytes'], name)
         (OUT/name).write_bytes(data)
-    require(json.loads((OUT/'training-config.json').read_bytes())['evaluation']['test_seeds']==SEEDS,'seed list')
+    require(json.loads((OUT/'training-config.json').read_bytes())['evaluation']['test_seeds']==KNOWN,'seed list')
     require(json.loads((OUT/'contract.json').read_bytes())['message_slice']==[33,81], 'input contract')
     original = {(int(v['seed']), v['controller']):v for v in csv.DictReader(io.StringIO(blob(
         'documentation/evidence/sumo-mappo-v4-stability/held-out-metrics.csv').decode('utf-8-sig')))}
@@ -165,7 +189,7 @@ def main():
         group=[r for r in rows if r['seed']==seed]
         require(len({(r['demand'],r['start'],str(r['sumo']),r['emission']) for r in group})==1, seed)
     agreement = {}
-    for a in ['learned','native','scripted']:
+    for a in ([] if FRESH else ['learned','native','scripted']):
         def matches(r):
             old=original[r['seed'],a]
             return (abs(r['metres']-float(old['mean_progress_m']))<1.e-5 and r['passed']==int(old['driving_pass_completed'])
@@ -177,6 +201,15 @@ def main():
         arm = [r for r in rows if r['arm']==a]
         print('MEANS',a,dump({k:statistics.mean(r[k] for r in arm) for k in
             ['metres','passed','interventions','contact_cars','g_per_km','fleet_km','controlled_g_per_km','hard_1k','jerk']}))
+    if FRESH:
+        intervals={}
+        for k in ['interventions','g_per_km','metres','fleet_km']:
+            diffs=[rows[i][k]-rows[i+1][k] for i in range(0,len(rows),len(ARMS))]
+            m=statistics.mean(diffs)
+            error=2.626405*statistics.stdev(diffs)/10.
+            intervals[k]=[m,m-error,m+error]
+        print('FRESH99',dump(intervals))
+        save('paired99.json',intervals)
     save('complete.json', dict(arm_order=ARMS, archived_agreement=agreement, records=rows))
 if __name__=='__main__':
     main()
