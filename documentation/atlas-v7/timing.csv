@@ -1,0 +1,13 @@
+workflow_run,job_id,seed,condition,total,share,draw_buffer_m,concurrent_cases,sim_minutes,measure_from_s,ms_per_step,step_loop_minutes,job_wall_seconds,job_url
+49639544130,152882396687,1,masked-acceleration,1400,80,5,4,40,1200,192.8,77.12,4840,https://github.com/samfrausto/hivemind-traffic/actions/runs/49639544130/job/152882396687
+49639544130,152882396687,1,v7,1400,80,5,4,40,1200,191.8,76.72,4840,https://github.com/samfrausto/hivemind-traffic/actions/runs/49639544130/job/152882396687
+49639544130,152882396687,1,av-off,1400,80,5,4,40,1200,170.3,68.12,4840,https://github.com/samfrausto/hivemind-traffic/actions/runs/49639544130/job/152882396687
+49639544130,152882396687,1,av-tight-app,1400,80,5,4,40,1200,184.2,73.68,4840,https://github.com/samfrausto/hivemind-traffic/actions/runs/49639544130/job/152882396687
+49639544130,152882395846,2,masked-acceleration,1400,80,5,4,40,1200,206.2,82.48,5185,https://github.com/samfrausto/hivemind-traffic/actions/runs/49639544130/job/152882395846
+49639544130,152882395846,2,v7,1400,80,5,4,40,1200,206.9,82.76,5185,https://github.com/samfrausto/hivemind-traffic/actions/runs/49639544130/job/152882395846
+49639544130,152882395846,2,av-off,1400,80,5,4,40,1200,181.4,72.56,5185,https://github.com/samfrausto/hivemind-traffic/actions/runs/49639544130/job/152882395846
+49639544130,152882395846,2,av-tight-app,1400,80,5,4,40,1200,195.8,78.32,5185,https://github.com/samfrausto/hivemind-traffic/actions/runs/49639544130/job/152882395846
+49639544130,152882396583,3,masked-acceleration,1400,80,5,4,40,1200,212.9,85.16,5360,https://github.com/samfrausto/hivemind-traffic/actions/runs/49639544130/job/152882396583
+49639544130,152882396583,3,v7,1400,80,5,4,40,1200,212,84.80,5360,https://github.com/samfrausto/hivemind-traffic/actions/runs/49639544130/job/152882396583
+49639544130,152882396583,3,av-off,1400,80,5,4,40,1200,191.5,76.60,5360,https://github.com/samfrausto/hivemind-traffic/actions/runs/49639544130/job/152882396583
+49639544130,152882396583,3,av-tight-app,1400,80,5,4,40,1200,201.6,80.64,5360,https://github.com/samfrausto/hivemind-traffic/actions/runs/49639544130/job/152882396583

@@ -9,6 +9,9 @@ all-human run; a live 3D view draws a running scene in Isaac Sim.
 
 ## Start here
 
+- **[Current v7 research plan](documentation/atlas-v7/CURRENT-PLAN.md)** (December 15, 2026). Begin with the seven-run check and follow the staged grid, runtime budget and independent review.
+- [Offline runtime calculator and CSV auditor](documentation/atlas-v7/auditor.html) · [Pilot manifest](documentation/atlas-v7/pilot-manifest.csv) · [54-setting merge study](documentation/atlas-v7/merge-grid.csv)
+
 - **[Offline interactive atlas](documentation/atlas-v7/atlas.html)** — download the HTML and open it in a browser to play the side-by-side demo.
 - **[Research evidence and reproduction guide](documentation/atlas-v7/README.md)** — paired learning results, braking replay and the v7 freeway pilot.
 
@@ -20,6 +23,8 @@ all-human run; a live 3D view draws a running scene in Isaac Sim.
 - [Change log](documentation/CHANGELOG.md).
 
 ## Quick commands
+
+The commands below are release examples. Follow the [current research plan](documentation/atlas-v7/CURRENT-PLAN.md#windows-launch-recipe) for the paired study. The launcher’s Atlas preset defaults to v3.
 
 Python 3.11, from the project folder:
 

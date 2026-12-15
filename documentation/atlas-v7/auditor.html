@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Hudson v7 | Pilot schedule and inventory</title>
+<style>
+:root{--font-size-base:16px;--ink:#162e3a;--accent:#006a62;--paper:#f6f7f4;--panel:white;--line:#cbd7d4;--sub:#465b67;--alert:#9c3419;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--ink:#e4efee;--accent:#78d6c9;--paper:#10212b;--panel:#162f39;--line:#34515d;--sub:#b5c9ce;--alert:#ffa37a;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.5 system-ui,sans-serif;color:var(--ink)}
+main{max-width:910px;padding:clamp(16px,4vw,42px);margin:auto}h1,h2,p{margin:0 0 .6rem}
+h1{font-size:clamp(1.6rem,5vw,2.35rem);letter-spacing:-.04em;line-height:1.16}
+h2{font-size:1.22rem;letter-spacing:-.02em}header{padding:0 0 10px}
+section{margin-top:20px;padding:clamp(14px,3vw,26px);background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.eyebrow{font-weight:700;letter-spacing:.09em;color:var(--accent);font-size:.78rem;text-transform:uppercase}
+.text-small,small{font-size:.87rem}.text-muted,small,p{color:var(--sub)}
+input,textarea,select,button{border-radius:6px;padding:.6rem;background:var(--panel);color:var(--ink);border:1px solid var(--line);font:inherit;width:100%;min-width:0}input,textarea,select{display:block;margin-top:.3rem}textarea{font:14px/1.5 ui-monospace,monospace;resize:vertical}
+input[type=file]{font-size:.88rem}button,summary,input[type=file]{cursor:pointer}
+button{width:auto;background:var(--accent);color:var(--panel);border:0;padding:.68rem 1rem;font-weight:650}
+label,summary{font-weight:580;font-size:.92rem}summary{color:var(--accent)}details[open] summary{margin-bottom:.6rem}
+.viz-controls,.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:.8rem}
+.fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));margin:1rem 0}
+.viz-row{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.table-responsive{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.9rem}
+td,th{border-bottom:1px solid var(--line);padding:.52rem .42rem;text-align:right}th:first-child,td:first-child{text-align:left}
+th{font-weight:600}thead{color:var(--sub)}.progress{background:var(--line);border-radius:6px;overflow:hidden}.progress-bar{background:var(--accent);height:7px}.text-destructive,#budget-error{color:var(--alert)}
+#v7-state{font-weight:620}#v7-errors:empty{display:none}#v7-detail{font-family:ui-monospace,monospace;max-height:25rem;overflow:auto}
+#costs tbody tr:nth-child(3){color:var(--accent);font-weight:700}footer{margin-top:20px;font-size:.87rem;color:var(--sub)}
+</style>
+</head>
+<body>
+<main>
+<header><p class="eyebrow">I-10 / I-110 · Hudson v7 · Development</p>
+<h1>Traffic pilot schedule and inventory</h1>
+<p>Estimate wall time, then compare one study tag with its planned runs. All processing stays in this browser. No files are transmitted or saved.</p></header>
+<section aria-labelledby="cost-title">
+<h2 id="cost-title">How long will the sweep take?</h2>
+<p>Enter minutes per 40-minute simulation measured at the selected concurrency. The defaults use a four-process Windows run as a reference. Light loads are extrapolated.</p>
+<div class="fields">
+<label>Parallel processes<input id="workers" type="number" min="1" max="64" value="4"></label>
+<label>250 cars · min<input id="mins250" type="number" min="0.1" max="1440" step="any" value="16"></label>
+<label>500 cars · min<input id="mins500" type="number" min="0.1" max="1440" step="any" value="31"></label>
+<label>1,400 cars · min<input id="mins1400" type="number" min="0.1" max="1440" step="any" value="85"></label>
+</div>
+<div id="budget-error" role="alert"></div>
+<div class="table-responsive"><table id="costs"><thead><tr><th scope="col">Runs</th><th scope="col">Added hours</th><th scope="col">Total hours</th></tr></thead><tbody id="timebody" aria-live="polite"></tbody></table></div>
+<small>Longest loads first within each stage. A new stage waits for the previous one. Setup, separate launcher queues, incident review, reruns and backups take additional time. More processes may slow each simulation.</small>
+</section>
+<section aria-labelledby="audit-title">
+<h2 id="audit-title">Does the inventory match?</h2>
+<p>Use the cumulative exports from the pinned v7 simulator after collection and strict checks. Download the entire output tree separately for the independent raw-data audit.</p>
+<div id="v7-inventory" aria-label="Traffic study run inventory" role="region">
+<style>
+#v7-inventory {display:grid;gap:calc(var(--font-size-base)*.8);grid-template-columns:minmax(0,1fr)}
+#v7-inventory .slot {display:grid;gap:calc(var(--font-size-base)*.4);grid-template-columns:minmax(0,1fr)}
+#v7-inventory .breaks {overflow-wrap:anywhere;white-space:pre-wrap}
+#v7-inventory .pick {min-width:0}
+#v7-inventory [hidden]{display:none}
+</style>
+<div class="viz-controls"><label class="form-label">Cumulative batch<select class="form-select" id="v7-stage">
+<option value="7">First check · 7</option><option value="21">Three loads · 21</option><option value="48">First full grid · 48</option><option value="80">Dense repeats · 80</option><option value="144">Three seeds · 144</option></select></label></div>
+<div class="slot">
+<div class="text-small text-muted" id="v7-caption"></div>
+<div class="table-responsive"><table class="table table-sm tabular-nums" aria-labelledby="v7-caption" id="v7-grid"></table></div>
+<div hidden class="progress" role="progressbar" aria-label="Run records passing CSV checks" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="v7-bar"><div class="progress-bar" style="width:0%" id="v7-fill"></div></div>
+<div id="v7-state" aria-live="polite"></div>
+</div>
+<div class="viz-controls"><label class="form-label pick">cells.csv<input class="form-control" id="v7-cells" type="file" accept=".csv,text/csv"></label><label class="form-label pick">checks.csv<input class="form-control" id="v7-checks" type="file" accept=".csv,text/csv"></label></div>
+<details><summary>Paste CSV text instead</summary>
+<div class="slot"><label class="form-label">cells.csv<textarea id="v7-cells-paste" rows="3" spellcheck="false" class="form-control"></textarea></label><label class="form-label">checks.csv<textarea id="v7-checks-paste" rows="3" spellcheck="false" class="form-control"></textarea></label></div></details>
+<div class="viz-row"><button type="button" class="btn btn-primary" id="v7-run">Check inventory</button><span class="text-small text-muted">Local review · Hudson v7 · 49bac2b259</span></div>
+<div role="alert" class="text-destructive" id="v7-errors"></div>
+<details id="v7-issues" hidden><summary>Records to review by cars / seed / share / policy</summary><div class="text-small breaks" id="v7-detail"></div></details>
+<details><summary>Expected run list for this stage</summary><label class="form-label">Manifest<textarea id="v7-list" class="form-control" readonly rows="8" spellcheck="false"></textarea></label></details>
+</div>
+<script>
+(function(){
+function inventoryModel(){
+const cars=[250,500,1400],shares=[0,10,25,50,75,100],fields=['total','seed','share','arm'];
+const layers={'none':[],'av-off':['UniformAV'],'av-tight-app':['UniformAV','sumo-short-gap-tight-04','sumo-reroute-probe-app-av'],'av-v7':['UniformAV','sumo-follow-tight-04','sumo-reroute-probe-solo','sumo-chain-v01-ease','sumo-link-brake-ease-v01','sumo-merge-room-v01']};
+function roster(stage){
+const list=[];
+for(const n of cars)for(const seed of [1,2,3])for(const p of shares){
+if((stage===7&&n!==1400)||(stage<=21&&![0,50,100].includes(p))||(seed>1&&stage!==144&&!(stage===80&&n===1400)))continue;
+for(const arm of p===0?['none']:['av-off','av-tight-app','av-v7']) list.push([n,seed,p,arm].join('/'));
+}
+if(list.length!==stage)throw Error('Check the selected stage.');
+return list;
+}
+function parse(body,kind){
+let data=[],row=[],value='',quoted=false,ended=false;
+const raw=body.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n')+'\n';
+for(let i=0;i<raw.length;i++){
+const c=raw[i];
+if(quoted){
+if(c!=='"')value+=c;
+else if(raw[i+1]==='"'){value+='"';i++}
+else{quoted=false;ended=true}
+}else if(c===','||c==='\n'){
+row.push(value);value='';ended=false;
+if(c==='\n'){if(row.length>1||row[0]!=='')data.push(row);row=[]}
+}else if(c==='"'&&value===''&&!ended)quoted=true;
+else if(ended||c==='"')throw Error('Invalid quoting in '+kind+'.csv.');
+else value+=c;
+}
+if(quoted||data.length<2)throw Error('Missing rows or unfinished quotes in '+kind+'.csv.');
+const header=data.shift().map(h=>h.trim());
+const need=kind==='checks'?['cell','finished','ok','cars','treated','flags','code_dirty','settings_changed_regular','legs_short_of_notice','trips_done']:['H_s','inputs_sha','valid','all_cars','reg_cars','hm_cars','layer_counts','completed','unfinished','treated_share'];
+for(const h of fields.concat('code','collisions','teleports',need))if(!header.includes(h))throw Error(kind+'.csv needs column '+h+'.');
+if(new Set(header).size!==header.length)throw Error('Duplicate column in '+kind+'.csv.');
+return data.map((r,i)=>{
+if(r.length!==header.length)throw Error('Wrong field count in '+kind+' record '+(i+1)+'.');
+return Object.fromEntries(header.map((h,j)=>[h,r[j].trim()]));
+});
+}
+function inspect(stage,csv,checks){
+const keys=roster(stage),all=new Set(keys),notices=[],flags=new Map(keys.map(k=>[k,[]]));
+function index(rows,kind){
+const m=new Map();
+for(const r of rows){
+const key=fields.map(h=>r[h]).join('/');
+if(!all.has(key)){notices.push('Unexpected or incomplete '+kind+' row · '+(r.cell||key).slice(0,100));continue}
+if(m.has(key))flags.get(key).push('duplicate '+kind);
+else m.set(key,r);
+}
+return m;
+}
+const cc=index(parse(csv,'cells'),'cells'),ck=index(parse(checks,'checks'),'checks');
+const hashes=new Map(),missing=[],matched=[];
+const eq=(v,t)=>v!==''&&Number.isFinite(+v)&&+v===t;
+for(const key of keys){
+const v=cc.get(key),r=ck.get(key),f=flags.get(key);
+if(!v||!r){missing.push(key);f.push(!v&&!r?'missing both CSV rows':!v?'missing cells row':'missing checks row');continue}
+const [n,seed,p,arm]=key.split('/'),k=Math.floor(n*p/100+0.5);
+if(r.code!=='49bac2b259'||v.code!==r.code||r.code_dirty!=='0')f.push('version or dirty code');
+if(r.finished!=='1'||r.ok!=='1'||v.valid!=='1')f.push('incomplete or invalid');
+if(!eq(v.H_s,2400))f.push('horizon');
+if(!eq(r.cars,+n)||!eq(v.all_cars,+n)||!eq(v.reg_cars,n-k)||!eq(v.hm_cars,k)||!eq(r.treated,k)||!eq(v.treated_share,Math.round(k/n*10000)/10000))f.push('placement or assignment');
+if(!eq(r.settings_changed_regular,0))f.push('regular settings');
+if(!/^\d+$/.test(v.completed)||!eq(v.unfinished,n-v.completed)||+v.unfinished<0||!eq(r.trips_done,+v.completed))f.push('trip totals');
+if(r.flags||![v.collisions,v.teleports,r.collisions,r.teleports,r.legs_short_of_notice].every(x=>eq(x,0)))f.push('event or strict flag');
+try{
+const a=JSON.parse(v.layer_counts);
+if(!a||typeof a!=='object'||Array.isArray(a)||Object.keys(a).sort().join('|')!==layers[arm].slice().sort().join('|')||(k&&a.UniformAV.av_cars!==k))f.push('policy layers');
+}catch(e){f.push('invalid layer data')}
+const block=n+'/'+seed;
+if(!hashes.has(block))hashes.set(block,new Set());
+hashes.get(block).add(v.inputs_sha);
+if(!v.inputs_sha)f.push('empty input hash');
+}
+for(const key of keys){
+const block=key.split('/').slice(0,2).join('/');
+if(hashes.get(block)?.size>1)flags.get(key).push('different input hashes in pair');
+if(!flags.get(key).length)matched.push(key);
+}
+return {keys,missing,matched,notices,flags};
+}
+return {roster,cars,shares,layers,parse,inspect};
+}
+function renderAudit(){
+const root=document.getElementById("v7-inventory"),el=id=>root.querySelector("#v7-"+id);
+const m=inventoryModel();
+let data=null,version=0;
+function paint(message=''){
+const stage=Number(el("stage").value),keys=m.roster(stage);
+const tallies=new Map();
+for(const k of keys){const [n,s,p]=k.split('/'),name=n+'/'+p;if(!tallies.has(name))tallies.set(name,[]);tallies.get(name).push(k)}
+const lines=[];
+const ok=new Set(data?data.matched:[]);
+let html='<thead><tr><th scope="col">Cars</th>'+m.shares.map(p=>'<th class="text-end" scope="col">'+p+'%</th>').join("")+'</tr></thead><tbody>';
+for(const n of m.cars){
+if(!tallies.has(n+'/0'))continue;
+html+='<tr><th scope="row">'+n.toLocaleString('en-US')+'</th>';
+for(const p of m.shares){
+const a=tallies.get(n+'/'+p),pass=a?a.filter(k=>ok.has(k)).length:0;
+const v=a?(data?pass+'/':'')+a.length:'–';
+html+='<td class="text-end text-nowrap">'+v+'</td>';
+}
+html+='</tr>';
+}
+el("grid").innerHTML=html+'</tbody>';
+el('caption').textContent=data?'CSV checks passed / runs expected by assigned share':'Planned runs by assigned share · no results loaded';
+el("errors").textContent=message;
+el("state").textContent=stage+' runs planned';
+el("issues").hidden=true;
+el("issues").open=false;
+el("bar").hidden=!data;
+if(data){
+const bad=stage-ok.size;
+el("bar").setAttribute('aria-valuenow',String(Math.round(100*ok.size/stage)));
+el("fill").style.width=100*ok.size/stage+'%';
+el("state").textContent=bad||data.notices.length?'Hold · '+data.missing.length+' runs missing data, '+(bad-data.missing.length)+' other runs to review, '+data.notices.length+' extra records':'All '+stage+' CSV pairs passed · raw-file review still required';
+for(const x of data.notices)lines.push(x);
+for(const [k,why] of data.flags)if(why.length)lines.push(k+' · '+why.join(', '));
+el("issues").hidden=lines.length===0;
+el("detail").textContent=lines.join('\n');
+}
+el("list").textContent='cars,seed,share,arm\n'+keys.map(k=>k.replaceAll('/',',')).join('\n');
+}
+function clear(){version++;data=null;paint()}
+async function run(){
+const token=++version;
+data=null;
+try{
+const get=async id=>{
+const box=el(id),txt=el(id+'-paste').value.trim(),file=box.files?.[0];
+if(file&&txt)throw Error('Choose one source for '+id+'.csv.');
+if(file&&file.size>16000000)throw Error('Use a single study export below 16 MB.');
+if(file)return await file.text();
+if(!txt)throw Error('Provide both CSVs for this study tag.');
+return txt;
+};
+const [cells,checks]=await Promise.all([get("cells"),get("checks")]);
+if(token!==version)return;
+data=m.inspect(Number(el('stage').value),cells,checks);
+paint();
+}catch(e){if(token===version)paint(e.message)}
+}
+el('stage').addEventListener('change',clear);
+for(const t of ['cells','checks']){
+el(t).addEventListener('change',clear);
+el(t+'-paste').addEventListener('input',clear);
+}
+el('run').addEventListener('click',run);
+paint();
+}
+renderAudit();
+})();
+</script>
+</section>
+<footer>Protocol v7-loop-dev01 · 15 December 2026 · A CSV pass is provisional. Verify the full commit, time window, slot rankings, driver settings, common goals, incident logs and archive checksums separately. The 54-condition open-merge study has a separate design.</footer>
+<script>
+function queueModel(){
+const batches=[7,21,48,80,144];
+function schedule(jobs,minutes){
+if(!Number.isInteger(jobs)||jobs<1||jobs>64||[250,500,1400].some(n=>!Number.isFinite(minutes[n])||minutes[n]<=0||minutes[n]>1440)) throw Error("Choose 1–64 workers and 0–1,440 minutes per case, excluding zero.");
+let elapsed=0;
+const counts=[[7,0,0],[0,7,7],[9,9,9],[32,0,0],[0,32,32]];
+return counts.map(([dense,mid,light],i)=>{
+const slots=Array(jobs).fill(0);
+for(const [n,count] of [[1400,dense],[500,mid],[250,light]])for(let j=0;j<count;j++)slots[slots.indexOf(Math.min(...slots))]+=minutes[n];
+const stage=Math.max(...slots);
+elapsed+=stage;
+return {count:batches[i],hours:elapsed/60,stageHours:stage/60};
+});
+}
+return {schedule,batches};
+}
+function updateBudget(){
+const get=id=>document.getElementById(id);
+const e=get('budget-error'),table=get('timebody');
+try{
+const array=queueModel().schedule(Number(get("workers").value),Object.fromEntries([250,500,1400].map(n=>[n,Number(get('mins'+n).value)])));
+table.innerHTML=array.map(item=>'<tr><th scope="row">'+item.count+'</th><td>'+item.stageHours.toFixed(2)+'</td><td>'+item.hours.toFixed(2)+'</td></tr>').join('');
+e.textContent='';
+}catch(err){table.textContent='';e.textContent=err.message}
+}
+for(const field of ['workers','mins250','mins500','mins1400'])document.getElementById(field).addEventListener('input',updateBudget);
+updateBudget();
+</script>
+</main>
+</body>
+</html>

@@ -5,6 +5,10 @@ Dates below use America/Los_Angeles. Existing experiment reports remain the
 authority for historical measurements and failures. Release entries state what changed, how it affects tests
 and results, what was tested, and the limits.
 
+## 2026-12-15 - Current v7 traffic study and audit plan
+
+The [current research plan](atlas-v7/CURRENT-PLAN.md) defines a staged closed-fleet study and a separate 54-setting merge design. Added the expected case manifests, [timing evidence](atlas-v7/timing.csv), a local [calculator and inventory auditor](atlas-v7/auditor.html), and [synthetic regression checks](atlas-v7/check-auditor.cjs). The runtime estimates use the earlier 80% development runs. The new cases are planned. No controller, simulator or launcher code changed.
+
 ## 2026-12-15 - Research branch comparison and pilot
 
 Added the [research record](atlas-v7/README.md), archived paired ML analysis, single-lane numerical reproduction,

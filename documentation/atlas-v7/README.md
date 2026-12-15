@@ -1,5 +1,9 @@
 # HiveMind traffic research • 15 December 2026
 
+**[Current research plan and run budget](CURRENT-PLAN.md)** · [Pilot manifest](pilot-manifest.csv) · [Offline auditor](auditor.html) · [Open-merge grid](merge-grid.csv)
+
+Use the current protocol for new data collection. The records and commands below reproduce previous experiments. The 0% and 80% pilot and the learned-driver runs remain separate from the new six-share grid.
+
 ## What the radio changed on 100 new seeds
 
 **Across 100 new paired simulations, the trained driver triggered 89.1% fewer corrections when it received messages.** Its intervention rate fell from 28.82% to 3.14%. The difference held in every pair. The tests did not establish better fleet fuel economy or more distance travelled.
