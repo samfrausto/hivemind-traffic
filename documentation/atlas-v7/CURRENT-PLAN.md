@@ -1,6 +1,8 @@
 # Hudson v7 traffic study and audit plan
 
-**Current research protocol · December 15, 2026 · Planning stage**
+**Current research protocol · December 15, 2026 · Distributed pilot protocol**
+
+**Current execution target** · Use the [multi-computer instructions](DISTRIBUTED.md) to attempt all 144 circulating cases. Start with two PCs and add workers at reviewed stage boundaries. The single-computer recipe below remains available for reproduction. Choose one execution method per study.
 
 [Timing budget](#time-and-compute-budget) · [Launch recipe](#windows-launch-recipe) · [Offline auditor](auditor.html) · [Pilot manifest](pilot-manifest.csv) · [Merge grid](merge-grid.csv) · [Previous evidence](README.md)
 
@@ -56,9 +58,9 @@ Use one all-regular baseline per population and seed. Each positive share adds t
 | Check load sensitivity | Repeat those shares at 250 and 500 cars | 14 | 21 |
 | Fill the first grid | Add 10%, 25%, 75% at all three populations, seed 1 | 27 | 48 |
 | Check variability | Add seeds 2 and 3 at 1,400 cars, all shares | 32 | 80 |
-| Optional full pilot | Add seeds 2 and 3 at 250 and 500 if needed for precision planning | 64 | 144 |
+| Full pilot target | Add seeds 2 and 3 at 250 and 500 for precision planning | 64 | 144 |
 
-**If machine access is short**, protect the first seven and their backups. Aim for the first 48 before adding repeats. Use parallel effort to build the merge experiment. The closed pilot can end after the timing, measurement and variance questions have been answered. One complete grid with a single seed is descriptive. With four parallel jobs the first seven dense runs have an illustrative budget of about three hours after setup. Recalculate on the target machine.
+**If machine access is short**, protect the first seven and their backups. Aim for the first 48 before adding repeats. Use parallel effort to build the merge experiment. Resume on the other computers until all 144 cases have been reviewed. One complete grid with a single seed is descriptive. With four parallel jobs the first seven dense runs have an illustrative budget of about three hours after setup. Recalculate on the target machine.
 
 ### Run inventory and checks
 
@@ -151,7 +153,7 @@ $arms = @('--arms','av-off','av-tight-app','av-v7')
 ```
 
 ```powershell
-# Optional expansion to 144
+# Expansion to 144
 & $py $sw run --totals 500 250 --shares 0 10 25 50 75 100 --seeds 3 @arms @common
 ```
 
