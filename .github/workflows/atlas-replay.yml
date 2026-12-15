@@ -1,0 +1,75 @@
+name: Atlas LA side-by-side replay
+on:
+  push:
+    branches: ['research-v7-atlas-20261215']
+    paths: ['.github/workflows/atlas-replay.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: atlas-v7-replay
+  cancel-in-progress: false
+jobs:
+  replay:
+    if: github.repository == 'samfrausto/hivemind-traffic'
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      HIVEMIND_JUNCTION_HOLD: '1'
+      PYTHONHASHSEED: '0'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.11'
+      - name: Install pinned simulator
+        run: |
+          python -m pip install -r requirements-ci.txt
+          python -m pip check
+          sumo --version
+      - name: Capture paired six-minute simulations
+        id: capture
+        run: python documentation/atlas-v7/replay.py run
+      - name: Install video encoder and OpenUSD
+        run: python -m pip install --only-binary=:all: imageio-ffmpeg==0.6.0 usd-core==25.11
+      - name: Render the paired trajectory video
+        id: render
+        run: python documentation/atlas-v7/replay.py movie
+      - name: Author composed LA scene
+        id: usd
+        if: success() || (failure() && steps.capture.outcome == 'success')
+        run: python documentation/atlas-v7/replay.py scene
+      - name: Reopen from another directory and verify playback
+        if: success() || (failure() && steps.usd.outcome == 'success')
+        working-directory: outputs
+        run: python ../documentation/atlas-v7/replay.py validate
+      - name: Record file hashes
+        if: always() && steps.capture.outcome == 'success'
+        run: python documentation/atlas-v7/replay.py manifest
+      - name: Save MP4, still and measured comparison
+        if: always() && steps.capture.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: LA-traffic-video
+          path: |
+            outputs/atlas-replay/*.mp4
+            outputs/atlas-replay/*.png
+            outputs/atlas-replay/summary.json
+            outputs/atlas-replay/README.txt
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Save portable USD layers and raw trajectories
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: LA-traffic-replay
+          path: |
+            outputs/atlas-replay/
+            !outputs/atlas-replay/av-*/scene/
+          if-no-files-found: warn
+          retention-days: 30

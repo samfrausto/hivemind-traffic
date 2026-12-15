@@ -41,3 +41,20 @@ python documentation/atlas-v7/atlas_sweep.py pilot --jobs 3
 - [Pilot runner](atlas_sweep.py) checks the tracked simulator against [the pinned release implementation](https://github.com/hudsonkaneko/hivemind-traffic/commit/49bac2b259b7ab024aa1ce4d98c9f8b0363e921c) and records the actual study commit. It first runs 27 smoke cells, then 1,400 cars, 3 seeds, humans and 4 arms at 80% assignment, 40 simulated minutes with a 20-minute warmup. Extension mode reuses verified pilot cells for 200 development runs covering 250, 500, 1,400 and 2,000 cars with ten seeds each. Reserve new seeds for confirmation.
 
 The usual counted-leg score excludes unfinished legs. The observer records missed-route detections in (1,200, 2,400] seconds and uses all human legs exposed to that window. It also reports start-cohort and whole-run rates. Detection location can differ from the fork. Check both total fuel mass and modeled litres per 100 km. The car ledger includes the warmup boundary step. Vehicle-km per nominal clock hour measures movement, not completed trips. Inspect every strict flag and preserve failures. Do not infer an ML, messaging or fuel benefit from v7 versus v6.
+
+## LA trajectory replay
+
+[Capture, video and scene exporter](replay.py) runs the original sweep engine twice at seed 1 with 1,400 requested cars, 80% assignment, plain AVs versus v7, and a six-minute horizon. The movie uses the same west approach at seconds 300–320 in each run. The numerical overlay uses all cars over seconds 60–360. This period is still in congestion buildup. Keep this one pair separate from the 20-minute warmup study. Only the motion comes from the traffic engine. The overhead movie uses lane geometry with illustrative vehicle shapes.
+
+```sh
+python documentation/atlas-v7/replay.py run
+python -m pip install --only-binary=:all: imageio-ffmpeg==0.6.0 usd-core==25.11
+python documentation/atlas-v7/replay.py movie
+python documentation/atlas-v7/replay.py scene
+python documentation/atlas-v7/replay.py validate
+python documentation/atlas-v7/replay.py manifest
+```
+
+Use a fresh outputs/atlas-replay directory. The program preserves prior results by refusing to start inside an existing capture. In the output package, keep world.usda, motion.usdc, layout.usda, model.usda and map together. Select /World/Cameras/Comparison or the Plain and Cooperative cameras, then play frames 0–200 at 10 ticks per second. Pose records give the SUMO front bumper and angle. Drawing uses the project's road-height correction, centers vehicles 2.3 m behind their bumper, and applies yaw of 90° minus the SUMO angle. Instancer IDs index slot-ids.json. Plain and cooperative positions are offset by −2,300 m and +2,300 m. There is no physics or sensor simulation in the replay.
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), Open Database License. See [map provenance](../../highway_usd/la_10_110/PROVENANCE.md).
