@@ -1,8 +1,8 @@
 # Hudson v7 traffic study and audit plan
 
-**Current research protocol · December 15, 2026 · Distributed pilot protocol**
+**Current research protocol · December 16, 2026 · Independent pilot recovery**
 
-**Current execution target** · Use the [multi-computer instructions](DISTRIBUTED.md) to attempt all 144 circulating cases. Start with two PCs and add workers at reviewed stage boundaries. The single-computer recipe below remains available for reproduction. Choose one execution method per study.
+**Current execution amendment** · Use the [independent recovery procedure](RESUME.md) for the existing two-worker pilot. The previous shared stage releases are suspended for this recovery. Preserve the original manifest, controller, 40-minute runs, cohort and scoring definitions. Keep complete population/seed comparisons on the same worker. Each operator may collect all assigned blocks independently. A hard integrity error stops that queue. Traffic incidents stay flagged for documented review. Both local reviews and a combined raw audit precede interpretation. The original staging instructions below are historical for this study.
 
 [Timing budget](#time-and-compute-budget) · [Launch recipe](#windows-launch-recipe) · [Offline auditor](auditor.html) · [Pilot manifest](pilot-manifest.csv) · [Merge grid](merge-grid.csv) · [Previous evidence](README.md)
 

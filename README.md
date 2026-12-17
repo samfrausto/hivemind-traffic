@@ -9,9 +9,11 @@ all-human run; a live 3D view draws a running scene in Isaac Sim.
 
 ## Start here
 
-- **[Run the full 144-case v7 pilot across computers](documentation/atlas-v7/DISTRIBUTED.md)** · [Windows entry point](fleet.cmd) · [Scheduler](tools/v7_fleet.py) · [Tests](tests/test_v7_fleet.py)
+- **[Resume the current pilot from a Mac, Brev or Windows](documentation/atlas-v7/RESUME.md)** · [Independent queues](tools/v7_independent.py) · [Tests](tests/test_v7_independent.py)
 
-- **[Current v7 research plan](documentation/atlas-v7/CURRENT-PLAN.md)** (December 15, 2026). Begin with the seven-run check and follow the staged grid, runtime budget and independent review.
+- **[Original stage-gated Windows procedure](documentation/atlas-v7/DISTRIBUTED.md)** · [Windows entry point](fleet.cmd) · [Scheduler](tools/v7_fleet.py) · [Tests](tests/test_v7_fleet.py)
+
+- **[Current v7 research plan](documentation/atlas-v7/CURRENT-PLAN.md)** (December 15, 2026). See the current recovery amendment before using the staged grid, runtime budget and independent review.
 - [Offline runtime calculator and CSV auditor](documentation/atlas-v7/auditor.html) · [Pilot manifest](documentation/atlas-v7/pilot-manifest.csv) · [54-setting merge study](documentation/atlas-v7/merge-grid.csv)
 
 - **[Offline interactive atlas](documentation/atlas-v7/atlas.html)** — download the HTML and open it in a browser to play the side-by-side demo.

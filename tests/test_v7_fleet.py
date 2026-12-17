@@ -12,6 +12,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import v7_fleet as fleet  # noqa: E402
+import v7_independent as solo  # noqa: E402
 import start_v7_pc as starter  # noqa: E402
 
 
@@ -137,6 +138,34 @@ def test_real_cells_on_two_local_workers(monkeypatch):
             assert len(pairs) == 6
             assert all((r['regular_gain_per_hour'] == 'NA') == (r['share'] == '100') for r in pairs)
             assert fleet.read(report / 'review.json')['strict_exit'] == 0
+            # Feed the real PC 2 exports to the new importer, then replay the four
+            # remaining real cells through its packaging and per-block audit code.
+            snapshot = folder / 'snapshot'
+            snapshot.mkdir()
+            for file in solo.INPUTS:
+                shutil.copyfile(folder / file, snapshot / file)
+            (snapshot / 'results').mkdir()
+            for label in solo.previous():
+                shutil.copy(next((folder / 'results').glob(label + '.*.zip')), snapshot / 'results')
+            with monkeypatch.context() as patch:
+                patch.setattr(solo, 'HOME', folder / 'independent')
+                patch.setattr(solo, 'BLOCKS', {'hudson': [(60, 1)]})
+                patch.setattr(solo, 'design', lambda: {(60, 1): [c for stage, c in grid if stage == 7]})
+                sim = host(study)
+                patch.setattr(solo, 'qualify', lambda *a: sim)
+                patch.setattr(fleet, 'recover', lambda *a: False)
+
+                def replay(sim, dest, case, minutes, warmup):
+                    src = sim / fleet.SWEEP / report.name.split('-', 1)[1] / fleet.key(case)
+                    shutil.copytree(src, dest, ignore=shutil.ignore_patterns('receipt.json'))
+                    return ['test replay']
+
+                patch.setattr(fleet, 'run', replay)
+                solo.init('hudson', snapshot, study)
+                solo.work(2, None, '')
+                local = next((solo.HOME / 'reports').iterdir())
+                assert sorted(fleet.table(local / 'pairs.csv'), key=str) == sorted(pairs, key=str)
+                assert len(solo.state(solo.HOME)[2]) == 7
             with pytest.raises(ValueError, match='Record the independent'):
                 fleet.advance(folder, 3, report.name, '')
             extra = report / 'sync-conflict.csv'

@@ -5,6 +5,10 @@ Dates below use America/Los_Angeles. Existing experiment reports remain the
 authority for historical measurements and failures. Release entries state what changed, how it affects tests
 and results, what was tested, and the limits.
 
+## 2026-12-16 - Independent pilot recovery
+
+The [new startup guide](atlas-v7/RESUME.md) splits intact population and seed blocks between Windows and Linux. The new wrapper imports the three original Windows archives, checks worker identity, allows independent audit and restart, and rechecks both reviewed exports before interpretation. It leaves the frozen fleet source and simulator unchanged. Integration tests exercise a disposable short sweep, checkpoint recovery and audit failure paths. The actual private map still requires qualification on each host.
+
 ## 2026-12-15 - Windows two-PC startup
 
 The [two-PC starter](atlas-v7/DISTRIBUTED.md) sets up the frozen research revision, restricts initialization to PC 1 and verifies the shared study ID before PC 2 joins. Added tests for folder selection, ID mismatch, partial setup and independent launcher checks. No simulator or policy edits.

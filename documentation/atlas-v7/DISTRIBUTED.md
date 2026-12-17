@@ -1,5 +1,7 @@
 # Run the 144-case v7 pilot on multiple PCs
 
+**For the December 16 recovery, follow [the new instructions](RESUME.md). Do not launch this queue alongside the independent workers.**
+
 Start with Sam's PC as **1** and Hudson's as **2**. Choose one coordinator with continuing access to the shared folder. Hudson can coordinate even when Sam leaves the lab. Number additional PCs 3, 4 and 5. Keep each local checkout on its own disk. Exchange completed archives through a trusted private shared folder.
 
 The [research question and methods](CURRENT-PLAN.md) stay fixed. Each row of the [manifest](pilot-manifest.csv) runs once. The pilot covers 18 circulating traffic settings, three traffic seeds and both no-link controls. The [54 open-merge settings](merge-grid.csv) remain a separate experiment. No amount of parallelism gives the released simulator independent mainline inflow and ramp entry controls.
