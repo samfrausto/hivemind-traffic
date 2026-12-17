@@ -12,8 +12,12 @@ import time
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 
-import start_v7_pc as starter
-import v7_fleet as f
+if __package__:
+    from . import start_v7_pc as starter
+    from . import v7_fleet as f
+else:
+    import start_v7_pc as starter
+    import v7_fleet as f
 
 HOME = f.ROOT / 'outputs' / 'independent'
 ROLES = {'sam': 1, 'hudson': 2}
