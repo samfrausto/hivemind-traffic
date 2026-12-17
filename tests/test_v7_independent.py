@@ -1,5 +1,4 @@
 """Test the recovery plan without touching live data or requiring a cloud account."""
-import shutil
 import sys
 import zipfile
 from collections import Counter
@@ -81,7 +80,9 @@ def test_offline_restart_review_and_merge(monkeypatch, tmp_path):
         root = log.parent
         rows = [dict(f.read(file), flags='incident', cell=file.parent.name)
                 for file in root.glob('n*/seed-*/p*/*/run.json')]
-        f.write_csv(root / ('checks.csv' if args[1] == 'check' else 'cells.csv'), rows)
+        output = root / ('checks.csv' if args[1] == 'check' else 'cells.csv')
+        if not output.exists():
+            f.write_csv(output, rows)
         return int('--strict' in args)
 
     monkeypatch.setattr(f, 'run', cell)
